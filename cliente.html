@@ -6,38 +6,40 @@
   <title>Mi Portal - Veterinaria Patitas Felices 🐾</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cliente.css">
-    <link rel="icon" type="image/png" href="2ead70a3-161f-4f7a-a92b-b019a608b367.webp">
+  <link rel="icon" type="image/png" href="2ead70a3-161f-4f7a-a92b-b019a608b367.webp">
 </head>
 <body>
 
-    <header class="topbar">
-      <div class="logo" style="cursor: pointer;" onclick="window.location.href='cliente.html'">
-        <span class="logo-icon">🐾</span>
-        <span class="logo-text">Patitas Felices</span>
+  <header class="topbar">
+    <div class="logo" style="cursor: pointer;" onclick="window.location.href='cliente.html'">
+      <div class="logo-medio-circulo">
+        <img src="Gemini_Generated_Image_gaymi1gaymi1gaym.jpg" alt="Logo Veterinaria Patitas Felices">
       </div>
+      <span class="logo-text">Patitas Felices</span>
+    </div>
 
-      <div class="topbar-action">
-        <span id="saludo-cliente" class="cliente-badge-nombre">Hola 🐶</span>
-        <button class="btn-outline" onclick="cerrarSesionCliente()">Salir</button>
+    <div class="topbar-action">
+      <span id="saludo-cliente" class="cliente-badge-nombre">Hola 🐶</span>
+      <button class="btn-outline" onclick="cerrarSesionCliente()">Salir</button>
 
-        <div class="menu-hamburguesa-wrapper" id="menu-hamburguesa-wrapper">
-          <button type="button" id="btn-menu-hamburguesa" class="btn-hamburguesa" aria-label="Abrir menú" aria-expanded="false">
-            ☰
-          </button>
+      <div class="menu-hamburguesa-wrapper" id="menu-hamburguesa-wrapper">
+        <button type="button" id="btn-menu-hamburguesa" class="btn-hamburguesa" aria-label="Abrir menú" aria-expanded="false">
+          ☰
+        </button>
 
-          <nav id="dropdown-cliente" class="dropdown-menu-cliente">
-            <a href="cliente.html" class="dropdown-item-cliente">Inicio</a>
-            <a href="marco-teorico.html" class="dropdown-item-cliente">Marco Teórico</a>
-            <a href="estructurado.html" class="dropdown-item-cliente">Análisis Estructurado</a>
-            <a href="objetos.html" class="dropdown-item-cliente">Orientado a Objetos</a>
-            <a href="video.html" class="dropdown-item-cliente">Video</a>
-            <a href="contactos.html" class="dropdown-item-cliente">Contáctanos</a>
-          </nav>
-        </div>
+        <nav id="dropdown-cliente" class="dropdown-menu-cliente">
+          <a href="cliente.html" class="dropdown-item-cliente">Inicio</a>
+          <a href="marco-teorico.html" class="dropdown-item-cliente">Marco Teórico</a>
+          <a href="estructurado.html" class="dropdown-item-cliente">Análisis Estructurado</a>
+          <a href="objetos.html" class="dropdown-item-cliente">Orientado a Objetos</a>
+          <a href="video.html" class="dropdown-item-cliente">Video</a>
+          <a href="contactos.html" class="dropdown-item-cliente">Contáctanos</a>
+        </nav>
       </div>
-    </header>
+    </div>
+  </header>
 
-<main class="seccion-container" id="inicio-cliente">
+  <main class="seccion-container" id="inicio-cliente">
     <!-- RESUMEN RÁPIDO DEL CLIENTE -->
     <section class="seccion-hero">
       <h1>🐾 Portal del Cliente — Patitas Felices</h1>
@@ -147,7 +149,8 @@
       <div id="lista-mensajes-cliente" class="lista-vertical-cliente" style="margin-top: 1.2rem;"></div>
     </section>
   </main>
-    <!-- Botón Flotante de WhatsApp -->
+
+  <!-- Botón Flotante de WhatsApp -->
   <a href="https://wa.me/59171234567?text=Hola%20Veterinaria%20Patitas%20Felices%20%F0%9F%90%BE%2C%20quisiera%20hacer%20una%20consulta."
     class="btn-whatsapp-flotante"
     target="_blank"
