@@ -253,8 +253,3 @@
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
-.nodo-hover:hover::after,
-.item-hover:hover::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}

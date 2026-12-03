@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cliente.css">
   <link rel="stylesheet" href="secciones.css">
+    <link rel="icon" type="image/png" href="2ead70a3-161f-4f7a-a92b-b019a608b367.webp">
 </head>
 <body>
 
@@ -34,43 +35,91 @@
     </div>
   </header>
 
-  <main class="seccion-container">
+  <main class="seccion-container" id="marco-teorico-main">
+    <!-- ENCABEZADO -->
     <section class="seccion-hero">
-      <h1>📚 Marco Teórico</h1>
-      <p>Fundamentos técnicos, arquitectura web y herramientas utilizadas en el desarrollo del sistema de gestión para Veterinaria Patitas Felices.</p>
+      <h1>📚 Marco Teórico — Veterinaria Patitas Felices</h1>
+      <p>
+        Fundamentos conceptuales, arquitectónicos y tecnológicos que respaldan el diseño e implementación de la aplicación web de gestión veterinaria <strong>Patitas Felices</strong>.
+      </p>
     </section>
 
-    <div class="grid-dos-columnas">
-      <article class="card-contenido">
-        <h2>🌐 Arquitectura Web Cliente-Servidor</h2>
-        <p>El sistema opera sobre una arquitectura web moderna desplegada mediante GitHub Pages, donde la interfaz en el navegador se comunica en tiempo real con servicios en la nube sin necesidad de administrar servidores propios.</p>
-        <ul>
-          <li><strong>Frontend:</strong> HTML5 semántico, CSS3 responsivo y JavaScript ES Modules.</li>
-          <li><strong>Persistencia en la nube:</strong> Firebase Firestore para almacenamiento y sincronización en vivo.</li>
-          <li><strong>Notificaciones por correo:</strong> EmailJS para envío de códigos de verificación al registrar clientes.</li>
-        </ul>
-      </article>
+    <!-- 1. ARQUITECTURA WEB -->
+    <section id="arquitectura-web" class="card-contenido">
+      <h2>🌐 1. Arquitectura Cliente-Servidor y Desarrollo Web</h2>
+      <p>
+        El sistema se desarrolla como una aplicación web estructurada con <strong>HTML5</strong> para la organización semántica del contenido, <strong>CSS3</strong> para la presentación visual adaptable a distintos tamaños de pantalla y <strong>JavaScript (ES Modules)</strong> para la lógica interactiva y el manejo de vistas.
+      </p>
+      <p>
+        La publicación del proyecto mediante <strong>GitHub Pages</strong> facilita el despliegue de archivos estáticos y el control de versiones, permitiendo mantener actualizadas las interfaces de cliente, administración y documentación técnica desde el repositorio.
+      </p>
+      <div class="grid-dos-columnas" style="margin-top: 1rem;">
+        <div class="marco-diagrama" style="text-align: left; border-style: solid;">
+          <strong style="color: #6ee7b7;">Separación de Vistas y Roles</strong>
+          <p style="margin-top: 0.4rem;">Organiza funcionalidades diferenciadas para el portal del cliente y el panel del administrador, con un menú de navegación persistente entre secciones.</p>
+        </div>
+        <div class="marco-diagrama" style="text-align: left; border-style: solid;">
+          <strong style="color: #6ee7b7;">Mantenimiento Modular</strong>
+          <p style="margin-top: 0.4rem;">Agrupa estilos y comportamientos compartidos para evitar duplicación de código y facilitar mejoras progresivas en el sistema.</p>
+        </div>
+      </div>
+    </section>
 
-      <article class="card-contenido">
-        <h2>🗄️ Base de Datos NoSQL y Tiempo Real</h2>
-        <p>Cloud Firestore organiza la información en colecciones y documentos flexibles, permitiendo escuchar cambios instantáneos (<code>onSnapshot</code>) entre el portal de clientes y el panel de administración.</p>
-        <ul>
-          <li><strong>Colecciones principales:</strong> <code>usuarios</code>, <code>mascotas</code>, <code>citas</code>, <code>mensajes</code> y <code>config</code>.</li>
-          <li><strong>Control de roles:</strong> Separación lógica entre administrador (dueño) y clientes registrados.</li>
-          <li><strong>Disponibilidad horaria:</strong> Validación dinámica de turnos según citas confirmadas.</li>
-        </ul>
-      </article>
+    <!-- 2. BASE DE DATOS EN TIEMPO REAL -->
+    <section id="base-datos-tiempo-real" class="card-contenido">
+      <h2>🔥 2. Persistencia en la Nube y Sincronización en Tiempo Real</h2>
+      <p>
+        Para gestionar los datos del sistema sin montar un servidor de base de datos tradicional, el proyecto emplea <strong>Firebase Firestore</strong> como base de datos NoSQL basada en colecciones y documentos (<code>usuarios</code>, <code>mascotas</code>, <code>historial_clinico</code>, <code>citas</code>, <code>mensajes</code> y <code>config</code>).
+      </p>
+      <ul>
+        <li><strong>Actualización reactiva (<code>onSnapshot</code>):</strong> refleja en tiempo real los cambios en citas, horarios disponibles, fichas clínicas y mensajes sin necesidad de recargar la página.</li>
+        <li><strong>Disponibilidad de turnos:</strong> al confirmar una cita en una fecha y hora determinada, evita que ese horario se vuelva a ofrecer como libre en el mismo turno.</li>
+        <li><strong>Organización por usuario:</strong> asocia mascotas, citas, registros clínicos y mensajes a la cuenta correspondiente para mantener el orden de cada cliente.</li>
+      </ul>
+    </section>
+
+    <!-- 3. ROLES, VERIFICACIÓN Y COMUNICACIÓN -->
+    <section id="roles-seguridad" class="card-contenido">
+      <h2>🛡️ 3. Control de Acceso, Verificación y Canales de Atención</h2>
+      <p>
+        La aplicación diferencia los permisos entre <strong>Cliente</strong> y <strong>Administrador</strong>: el cliente gestiona sus mascotas, consulta vacunas y recetas, solicita citas y envía consultas; el administrador configura horarios, aprueba o rechaza citas, registra controles clínicos y revisa la bandeja de mensajes.
+      </p>
+      <p>
+        El flujo de registro incorpora <strong>EmailJS</strong> para validar correos mediante códigos de verificación, mientras que el acceso directo a <strong>WhatsApp</strong> brinda un canal ágil para consultas o coordinaciones rápidas.
+      </p>
+    </section>
+
+    <!-- 4. DOMINIO DE GESTIÓN VETERINARIA -->
+    <section id="gestion-veterinaria" class="card-contenido">
+      <h2>🐾 4. Gestión Clínica y Operativa en Veterinaria</h2>
+      <p>
+        Un sistema digital centralizado ordena la información cotidiana de la clínica y mejora el seguimiento de cada paciente:
+      </p>
+      <ul>
+        <li><strong>Ficha clínica, vacunas y recetas:</strong> reúne consultas, vacunas aplicadas, dosis de tratamiento y próximas fechas de refuerzo o control.</li>
+        <li><strong>Catálogo de servicios y agenda:</strong> presenta los servicios disponibles junto con su duración y costo referencial antes de solicitar un turno.</li>
+        <li><strong>Recordatorios y seguimiento:</strong> destaca próximas fechas de refuerzo y citas confirmadas para que el tutor no pase por alto controles importantes.</li>
+      </ul>
+    </section>
+
+    <!-- NAVEGACIÓN ENTRE SECCIONES -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <a href="cliente.html" class="btn-outline">← Volver al Portal</a>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="estructurado.html" class="btn-outline">Análisis Estructurado →</a>
+        <a href="objetos.html" class="btn-glow">Orientado a Objetos →</a>
+      </div>
     </div>
-
-    <article class="card-contenido">
-      <h2>🎯 Justificación del Sistema</h2>
-      <p>Centralizar el registro de mascotas, la solicitud de citas médicas y la mensajería directa reduce tiempos de espera, evita choques de horarios confirmados y mantiene el historial de consultas ordenado y accesible desde cualquier dispositivo.</p>
-    </article>
   </main>
 
   <a href="https://wa.me/59171234567?text=Hola%20Veterinaria%20Patitas%20Felices%20%F0%9F%90%BE%2C%20quisiera%20hacer%20una%20consulta."
-     class="btn-whatsapp-flotante" target="_blank" rel="noopener noreferrer">
-    <span>💬</span> Contáctanos al WhatsApp
+     class="btn-whatsapp-flotante"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+      <path fill="currentColor" d="M16 2C8.268 2 2 8.268 2 16c0 2.75.797 5.316 2.172 7.484L2.75 29.25l5.938-1.39A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6c-2.29 0-4.42-.688-6.197-1.868l-.444-.295-3.524.825.75-3.437-.326-.518A11.52 11.52 0 0 1 4.4 16C4.4 9.602 9.602 4.4 16 4.4S27.6 9.602 27.6 16 22.398 27.6 16 27.6zm6.36-8.68c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.364-.203.232-.406.26-.754.087-.348-.174-1.47-.542-2.8-1.73-1.035-.923-1.734-2.063-1.937-2.411-.203-.348-.022-.536.152-.709.156-.155.348-.406.522-.61.174-.203.232-.348.348-.58.116-.232.058-.435-.029-.61-.087-.174-.784-1.888-1.075-2.584-.283-.678-.57-.586-.784-.597l-.668-.012c-.232 0-.61.087-.928.435-.32.348-1.22 1.19-1.22 2.903 0 1.713 1.248 3.368 1.422 3.6.174.232 2.456 3.75 5.95 5.258.831.359 1.48.573 1.986.734.835.265 1.595.228 2.195.138.67-.1 2.06-.842 2.35-1.655.29-.813.29-1.51.203-1.655-.087-.145-.32-.232-.668-.406z"/>
+    </svg>
   </a>
 
   <script type="module" src="secciones.js"></script>

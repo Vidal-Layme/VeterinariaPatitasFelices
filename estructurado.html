@@ -7,158 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cliente.css">
   <link rel="stylesheet" href="secciones.css">
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-
-    .intro-estructurado {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(15, 31, 25, 0.92));
-      border: 1px solid rgba(110, 231, 183, 0.28);
-      border-radius: 18px;
-      padding: 2rem;
-    }
-
-    .intro-estructurado h1 {
-      color: #6ee7b7;
-      font-size: 1.9rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .intro-estructurado p {
-      color: #e5e7eb;
-      line-height: 1.65;
-      margin-bottom: 0;
-    }
-
-    .panel-botones-mapa {
-      background: #0f1f19;
-      border: 1px solid rgba(110, 231, 183, 0.22);
-      border-radius: 18px;
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.4rem;
-    }
-
-    .panel-botones-mapa h2 {
-      color: #6ee7b7;
-      font-size: 1.3rem;
-      margin: 0;
-    }
-
-    .grupo-botones-nivel {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .etiqueta-grupo {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #9ca3af;
-    }
-
-    .fila-botones-llamativos {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    /* Botón visual llamativo con tooltip hover de 2 líneas */
-    .btn-concepto-hover {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 0.8rem 1.2rem;
-      border-radius: 14px;
-      color: #f9fafb;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.12));
-      border: 1px solid rgba(110, 231, 183, 0.4);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-
-    .btn-concepto-hover.principal {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #062016;
-      border-color: #6ee7b7;
-      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
-    }
-
-    .btn-concepto-hover.subtema {
-      background: rgba(255, 255, 255, 0.04);
-      color: #d1fae5;
-      border-color: rgba(110, 231, 183, 0.25);
-    }
-
-    .btn-concepto-hover:hover {
-      transform: translateY(-3px) scale(1.02);
-      border-color: #6ee7b7;
-      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.35);
-    }
-
-.btn-concepto-hover::after,
-.btn-uml-hover::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: calc(100% + 12px);
-  left: 50%;
-  transform: translateX(-50%) translateY(5px);
-  width: 290px;
-  max-width: 85vw;
-  white-space: normal;
-  word-wrap: break-word;
-  background: #06100c;
-  color: #f3f4f6;
-  border: 1px solid #10b981;
-  border-radius: 12px;
-  padding: 0.7rem 0.9rem;
-  font-size: 0.8rem;
-  font-weight: 400;
-  line-height: 1.4;
-  text-align: left;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 60;
-}
-
-.btn-concepto-hover:hover::after,
-.btn-uml-hover:hover::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-    .btn-concepto-hover:hover::after {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .bloque-ancla {
-      scroll-margin-top: 90px;
-    }
-
-    .volver-arriba {
-      display: inline-block;
-      margin-top: 0.8rem;
-      color: #6ee7b7;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .volver-arriba:hover {
-      text-decoration: underline;
-    }
-  </style>
+    <link rel="icon" type="image/png" href="2ead70a3-161f-4f7a-a92b-b019a608b367.webp">
 </head>
 <body>
 
@@ -186,153 +35,184 @@
     </div>
   </header>
 
-  <main class="seccion-container" id="top-estructurado">
-    <!-- QUÉ ES EL ANÁLISIS ESTRUCTURADO -->
-    <section class="intro-estructurado">
-      <h1>🧩 Análisis Estructurado</h1>
+  <main class="seccion-container" id="estructurado-main">
+    <!-- ENCABEZADO -->
+    <section class="seccion-hero">
+      <h1>📊 Análisis Estructurado — Veterinaria Patitas Felices</h1>
       <p>
-        El <strong>análisis estructurado</strong> es una metodología de ingeniería de software enfocada en definir con claridad <strong>qué debe hacer el sistema</strong>, los datos que maneja y cómo fluye la información entre procesos antes de pasar al diseño técnico o programación. Su paradigma se clasifica mediante el <strong>Modelo Esencial</strong>.
+        Representación funcional del sistema mediante el <strong>Modelo Ambiental</strong> (contexto, entidades externas y eventos) y el <strong>Modelo de Comportamiento</strong> (procesos, flujos de datos y almacenes en Firestore).
       </p>
     </section>
 
-    <!-- BOTONES LLAMATIVOS CON HOVER DE 2 LÍNEAS Y SALTO DIRECTO -->
-    <section class="panel-botones-mapa">
-      <h2>⚡ Mapa Interactivo (Pasa el cursor o haz clic)</h2>
+    <!-- ESQUEMA INTERACTIVO CON TOOLTIP COMPLETO -->
+    <section class="card-contenido">
+      <h2>🧭 Mapa Interactivo del Análisis Estructurado</h2>
+      <p>Pasa el cursor sobre cada bloque para revisar su función dentro del modelo del sistema:</p>
 
-      <div class="grupo-botones-nivel">
-        <span class="etiqueta-grupo">Clasificación Principal</span>
-        <div class="fila-botones-llamativos">
-          <a href="#modelo-esencial"
-             class="btn-concepto-hover principal"
-             data-tooltip="Define los requisitos fundamentales del negocio sin depender de tecnología. Se divide en modelo ambiental y modelo de comportamiento.">
-            🧭 Modelo Esencial
-          </a>
+      <div class="esquema-hover">
+        <div class="nodo-hover nivel-1" data-tooltip="Sistema de Gestión Veterinaria Patitas Felices: coordina mascotas, fichas clínicas, citas, horarios y mensajes.">
+          🐾 Sistema Patitas Felices
         </div>
-      </div>
 
-      <div class="grupo-botones-nivel">
-        <span class="etiqueta-grupo">Modelos del Modelo Esencial</span>
-        <div class="fila-botones-llamativos">
-          <a href="#modelo-ambiental"
-             class="btn-concepto-hover"
-             data-tooltip="Delimita la frontera entre el sistema y su entorno externo. Identifica qué entra y sale frente a usuarios y agentes.">
-            🌍 Modelo Ambiental
-          </a>
-          <a href="#modelo-comportamiento"
-             class="btn-concepto-hover"
-             data-tooltip="Describe cómo se procesan, transforman y almacenan los datos internamente. Detalla la lógica del sistema paso a paso.">
-            ⚙️ Modelo de Comportamiento
-          </a>
-        </div>
-      </div>
+        <div class="grid-modelos">
+          <!-- MODELO AMBIENTAL -->
+          <div class="caja-modelo">
+            <div class="nodo-hover nivel-2" data-tooltip="Modelo Ambiental: define qué interactúa con el sistema desde afuera y qué eventos disparan procesos.">
+              🌍 Modelo Ambiental
+            </div>
 
-      <div class="grupo-botones-nivel">
-        <span class="etiqueta-grupo">Elementos del Modelo Ambiental</span>
-        <div class="fila-botones-llamativos">
-          <a href="#declaracion-propositos"
-             class="btn-concepto-hover subtema"
-             data-tooltip="Resume en pocas líneas el objetivo central y alcance del sistema. Sirve como guía clara de lo que debe resolver.">
-            🎯 Declaración de Propósitos
-          </a>
-          <a href="#diagrama-contexto"
-             class="btn-concepto-hover subtema"
-             data-tooltip="Muestra el sistema como un solo proceso conectado a entidades externas. Resume las entradas y salidas principales de información.">
-            🗺️ Diagrama de Contexto
-          </a>
-          <a href="#lista-acontecimientos"
-             class="btn-concepto-hover subtema"
-             data-tooltip="Enumera los eventos o estímulos externos a los que responde el sistema. Cada acontecimiento activa un proceso o respuesta.">
-            📌 Lista de Acontecimientos
-          </a>
-        </div>
-      </div>
+            <div class="nodo-hover nivel-3" data-tooltip="Entidades Externas: actores que envían o reciben información del sistema.">
+              👥 Entidades Externas
+            </div>
+            <ul class="lista-hover">
+              <li class="item-hover" data-tooltip="Cliente / Tutor: registra mascotas, consulta historial y vacunas, solicita citas y envía consultas.">
+                🐶 Cliente / Tutor
+              </li>
+              <li class="item-hover" data-tooltip="Administrador / Veterinaria: gestiona horarios, aprueba citas, registra controles clínicos y atiende mensajes.">
+                🛡️ Administrador / Clínica
+              </li>
+              <li class="item-hover" data-tooltip="Servicios Externos: Firestore para datos en vivo, EmailJS para códigos de acceso y WhatsApp para contacto directo.">
+                ☁️ Servicios Externos (Firestore / EmailJS / WhatsApp)
+              </li>
+            </ul>
 
-      <div class="grupo-botones-nivel">
-        <span class="etiqueta-grupo">Elementos del Modelo de Comportamiento</span>
-        <div class="fila-botones-llamativos">
-          <a href="#dfd-niveles"
-             class="btn-concepto-hover subtema"
-             data-tooltip="Descompone el sistema en procesos por niveles, de lo general a lo detalle. Muestra el flujo de datos entre procesos y almacenes.">
-            🔀 Diagrama de Flujo de Datos por Niveles
-          </a>
-          <a href="#diagrama-er"
-             class="btn-concepto-hover subtema"
-             data-tooltip="Representa las entidades principales, sus atributos y relaciones entre sí. Sirve de base para estructurar ordenadamente los datos.">
-            🗄️ Diagrama de Entidad y Relación
-          </a>
+            <div class="nodo-hover nivel-3" data-tooltip="Eventos Principales: sucesos que activan las funciones del sistema.">
+              ⚡ Eventos Clave
+            </div>
+            <ul class="lista-hover">
+              <li class="item-hover" data-tooltip="Registro y ficha: alta de mascota y registro de vacunas, consultas, recetas o próximas fechas.">
+                📋 Registro de Mascota y Ficha Clínica
+              </li>
+              <li class="item-hover" data-tooltip="Gestión de turnos: solicitud de cita en horario libre y confirmación o rechazo por administración.">
+                📅 Solicitud y Confirmación de Cita
+              </li>
+              <li class="item-hover" data-tooltip="Comunicación: envío de mensajes desde el portal y actualización en tiempo real de recordatorios.">
+                ✉️ Envío de Mensajes y Recordatorios
+              </li>
+            </ul>
+          </div>
+
+          <!-- MODELO DE COMPORTAMIENTO -->
+          <div class="caja-modelo">
+            <div class="nodo-hover nivel-2" data-tooltip="Modelo de Comportamiento: detalla los procesos que transforman entradas en salidas y dónde se guardan.">
+              ⚙️ Modelo de Comportamiento
+            </div>
+
+            <div class="nodo-hover nivel-3" data-tooltip="Procesos Principales (DFD): transforman datos de usuario en registros y vistas actualizadas.">
+              🔄 Procesos del Sistema
+            </div>
+            <ul class="lista-hover">
+              <li class="item-hover" data-tooltip="P1 - Gestión de Mascotas e Historial: guarda mascotas y agrega vacunas, consultas o recetas vinculadas.">
+                P1. Gestionar Mascotas e Historial
+              </li>
+              <li class="item-hover" data-tooltip="P2 - Agenda y Disponibilidad: filtra horarios ocupados por citas confirmadas y actualiza estados.">
+                P2. Controlar Citas y Horarios
+              </li>
+              <li class="item-hover" data-tooltip="P3 - Mensajes y Alertas: almacena consultas y genera recordatorios de próximas fechas y citas.">
+                P3. Procesar Mensajes y Recordatorios
+              </li>
+            </ul>
+
+            <div class="nodo-hover nivel-3" data-tooltip="Almacenes de Datos (Firestore): colecciones donde persiste la información del sistema.">
+              🗄️ Almacenes de Datos
+            </div>
+            <ul class="lista-hover">
+              <li class="item-hover" data-tooltip="Colecciones 'usuarios' y 'mascotas': almacenan cuentas registradas y datos básicos de cada animal.">
+                📁 usuarios / mascotas
+              </li>
+              <li class="item-hover" data-tooltip="Colecciones 'historial_clinico' y 'citas': guardan vacunas, recetas, turnos y estados de atención.">
+                📁 historial_clinico / citas
+              </li>
+              <li class="item-hover" data-tooltip="Colecciones 'mensajes' y 'config': conservan consultas enviadas y la lista de horarios configurados.">
+                📁 mensajes / config
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN: MODELO ESENCIAL -->
-    <article id="modelo-esencial" class="card-contenido bloque-ancla">
-      <h2>🧭 Modelo Esencial</h2>
-      <p>Representa los requisitos fundamentales del sistema y las reglas del negocio sin atarse todavía a plataformas, lenguajes o hardware. Está constituido por el <strong>Modelo Ambiental</strong> y el <strong>Modelo de Comportamiento</strong>.</p>
-      <a href="#top-estructurado" class="volver-arriba">↑ Volver a los botones</a>
-    </article>
-
-    <!-- SECCIÓN: MODELO AMBIENTAL -->
-    <article id="modelo-ambiental" class="card-contenido bloque-ancla">
-      <h2>🌍 Modelo Ambiental</h2>
-      <p>Define la frontera exacta entre el sistema de Veterinaria Patitas Felices y su entorno externo (clientes, administrador, mascotas y servicios externos), precisando qué estímulos recibe y qué respuestas emite.</p>
-
-      <div id="declaracion-propositos" class="bloque-ancla" style="margin-top: 1.2rem;">
-        <h3>🎯 Declaración de Propósitos</h3>
-        <p>Resume en una descripción concisa qué hace el sistema y para qué existe: permitir el registro de mascotas, la solicitud y control de citas veterinarias, la gestión de horarios y la comunicación directa con la clínica.</p>
-      </div>
-
-      <div id="diagrama-contexto" class="bloque-ancla" style="margin-top: 1.2rem;">
-        <h3>🗺️ Diagrama de Contexto</h3>
-        <p>Representa todo el sistema como un único proceso central interactuando con actores externos como el <strong>Cliente</strong> (registra mascotas, pide citas, envía mensajes) y el <strong>Administrador</strong> (gestiona horarios, aprueba citas, lee mensajes).</p>
-        <div class="marco-diagrama">
-        <img src="diagrama-contexto.png" alt="Diagrama de Contexto - Veterinaria Patitas Felices">
-        </div>
-      </div>
-
-      <div id="lista-acontecimientos" class="bloque-ancla" style="margin-top: 1.2rem;">
-        <h3>📌 Lista de Acontecimientos</h3>
+    <!-- DETALLE DEL MODELO AMBIENTAL Y COMPORTAMIENTO -->
+    <div class="grid-dos-columnas">
+      <section class="card-contenido">
+        <h2>🌍 Especificación del Modelo Ambiental</h2>
+        <p>
+          Delimita la frontera entre el sistema y su entorno operativo:
+        </p>
         <ul>
-          <li>El cliente solicita registrarse o iniciar sesión en el sistema.</li>
-          <li>El cliente inscribe o elimina una mascota en su perfil.</li>
-          <li>El cliente solicita una cita eligiendo fecha, hora y servicio.</li>
-          <li>El cliente envía un mensaje o consulta a la veterinaria.</li>
-          <li>El administrador agrega/elimina horarios o confirma/rechaza citas.</li>
+          <li><strong>Lista de acontecimientos:</strong> registro de mascota, registro de vacuna/consulta/receta, solicitud de cita, cambio de estado de cita, configuración de horarios y envío de mensajes.</li>
+          <li><strong>Entradas y salidas:</strong> el cliente ingresa datos de mascotas, fechas y mensajes; el sistema devuelve disponibilidad horaria, recordatorios, historial y estado de citas.</li>
         </ul>
+      </section>
+
+      <section class="card-contenido">
+        <h2>⚙️ Especificación del Modelo de Comportamiento</h2>
+        <p>
+          Describe cómo circulan los datos entre procesos y almacenes:
+        </p>
+        <ul>
+          <li><strong>Diagramas de Flujo de Datos (DFD):</strong> muestran cómo las acciones del cliente y del administrador leen y escriben en Firestore.</li>
+          <li><strong>Sincronización en vivo:</strong> los cambios confirmados en citas o horarios se reflejan de inmediato en las vistas conectadas.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ESPACIO PARA DIAGRAMAS ESTRUCTURADOS -->
+<!-- DIAGRAMAS ESTRUCTURADOS SEPARADOS -->
+    <section class="card-contenido">
+      <h2>🖼️ 1. Diagrama de Contexto del Sistema</h2>
+      <p>
+        Muestra la frontera general de <strong>Patitas Felices</strong> y su intercambio de datos con el Cliente, el Administrador y los servicios externos (Firestore, EmailJS y WhatsApp).
+      </p>
+      <div class="marco-diagrama">
+        <p style="color: #9ca3af; margin: 0;">
+          📌 Espacio para tu imagen del <strong>Diagrama de Contexto</strong> (ej. <code>img/diagrama-contexto.png</code>).
+        </p>
       </div>
+    </section>
 
-      <a href="#top-estructurado" class="volver-arriba">↑ Volver a los botones</a>
-    </article>
-
-    <!-- SECCIÓN: MODELO DE COMPORTAMIENTO -->
-    <article id="modelo-comportamiento" class="card-contenido bloque-ancla">
-      <h2>⚙️ Modelo de Comportamiento</h2>
-      <p>Detalla cómo se procesan, validan y almacenan los datos dentro del sistema para responder a los acontecimientos del entorno.</p>
-
-      <div id="dfd-niveles" class="bloque-ancla" style="margin-top: 1.2rem;">
-        <h3>🔀 Diagrama de Flujo de Datos por Niveles</h3>
-        <p>Organiza los procesos internos de forma jerárquica (Nivel 0, Nivel 1, etc.), mostrando cómo viajan los datos entre procesos (autenticación, gestión de mascotas, agenda de citas, mensajería) y almacenes de datos (<code>usuarios</code>, <code>mascotas</code>, <code>citas</code>, <code>mensajes</code>, <code>config</code>).</p>
-        <div class="marco-diagrama">
-          <p style="color: #9ca3af; font-size: 0.9rem;">Espacio para tu Diagrama de Flujo de Datos por Niveles</p>
-          <!-- <img src="dfd-niveles.png" alt="Diagrama de Flujo de Datos por Niveles"> -->
-        </div>
+    <section class="card-contenido">
+      <h2>🔄 2. Diagrama de Flujo de Datos (DFD — Nivel 0 y Detalle)</h2>
+      <p>
+        Detalla el recorrido de la información entre los procesos de mascotas/historial, citas/horarios y mensajes/recordatorios junto con los almacenes en Firestore.
+      </p>
+      <div class="marco-diagrama">
+        <p style="color: #9ca3af; margin: 0;">
+          📌 Espacio para tu imagen del <strong>DFD</strong> (ej. <code>img/dfd-patitas-felices.png</code>).
+        </p>
       </div>
+    </section>
 
-      <div id="diagrama-er" class="bloque-ancla" style="margin-top: 1.2rem;">
-        <h3>🗄️ Diagrama de Entidad y Relación</h3>
-        <p>Modela las entidades clave y sus vínculos: un <strong>Usuario (Cliente)</strong> registra una o más <strong>Mascotas</strong>, solicita <strong>Citas</strong> sobre un horario y envía <strong>Mensajes</strong>, mientras el <strong>Administrador</strong> administra los <strong>Horarios</strong> y estados de las citas.</p>
-        <div class="marco-diagrama">
-          <p style="color: #9ca3af; font-size: 0.9rem;">Espacio para tu Diagrama de Entidad y Relación (ER)</p>
-          <!-- <img src="diagrama-er.png" alt="Diagrama de Entidad y Relación"> -->
-        </div>
+    <section class="card-contenido">
+      <h2>🗄️ 3. Modelo Entidad-Relación (E-R)</h2>
+      <p>
+        Representa las entidades principales del dominio (Usuarios, Mascotas, Historial Clínico, Citas, Mensajes y Horarios) y cómo se vinculan entre sí.
+      </p>
+      <div class="marco-diagrama">
+        <p style="color: #9ca3af; margin: 0;">
+          📌 Espacio para tu imagen del <strong>Diagrama Entidad-Relación</strong> (ej. <code>img/modelo-er.png</code>).
+        </p>
       </div>
+    </section>
 
-      <a href="#top-estructurado" class="volver-arriba">↑ Volver a los botones</a>
-    </article>
+    <!-- NAVEGACIÓN ENTRE SECCIONES -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <a href="marco-teorico.html" class="btn-outline">← Marco Teórico</a>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="objetos.html" class="btn-glow">Orientado a Objetos (UML) →</a>
+        <a href="video.html" class="btn-outline">Video →</a>
+      </div>
+    </div>
   </main>
 
   <a href="https://wa.me/59171234567?text=Hola%20Veterinaria%20Patitas%20Felices%20%F0%9F%90%BE%2C%20quisiera%20hacer%20una%20consulta."
-     class="btn-whatsapp-flotante" target="_blank" rel="noopener noreferrer">
-    <span>💬</span> Contáctanos al WhatsApp
+     class="btn-whatsapp-flotante"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+      <path fill="currentColor" d="M16 2C8.268 2 2 8.268 2 16c0 2.75.797 5.316 2.172 7.484L2.75 29.25l5.938-1.39A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6c-2.29 0-4.42-.688-6.197-1.868l-.444-.295-3.524.825.75-3.437-.326-.518A11.52 11.52 0 0 1 4.4 16C4.4 9.602 9.602 4.4 16 4.4S27.6 9.602 27.6 16 22.398 27.6 16 27.6zm6.36-8.68c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.364-.203.232-.406.26-.754.087-.348-.174-1.47-.542-2.8-1.73-1.035-.923-1.734-2.063-1.937-2.411-.203-.348-.022-.536.152-.709.156-.155.348-.406.522-.61.174-.203.232-.348.348-.58.116-.232.058-.435-.029-.61-.087-.174-.784-1.888-1.075-2.584-.283-.678-.57-.586-.784-.597l-.668-.012c-.232 0-.61.087-.928.435-.32.348-1.22 1.19-1.22 2.903 0 1.713 1.248 3.368 1.422 3.6.174.232 2.456 3.75 5.95 5.258.831.359 1.48.573 1.986.734.835.265 1.595.228 2.195.138.67-.1 2.06-.842 2.35-1.655.29-.813.29-1.51.203-1.655-.087-.145-.32-.232-.668-.406z"/>
+    </svg>
   </a>
 
   <script type="module" src="secciones.js"></script>

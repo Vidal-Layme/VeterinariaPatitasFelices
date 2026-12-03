@@ -4,36 +4,73 @@
   margin-right: 12px;
 }
 
+/* CONTENEDOR PRINCIPAL CENTRADO (EVITA BORDE A BORDE) */
+#inicio-cliente.seccion-container,
 .portal-container {
-  max-width: 1100px;
-  margin: 2.5rem auto;
-  padding: 0 1.5rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  max-width: 1120px;
+  width: calc(100% - 2.5rem);
+  margin: 2.2rem auto 5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
 }
 
+/* TARJETAS DE SECCIÓN CON ESTILO DE LA VETERINARIA */
+#inicio-cliente .seccion-hero,
+#inicio-cliente .card-contenido,
 .panel-box {
   background: radial-gradient(circle at top right, #082218 0%, #030f0a 100%);
   border: 2px solid rgba(16, 185, 129, 0.35);
-  border-radius: 22px;
-  padding: 2rem;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  border-radius: 20px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
 }
 
+#inicio-cliente .seccion-hero {
+  text-align: center;
+}
+
+#inicio-cliente .seccion-hero h1 {
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+}
+
+#inicio-cliente .seccion-hero p {
+  color: #9ca3af;
+  margin: 0 auto;
+  max-width: 720px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+#inicio-cliente .card-contenido h2,
 .panel-box h2 {
   color: #ffffff;
   margin-top: 0;
-  font-size: 1.45rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.35rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
+#inicio-cliente .card-contenido > p,
 .panel-box p.desc {
   color: #9ca3af;
   font-size: 0.92rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.5;
+}
+
+/* GRID DE 2 COLUMNAS */
+#inicio-cliente .grid-dos-columnas,
+.grid-dos-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
 }
 
 .bloque-horarios {
@@ -56,7 +93,7 @@
 
 .badge-hora {
   background: rgba(16, 185, 129, 0.15);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--accent, #10b981);
   color: #a7f3d0;
   padding: 0.4rem 0.85rem;
   border-radius: 20px;
@@ -68,12 +105,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-}
-
-.grid-dos-columnas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.8rem;
 }
 
 .form-portal label {
@@ -96,12 +127,13 @@
   font-family: inherit;
   font-size: 0.95rem;
   outline: none;
+  box-sizing: border-box;
 }
 
 .form-portal input:focus,
 .form-portal select:focus,
 .form-portal textarea:focus {
-  border-color: var(--accent);
+  border-color: var(--accent, #10b981);
 }
 
 .titulo-lista {
@@ -121,7 +153,7 @@
 
 .item-card {
   background: rgba(3, 15, 10, 0.85);
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid var(--accent, #10b981);
   padding: 0.9rem 1rem;
   border-radius: 10px;
   font-size: 0.9rem;
@@ -140,7 +172,20 @@
 }
 
 @media (max-width: 820px) {
+  #inicio-cliente.seccion-container,
   .portal-container {
+    width: calc(100% - 1.25rem);
+    margin: 1.25rem auto 5rem;
+  }
+
+  #inicio-cliente .seccion-hero,
+  #inicio-cliente .card-contenido,
+  .panel-box {
+    padding: 1.2rem;
+  }
+
+  #inicio-cliente .grid-dos-columnas,
+  .grid-dos-columnas {
     grid-template-columns: 1fr;
   }
 }
@@ -206,4 +251,122 @@
 .dropdown-item-cliente:hover {
   background: rgba(16, 185, 129, 0.16);
   color: #6ee7b7;
+}
+
+/* ==========================================
+   INTERFAZ COMPLETA CLIENTE: SERVICIOS, FICHA Y RECORDATORIOS
+   ========================================== */
+.grid-servicios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 1rem;
+}
+
+.servicio-card {
+  background: rgba(3, 15, 10, 0.85);
+  border: 1px solid rgba(110, 231, 183, 0.22);
+  border-radius: 14px;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.servicio-card h3 {
+  color: #6ee7b7;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.servicio-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #a7f3d0;
+  font-weight: 600;
+}
+
+.form-grid-cliente {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+}
+
+.form-vertical-cliente {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.form-grid-cliente input,
+.form-grid-cliente select,
+.form-vertical-cliente input,
+.form-vertical-cliente select,
+.form-vertical-cliente textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(3, 15, 10, 0.9);
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  border-radius: 10px;
+  padding: 0.78rem 0.95rem;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.form-grid-cliente select option,
+.form-vertical-cliente select option {
+  background: #0f1f19;
+  color: #ffffff;
+}
+
+.ficha-clinica-box {
+  background: rgba(16, 185, 129, 0.07);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  border-radius: 16px;
+  padding: 1.4rem;
+}
+
+.ficha-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.lista-clinica-items,
+.lista-vertical-cliente {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.item-tarjeta-cliente {
+  background: rgba(3, 15, 10, 0.85);
+  border: 1px solid rgba(110, 231, 183, 0.18);
+  border-left: 4px solid #10b981;
+  border-radius: 12px;
+  padding: 0.95rem 1.1rem;
+  height: auto;
+  overflow: visible;
+}
+
+.item-tarjeta-cliente p {
+  margin: 0.35rem 0 0;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.recordatorio-alerta {
+  background: rgba(16, 185, 129, 0.12);
+  border-left: 4px solid #10b981;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
 }

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cliente.css">
   <link rel="stylesheet" href="secciones.css">
+    <link rel="icon" type="image/png" href="2ead70a3-161f-4f7a-a92b-b019a608b367.webp">
 </head>
 <body>
 
@@ -34,41 +35,117 @@
     </div>
   </header>
 
-  <main class="seccion-container">
+  <main class="seccion-container" id="contactos-main">
+    <!-- ENCABEZADO -->
     <section class="seccion-hero">
-      <h1>📩 Contáctanos</h1>
-      <p>Escríbenos directamente a la nube o comunícate por WhatsApp para consultas, emergencias o dudas sobre tu mascota.</p>
+      <h1>📞 Contáctanos — Veterinaria Patitas Felices</h1>
+      <p>
+        ¿Tienes dudas sobre consultas, vacunas, horarios o urgencias para tu mascota? Escríbenos directo desde el portal o comunícate por nuestros canales de atención.
+      </p>
     </section>
 
+    <!-- DATOS DE CONTACTO + FORMULARIO EN VIVO -->
     <div class="grid-dos-columnas">
-      <article class="card-contenido">
-        <h2>✉️ Enviar Mensaje Directo</h2>
+      <!-- INFORMACIÓN DE LA CLÍNICA -->
+      <section class="card-contenido">
+        <h2>🏥 Canales de Atención</h2>
+        <p>Estamos disponibles para orientarte y coordinar la atención de tu compañero peludo:</p>
+
+        <ul>
+          <li><strong>📍 Ubicación:</strong> Av. Principal #123 — Atención Clínica Veterinaria</li>
+          <li><strong>🕒 Horario habitual:</strong> Lunes a Sábado de 09:00 a 18:00</li>
+          <li><strong>📱 WhatsApp directo:</strong> +591 71234567</li>
+          <li><strong>✉️ Correo de atención:</strong> contacto@patitasfelices.bo</li>
+          <li><strong>🚨 Emergencias:</strong> Atención prioritaria previa coordinación</li>
+        </ul>
+
+        <div style="margin-top: 1.3rem;">
+          <a href="https://wa.me/59171234567?text=Hola%20Veterinaria%20Patitas%20Felices%20%F0%9F%90%BE%2C%20quisiera%20hacer%20una%20consulta."
+             class="btn-glow"
+             target="_blank"
+             rel="noopener noreferrer"
+             style="display: inline-block; text-decoration: none;">
+            Escribir por WhatsApp 💬
+          </a>
+        </div>
+      </section>
+
+      <!-- FORMULARIO DIRECTO A FIRESTORE -->
+      <section class="card-contenido">
+        <h2>✉️ Envíanos tu Consulta</h2>
+        <p>Tu mensaje llegará directo a la bandeja del administrador en tiempo real:</p>
+
         <form id="form-contacto-directo" class="form-contacto-pagina">
           <input type="text" id="contacto-nombre" placeholder="Tu nombre completo" required>
           <input type="email" id="contacto-correo" placeholder="Tu correo electrónico" required>
-          <input type="text" id="contacto-asunto" placeholder="Asunto (Ej. Vacunación, Consulta general)" required>
-          <textarea id="contacto-mensaje" rows="4" placeholder="Escribe aquí tu mensaje para Veterinaria Patitas Felices..." required></textarea>
-          <button type="submit" class="btn-glow">Enviar Mensaje 🚀</button>
+          <input type="text" id="contacto-asunto" placeholder="Asunto (Ej. Vacunas, Consulta, Horarios)" required>
+          <textarea id="contacto-mensaje" rows="4" placeholder="Escribe tu consulta o detalle sobre tu mascota..." required></textarea>
+          <button type="submit" class="btn-glow">Enviar Consulta 🚀</button>
         </form>
-      </article>
 
-      <article class="card-contenido">
-        <h2>📍 Canales de Atención</h2>
-        <ul>
-          <li><strong>Veterinaria:</strong> Patitas Felices 🐾</li>
-          <li><strong>Correo de administración:</strong> vidal26m@gmail.com</li>
-          <li><strong>WhatsApp directo:</strong> Usa el botón flotante verde en la esquina inferior derecha.</li>
-          <li><strong>Horarios:</strong> Sujetos a los turnos publicados en el panel administrativo.</li>
-        </ul>
-      </article>
+        <p id="estado-envio-contacto" style="margin-top: 0.85rem; color: #6ee7b7; font-weight: 600;"></p>
+      </section>
+    </div>
+
+    <!-- NAVEGACIÓN ENTRE SECCIONES -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <a href="video.html" class="btn-outline">← Video Demostrativo</a>
+      <a href="cliente.html" class="btn-glow">Volver al Portal Principal 🐾</a>
     </div>
   </main>
 
   <a href="https://wa.me/59171234567?text=Hola%20Veterinaria%20Patitas%20Felices%20%F0%9F%90%BE%2C%20quisiera%20hacer%20una%20consulta."
-     class="btn-whatsapp-flotante" target="_blank" rel="noopener noreferrer">
-    <span>💬</span> Contáctanos al WhatsApp
+     class="btn-whatsapp-flotante"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+      <path fill="currentColor" d="M16 2C8.268 2 2 8.268 2 16c0 2.75.797 5.316 2.172 7.484L2.75 29.25l5.938-1.39A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6c-2.29 0-4.42-.688-6.197-1.868l-.444-.295-3.524.825.75-3.437-.326-.518A11.52 11.52 0 0 1 4.4 16C4.4 9.602 9.602 4.4 16 4.4S27.6 9.602 27.6 16 22.398 27.6 16 27.6zm6.36-8.68c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.364-.203.232-.406.26-.754.087-.348-.174-1.47-.542-2.8-1.73-1.035-.923-1.734-2.063-1.937-2.411-.203-.348-.022-.536.152-.709.156-.155.348-.406.522-.61.174-.203.232-.348.348-.58.116-.232.058-.435-.029-.61-.087-.174-.784-1.888-1.075-2.584-.283-.678-.57-.586-.784-.597l-.668-.012c-.232 0-.61.087-.928.435-.32.348-1.22 1.19-1.22 2.903 0 1.713 1.248 3.368 1.422 3.6.174.232 2.456 3.75 5.95 5.258.831.359 1.48.573 1.986.734.835.265 1.595.228 2.195.138.67-.1 2.06-.842 2.35-1.655.29-.813.29-1.51.203-1.655-.087-.145-.32-.232-.668-.406z"/>
+    </svg>
   </a>
 
   <script type="module" src="secciones.js"></script>
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const sesion = JSON.parse(localStorage.getItem("sesionActiva"));
+    const inputNombre = document.getElementById("contacto-nombre");
+    const inputCorreo = document.getElementById("contacto-correo");
+    const formContacto = document.getElementById("form-contacto-directo");
+    const estadoEnvio = document.getElementById("estado-envio-contacto");
+
+    // Autocompleta nombre y correo si ya inició sesión
+    if (sesion) {
+      if (inputNombre && sesion.nombre) inputNombre.value = sesion.nombre;
+      if (inputCorreo && sesion.email) inputCorreo.value = sesion.email;
+    }
+
+if (formContacto) {
+      formContacto.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          await addDoc(collection(db, "mensajes"), {
+            nombre: inputNombre.value.trim(),
+            correo: inputCorreo.value.trim(),
+            asunto: document.getElementById("contacto-asunto").value.trim(),
+            texto: document.getElementById("contacto-mensaje").value.trim(),
+            fecha: new Date().toLocaleString([], { dateStyle: "short", timeStyle: "short" }),
+            timestamp: Date.now(),
+            leido: false
+          });
+          formContacto.reset();
+          if (sesion) {
+            if (sesion.nombre) inputNombre.value = sesion.nombre;
+            if (sesion.email) inputCorreo.value = sesion.email;
+          }
+          estadoEnvio.textContent = "✅ ¡Consulta enviada con éxito! Pronto te responderemos.";
+        } catch (err) {
+          console.error(err);
+          estadoEnvio.textContent = "⚠️ No se pudo enviar la consulta. Revisa tu conexión.";
+        }
+      });
+    }
+  </script>
 </body>
 </html>

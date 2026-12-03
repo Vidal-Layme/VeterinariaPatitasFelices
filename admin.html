@@ -6,6 +6,7 @@
   <title>Panel Administrador - Veterinaria Patitas Felices 🛠️</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="admin.css">
+    <link rel="icon" type="image/png" href="2ead70a3-161f-4f7a-a92b-b019a608b367.webp">
 </head>
 <body>
 
@@ -22,47 +23,95 @@
     </div>
   </header>
 
-  <main class="admin-container">
-
-    <!-- BLOQUE SUPERIOR: GESTIÓN DE HORARIOS DISPONIBLES -->
-    <section class="admin-card">
-      <h2>
-        <span>⏰ Horarios Disponibles de Atención</span>
-        <span class="nota-subtitulo">Visible para los clientes al agendar</span>
-      </h2>
-      <div id="admin-horarios" class="horarios-admin-lista"></div>
-
-      <form id="form-agregar-hora" class="form-hora">
-        <input type="text" id="nueva-hora" placeholder="Ej. 05:30 PM o 11:00 AM" required>
-        <button type="submit" class="btn-glow" style="padding: 0.7rem 1.4rem;">+ Agregar Horario</button>
-      </form>
+<main class="seccion-container" id="panel-admin-main">
+    <section class="seccion-hero">
+      <h1>🛡️ Panel del Administrador — Patitas Felices</h1>
+      <p>Gestiona horarios disponibles, aprueba o rechaza citas, consulta y registra fichas clínicas y responde mensajes en tiempo real.</p>
     </section>
 
-    <!-- BLOQUE INFERIOR: CITAS AGENDADAS Y MENSAJES DE CLIENTES -->
-    <div class="admin-grid">
+    <!-- MÉTRICAS RÁPIDAS DEL SISTEMA -->
+    <section class="card-contenido" id="admin-metricas">
+      <h2>📊 Resumen en Tiempo Real</h2>
+      <div class="grid-metricas-admin">
+        <div class="metrica-card">
+          <span class="metrica-num" id="metrica-citas-pendientes">0</span>
+          <span class="metrica-label">Citas Pendientes</span>
+        </div>
+        <div class="metrica-card">
+          <span class="metrica-num" id="metrica-citas-confirmadas">0</span>
+          <span class="metrica-label">Citas Confirmadas</span>
+        </div>
+        <div class="metrica-card">
+          <span class="metrica-num" id="metrica-mascotas">0</span>
+          <span class="metrica-label">Mascotas Registradas</span>
+        </div>
+        <div class="metrica-card">
+          <span class="metrica-num" id="metrica-mensajes">0</span>
+          <span class="metrica-label">Mensajes Recibidos</span>
+        </div>
+      </div>
+    </section>
 
-      <!-- COLUMNA IZQUIERDA: CITAS -->
-      <section class="admin-card">
-        <h2>
-          <span>📅 Citas Agendadas</span>
-          <span id="count-citas" class="contador-badge">0</span>
-        </h2>
-        <div id="admin-lista-citas" class="lista-admin"></div>
-      </section>
+    <!-- GESTIÓN DE HORARIOS DISPONIBLES -->
+    <section class="card-contenido" id="admin-horarios">
+      <h2>🕒 Horarios de Atención</h2>
+      <p>Agrega o elimina franjas horarias. Cuando confirmas una cita en una fecha y hora, ese turno queda cubierto para que no se encime.</p>
 
-      <!-- COLUMNA DERECHA: MENSAJES RECIBIDOS -->
-      <section class="admin-card">
-        <h2>
-          <span>📩 Mensajes de Clientes</span>
-          <span id="count-mensajes" class="contador-badge">0</span>
-        </h2>
-        <div id="admin-lista-mensajes" class="lista-admin"></div>
-      </section>
+      <form id="form-agregar-horario" class="fila-inline-admin">
+        <input type="time" id="nuevo-horario-input" required>
+        <button type="submit" class="btn-glow">Agregar Horario ➕</button>
+      </form>
 
-    </div>
+      <div id="lista-horarios-admin" class="horarios-badges" style="margin-top: 1rem;"></div>
+    </section>
 
+    <!-- CITAS SOLICITADAS POR CLIENTES -->
+    <section class="card-contenido" id="admin-citas">
+      <h2>📅 Citas de Clientes</h2>
+      <div id="lista-citas-admin" class="lista-admin-items">
+        <p style="color: #9ca3af;">Cargando citas...</p>
+      </div>
+    </section>
+
+    <!-- FICHAS CLÍNICAS, VACUNAS Y RECETAS DE MASCOTAS -->
+    <section class="card-contenido" id="admin-fichas">
+      <h2>📋 Historial Clínico, Vacunas y Recetas (Clientes)</h2>
+      <p>Selecciona un cliente y su mascota para revisar su historial o registrar una vacuna, consulta o receta médica.</p>
+
+      <div class="grid-dos-columnas" style="margin-top: 1rem;">
+        <select id="admin-select-cliente">
+          <option value="">Selecciona un cliente</option>
+        </select>
+        <select id="admin-select-mascota">
+          <option value="">Selecciona una mascota</option>
+        </select>
+      </div>
+
+      <form id="form-admin-clinico" class="form-grid-admin" style="margin-top: 1rem;">
+        <select id="admin-clinico-tipo" required>
+          <option value="Vacuna">💉 Vacuna / Desparasitación</option>
+          <option value="Consulta">🩺 Consulta / Diagnóstico</option>
+          <option value="Receta">💊 Receta / Tratamiento</option>
+        </select>
+        <input type="text" id="admin-clinico-titulo" placeholder="Título (Ej. Séxtuple, Control general)" required>
+        <input type="date" id="admin-clinico-fecha" required>
+        <input type="date" id="admin-clinico-proxima" title="Próximo refuerzo o control">
+        <input type="text" id="admin-clinico-dosis" placeholder="Dosis o indicaciones">
+        <input type="text" id="admin-clinico-detalle" placeholder="Diagnóstico o detalle médico" required>
+        <button type="submit" class="btn-glow">Registrar en Ficha 💾</button>
+      </form>
+
+      <div id="lista-clinico-admin" class="lista-admin-items" style="margin-top: 1.2rem;"></div>
+    </section>
+
+    <!-- BANDEJA DE MENSAJES -->
+    <section class="card-contenido" id="admin-mensajes">
+      <h2>✉️ Mensajes Recibidos</h2>
+      <div id="lista-mensajes-admin" class="lista-admin-items">
+        <p style="color: #9ca3af;">Cargando mensajes...</p>
+      </div>
+    </section>
   </main>
-
   <script type="module" src="admin.js"></script>
 </body>
 </html>
