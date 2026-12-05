@@ -3,39 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Análisis Orientado a Objetos (UML) — Veterinaria Patitas Felices 🐾</title>
+  <title>Orientado a Objetos — Veterinaria Patitas Felices 🐾</title>
+  <link rel="icon" type="image/jpeg" href="Gemini_Generated_Image_gaymi1gaymi1gaym.jpg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cliente.css">
   <link rel="stylesheet" href="secciones.css">
-    <link rel="icon" type="image/png" href="2ead70a3-161f-4f7a-a92b-b019a608b367.webp">
-  <style>
-    .grid-clases-uml {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .tarjeta-clase-uml {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(110, 231, 183, 0.22);
-      border-radius: 12px;
-      padding: 1rem;
-    }
-
-    .tarjeta-clase-uml h3 {
-      color: #6ee7b7;
-      margin: 0 0 0.5rem;
-      font-size: 1.02rem;
-    }
-
-    .tarjeta-clase-uml p {
-      margin: 0.45rem 0 0.2rem;
-      font-size: 0.86rem;
-      color: #a7f3d0;
-      font-weight: 600;
-    }
-  </style>
 </head>
 <body>
 
@@ -65,185 +37,82 @@
     </div>
   </header>
 
-  <main class="seccion-container" id="objetos-main">
+  <main class="seccion-container" id="orientado-objetos-main">
+    <!-- ENCABEZADO -->
     <section class="seccion-hero">
-      <h1>🧩 Análisis Orientado a Objetos (UML) — Patitas Felices</h1>
+      <h1>🧱 Modelado Orientado a Objetos — Veterinaria Patitas Felices</h1>
       <p>
-        Modelado del sistema bajo el enfoque orientado a objetos mediante <strong>Casos de Uso</strong>, <strong>Clases del Dominio</strong> e <strong>Interacciones</strong> para la gestión veterinaria.
+        Representación del dominio del sistema mediante clases, atributos, métodos, actores e interacciones funcionales para clientes y administradores.
       </p>
     </section>
 
-    <section class="card-contenido">
-      <h2>🧭 Mapa Interactivo del Modelo UML</h2>
-      <p>Pasa el cursor sobre cada elemento para ver su rol dentro del diseño orientado a objetos:</p>
+    <!-- ==========================================
+         1. DIAGRAMA DE CLASES
+         ========================================== -->
+    <section class="card-contenido" id="diagrama-clases">
+      <h2>📦 1. Diagrama de Clases</h2>
+      <p>
+        Modela las entidades principales del sistema (<strong>Usuario / Cliente</strong>, <strong>Mascota</strong>, <strong>Registro Clínico</strong>, <strong>Cita</strong>, <strong>Servicio</strong> y <strong>Mensaje</strong>), sus atributos y las relaciones entre ellas.
+      </p>
 
-      <div class="esquema-hover">
-        <div class="nodo-hover nivel-1" data-tooltip="Modelo Orientado a Objetos (UML): organiza el sistema en actores, casos de uso, clases con atributos/métodos y flujos.">
-          🐾 Arquitectura UML — Patitas Felices
-        </div>
-
-        <div class="grid-modelos">
-          <div class="caja-modelo">
-            <div class="nodo-hover nivel-2" data-tooltip="Casos de Uso: representan las acciones principales que realizan los usuarios con el sistema.">
-              🎭 Actores y Casos de Uso
-            </div>
-
-            <div class="nodo-hover nivel-3" data-tooltip="Actor Cliente: usuario que administra su perfil de mascotas, revisa fichas y agenda turnos.">
-              🐶 Casos de Uso — Cliente
-            </div>
-            <ul class="lista-hover">
-              <li class="item-hover" data-tooltip="Registrar y listar mascotas con especie, raza, edad, peso y notas o alergias.">
-                Gestionar Mascotas
-              </li>
-              <li class="item-hover" data-tooltip="Consultar y agregar vacunas, consultas, recetas y próximas fechas de control.">
-                Consultar / Registrar Ficha Clínica
-              </li>
-              <li class="item-hover" data-tooltip="Elegir servicio, fecha y horario disponible para solicitar una cita médica.">
-                Solicitar Cita y Ver Recordatorios
-              </li>
-            </ul>
-
-            <div class="nodo-hover nivel-3" data-tooltip="Actor Administrador: responsable operativo de horarios, citas, registros clínicos y consultas.">
-              🛡️ Casos de Uso — Administrador
-            </div>
-            <ul class="lista-hover">
-              <li class="item-hover" data-tooltip="Agregar o quitar horarios disponibles y confirmar o rechazar citas solicitadas.">
-                Administrar Horarios y Citas
-              </li>
-              <li class="item-hover" data-tooltip="Filtrar clientes y mascotas para registrar vacunas, consultas o recetas médicas.">
-                Gestionar Historial Clínico
-              </li>
-              <li class="item-hover" data-tooltip="Revisar métricas en tiempo real y gestionar los mensajes recibidos de usuarios.">
-                Supervisar Métricas y Mensajes
-              </li>
-            </ul>
-          </div>
-
-          <div class="caja-modelo">
-            <div class="nodo-hover nivel-2" data-tooltip="Clases del Dominio: encapsulan datos y operaciones clave del negocio veterinario.">
-              🧱 Clases y Relaciones
-            </div>
-
-            <div class="nodo-hover nivel-3" data-tooltip="Entidades Principales: representan los objetos centrales que persisten en Firestore.">
-              📦 Entidades del Dominio
-            </div>
-            <ul class="lista-hover">
-              <li class="item-hover" data-tooltip="Usuario (Cliente / Admin): identifica la cuenta, nombre, correo y rol dentro de la aplicación.">
-                Usuario (1) ──▶ (0..*) Mascota
-              </li>
-              <li class="item-hover" data-tooltip="Mascota: posee ficha clínica con vacunas, consultas, recetas y solicitudes de cita.">
-                Mascota (1) ──▶ (0..*) RegistroClinico
-              </li>
-              <li class="item-hover" data-tooltip="Mascota y Servicio: se asocian al agendar una Cita en una fecha y hora específica.">
-                Mascota (1) ──▶ (0..*) Cita
-              </li>
-            </ul>
-
-            <div class="nodo-hover nivel-3" data-tooltip="Servicios y Soporte: apoyan la disponibilidad horaria, la comunicación y la verificación.">
-              🔧 Soporte del Sistema
-            </div>
-            <ul class="lista-hover">
-              <li class="item-hover" data-tooltip="ServicioVeterinario: define nombre, duración, precio referencial y descripción clínica.">
-                CatalogoServicio
-              </li>
-              <li class="item-hover" data-tooltip="ConfigHorario y Mensaje: gestionan franjas horarias y consultas enviadas por los usuarios.">
-                ConfigHorario / Mensaje
-              </li>
-              <li class="item-hover" data-tooltip="NotificacionCorreo: envía códigos de verificación por correo mediante EmailJS.">
-                VerificadorCorreo (EmailJS)
-              </li>
-            </ul>
-          </div>
-        </div>
+      <div class="marco-diagrama" style="margin-top: 1rem;">
+        <img src="img/diagrama-clases.png" alt="Diagrama de Clases Veterinaria Patitas Felices" style="max-width: 100%; border-radius: 12px;">
+        <p style="margin-top: 0.6rem;">
+          Reemplaza <code>img/diagrama-clases.png</code> por la imagen exportada desde <code>draw.io</code> o <code>mermaid.live</code> con tus clases y cardinalidades.
+        </p>
       </div>
+
+      <ul style="margin-top: 1.2rem;">
+        <li><strong>Cliente:</strong> gestiona su cuenta, registra mascotas, solicita citas y envía consultas.</li>
+        <li><strong>Mascota:</strong> almacena nombre, especie, raza, edad, peso y notas, vinculándose con su ficha clínica y citas.</li>
+        <li><strong>Registro Clínico:</strong> agrupa vacunas, consultas y recetas con fecha, próxima fecha de refuerzo, dosis y observaciones.</li>
+        <li><strong>Cita y Servicio:</strong> conectan mascota, servicio veterinario, fecha, horario disponible y estado de atención.</li>
+      </ul>
     </section>
 
-    <section class="card-contenido">
-      <h2>🧱 Clases Principales del Sistema</h2>
-      <div class="grid-clases-uml">
-        <div class="tarjeta-clase-uml">
-          <h3>Usuario</h3>
-          <p>Atributos</p>
-          <ul>
-            <li><code>nombre, email, rol, verificado</code></li>
-          </ul>
-          <p>Métodos</p>
-          <ul>
-            <li><code>iniciarSesion(), cerrarSesion()</code></li>
+    <!-- ==========================================
+         2. DIAGRAMA DE CASOS DE USO
+         ========================================== -->
+    <section class="card-contenido" id="diagrama-casos-uso">
+      <h2>🎭 2. Diagrama de Casos de Uso</h2>
+      <p>
+        Describe las acciones que cada actor puede ejecutar dentro de la plataforma y cómo interactúa con los módulos de cliente y administración.
+      </p>
+
+      <div class="marco-diagrama" style="margin-top: 1rem;">
+        <img src="img/diagrama-casos-uso.png" alt="Diagrama de Casos de Uso Veterinaria Patitas Felices" style="max-width: 100%; border-radius: 12px;">
+        <p style="margin-top: 0.6rem;">
+          Reemplaza <code>img/diagrama-casos-uso.png</code> por tu diagrama exportado mostrando los casos de uso del <strong>Cliente</strong> y del <strong>Administrador</strong>.
+        </p>
+      </div>
+
+      <div class="grid-dos-columnas" style="margin-top: 1.2rem;">
+        <div class="marco-diagrama" style="text-align: left; border-style: solid;">
+          <strong style="color: #6ee7b7;">Casos de Uso del Cliente</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li>Iniciar sesión / cerrar sesión.</li>
+            <li>Registrar mascotas y ver su ficha clínica.</li>
+            <li>Agregar vacunas, consultas o recetas y revisar recordatorios.</li>
+            <li>Consultar servicios, agendar citas y enviar mensajes.</li>
           </ul>
         </div>
 
-        <div class="tarjeta-clase-uml">
-          <h3>Mascota</h3>
-          <p>Atributos</p>
-          <ul>
-            <li><code>duenoEmail, nombre, especie, raza</code></li>
-            <li><code>edad, peso, notas</code></li>
-          </ul>
-          <p>Métodos</p>
-          <ul>
-            <li><code>registrar(), eliminar(), abrirFicha()</code></li>
-          </ul>
-        </div>
-
-        <div class="tarjeta-clase-uml">
-          <h3>RegistroClinico</h3>
-          <p>Atributos</p>
-          <ul>
-            <li><code>mascotaNombre, tipo, titulo</code></li>
-            <li><code>fecha, proximaFecha, dosis, detalle</code></li>
-          </ul>
-          <p>Métodos</p>
-          <ul>
-            <li><code>agregarRegistro(), verRecordatorio()</code></li>
-          </ul>
-        </div>
-
-        <div class="tarjeta-clase-uml">
-          <h3>Cita</h3>
-          <p>Atributos</p>
-          <ul>
-            <li><code>clienteEmail, mascota, servicio</code></li>
-            <li><code>fecha, hora, motivo, estado</code></li>
-          </ul>
-          <p>Métodos</p>
-          <ul>
-            <li><code>solicitar(), confirmar(), rechazar()</code></li>
+        <div class="marco-diagrama" style="text-align: left; border-style: solid;">
+          <strong style="color: #6ee7b7;">Casos de Uso del Administrador</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li>Configurar horarios disponibles y catálogo de servicios.</li>
+            <li>Revisar y actualizar el estado de las citas.</li>
+            <li>Consultar o actualizar registros clínicos de mascotas.</li>
+            <li>Leer y responder consultas enviadas por clientes.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="card-contenido">
-      <h2>🖼️ 1. Diagrama de Casos de Uso (UML)</h2>
-      <p>Interacciones entre los actores del sistema y las funciones de gestión veterinaria.</p>
-      <div class="marco-diagrama">
-        <p style="color: #9ca3af; margin: 0;">📌 Espacio para tu imagen del <strong>Diagrama de Casos de Uso</strong>.</p>
-      </div>
-    </section>
-
-    <section class="card-contenido">
-      <h2>📐 2. Diagrama de Clases (UML)</h2>
-      <p>Estructura de clases, atributos, métodos y relaciones entre entidades del dominio.</p>
-      <div class="marco-diagrama">
-        <p style="color: #9ca3af; margin: 0;">📌 Espacio para tu imagen del <strong>Diagrama de Clases</strong>.</p>
-      </div>
-    </section>
-
-    <section class="card-contenido">
-      <h2>🔁 3. Diagrama de Secuencia / Actividades (UML)</h2>
-      <p>Orden temporal de eventos en el agendamiento, confirmación de citas y actualización en tiempo real.</p>
-      <div class="marco-diagrama">
-        <p style="color: #9ca3af; margin: 0;">📌 Espacio para tu imagen del <strong>Diagrama de Secuencia o Actividades</strong>.</p>
-      </div>
-    </section>
-
+    <!-- NAVEGACIÓN -->
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
       <a href="estructurado.html" class="btn-outline">← Análisis Estructurado</a>
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <a href="video.html" class="btn-glow">Video Demostrativo →</a>
-        <a href="contactos.html" class="btn-outline">Contáctanos →</a>
-      </div>
+      <a href="video.html" class="btn-glow">Ir a Video →</a>
     </div>
   </main>
 
