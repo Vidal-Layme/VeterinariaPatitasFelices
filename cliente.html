@@ -1,166 +1,148 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Portal - Veterinaria Patitas Felices 🐾</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="cliente.css">
-  <link rel="icon" type="image/png" href="2ead70a3-161f-4f7a-a92b-b019a608b367.webp">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Clientes - Veterinaria Patitas Felices</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="logo" style="cursor: pointer;" onclick="window.location.href='cliente.html'">
-      <div class="logo-medio-circulo">
-        <img src="Gemini_Generated_Image_gaymi1gaymi1gaym.jpg" alt="Logo Veterinaria Patitas Felices">
-      </div>
-      <span class="logo-text">Patitas Felices</span>
-    </div>
+<header class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="brand">
+      <div class="brand-logo-slot"><img src="2ead70a3-161f-4f7a-a92b-b019a608b367.webp" alt="Logo Veterinaria Patitas Felices" class="brand-logo-img" /></div>
+      <div class="brand-title">Veterinaria<br>Patitas Felices</div>
+    </a>
 
-    <div class="topbar-action">
-      <span id="saludo-cliente" class="cliente-badge-nombre">Hola 🐶</span>
-      <button class="btn-outline" onclick="cerrarSesionCliente()">Salir</button>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
 
-      <div class="menu-hamburguesa-wrapper" id="menu-hamburguesa-wrapper">
-        <button type="button" id="btn-menu-hamburguesa" class="btn-hamburguesa" aria-label="Abrir menú" aria-expanded="false">
-          ☰
-        </button>
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+      <li class="nav-item"><a href="marco-teorico.html" class="nav-link">Marco Teórico</a></li>
+      <li class="nav-item"><a href="estructurado.html" class="nav-link">Análisis Estructurado</a></li>
+      <li class="nav-item"><a href="objetos.html" class="nav-link">Orientado a Objetos</a></li>
+      <li class="nav-item"><a href="video.html" class="nav-link">Video</a></li>
+      <li class="nav-item"><a href="contactos.html" class="nav-link">Contactos</a></li>
+      <li class="nav-item"><a href="admin.html" class="nav-link">Administrador</a></li>
+    </ul>
+  </div>
+</header>
 
-        <nav id="dropdown-cliente" class="dropdown-menu-cliente">
-          <a href="cliente.html" class="dropdown-item-cliente">Inicio</a>
-          <a href="marco-teorico.html" class="dropdown-item-cliente">Marco Teórico</a>
-          <a href="estructurado.html" class="dropdown-item-cliente">Análisis Estructurado</a>
-          <a href="objetos.html" class="dropdown-item-cliente">Orientado a Objetos</a>
-          <a href="video.html" class="dropdown-item-cliente">Video</a>
-          <a href="contactos.html" class="dropdown-item-cliente">Contáctanos</a>
-        </nav>
-      </div>
-    </div>
-  </header>
+<main class="main-wrapper">
 
-  <main class="seccion-container" id="inicio-cliente">
-    <!-- RESUMEN RÁPIDO DEL CLIENTE -->
-    <section class="seccion-hero">
-      <h1>🐾 Portal del Cliente — Patitas Felices</h1>
-      <p>Administra tus mascotas, agenda citas en horarios disponibles, consulta vacunas e historial médico y revisa nuestros servicios.</p>
-    </section>
-
-    <!-- RECORDATORIOS DE VACUNAS Y CITAS -->
-    <section class="card-contenido" id="seccion-recordatorios">
-      <h2>⏰ Recordatorios de Vacunas y Citas</h2>
-      <div id="lista-recordatorios-cliente" class="grid-dos-columnas">
-        <p style="color: #9ca3af;">Cargando recordatorios...</p>
-      </div>
-    </section>
-
-    <!-- CATÁLOGO DE SERVICIOS VETERINARIOS -->
-    <section class="card-contenido" id="seccion-servicios">
-      <h2>🩺 Catálogo de Servicios</h2>
-      <p style="margin-bottom: 1rem;">Selecciona un servicio para ver detalles o enviarlo directo a tu solicitud de cita.</p>
-      <div id="lista-servicios-cliente" class="grid-servicios"></div>
-    </section>
-
-    <!-- MIS MASCOTAS + FICHA CLÍNICA / VACUNAS / RECETAS -->
-    <section class="card-contenido" id="seccion-mascotas">
-      <h2>🐶 Mis Mascotas y Ficha Clínica</h2>
-
-      <form id="form-agregar-mascota" class="form-grid-cliente">
-        <input type="text" id="mascota-nombre" placeholder="Nombre de la mascota" required>
-        <select id="mascota-especie" required>
-          <option value="">Especie</option>
-          <option value="Perro">Perro 🐕</option>
-          <option value="Gato">Gato 🐈</option>
-          <option value="Conejo">Conejo 🐇</option>
-          <option value="Ave">Ave 🐦</option>
-          <option value="Otro">Otro 🐾</option>
-        </select>
-        <input type="text" id="mascota-raza" placeholder="Raza (Ej. Mestizo, Criollo)" required>
-        <input type="text" id="mascota-edad" placeholder="Edad (Ej. 2 años)" required>
-        <input type="text" id="mascota-peso" placeholder="Peso (Ej. 8.5 kg)">
-        <input type="text" id="mascota-notas" placeholder="Alergias o notas importantes">
-        <button type="submit" class="btn-glow">Registrar Mascota ➕</button>
+  <!-- PANTALLA DE ACCESO / REGISTRO SI NO HAY SESIÓN DE CLIENTE -->
+  <section id="clienteAuthSection" class="two-col-grid">
+    <div class="section-card">
+      <h2>🐶 Crear Cuenta de Propietario</h2>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Regístrate para inscribir a tus mascotas, agendar citas y realizar consultas al veterinario.
+      </p>
+      <form id="pageCliRegForm" class="form-stack">
+        <input type="text" id="pRegNombre" class="form-control" placeholder="Tu Nombre Completo" required />
+        <input type="email" id="pRegEmail" class="form-control" placeholder="Correo Electrónico" required />
+        <input type="text" id="pRegTel" class="form-control" placeholder="Teléfono / WhatsApp" required />
+        <input type="password" id="pRegPass" class="form-control" placeholder="Contraseña" required />
+        <button type="submit" class="btn-teal">Registrarme ✅</button>
       </form>
-
-      <div id="lista-mascotas-cliente" class="grid-dos-columnas" style="margin-top: 1.4rem;"></div>
-
-      <!-- PANEL DE HISTORIAL MÉDICO, VACUNAS Y RECETAS DE LA MASCOTA SELECCIONADA -->
-      <div id="panel-ficha-clinica" class="ficha-clinica-box" style="display: none; margin-top: 1.6rem;">
-        <div class="ficha-header">
-          <div>
-            <h3 id="ficha-titulo-mascota" style="color: #6ee7b7; margin: 0;">📋 Ficha Clínica</h3>
-            <p id="ficha-subtitulo-mascota" style="color: #cbd5e1; margin: 0.25rem 0 0; font-size: 0.9rem;"></p>
-          </div>
-          <button type="button" class="btn-outline" onclick="cerrarFichaClinica()">Cerrar Ficha ✖</button>
-        </div>
-
-        <form id="form-registro-clinico" class="form-grid-cliente" style="margin-top: 1rem;">
-          <select id="clinico-tipo" required>
-            <option value="Vacuna">💉 Vacuna / Desparasitación</option>
-            <option value="Consulta">🩺 Consulta / Diagnóstico</option>
-            <option value="Receta">💊 Receta / Tratamiento</option>
-          </select>
-          <input type="text" id="clinico-titulo" placeholder="Nombre (Ej. Antirrábica, Control digestivo)" required>
-          <input type="date" id="clinico-fecha" required>
-          <input type="date" id="clinico-proxima" title="Próxima fecha / refuerzo">
-          <input type="text" id="clinico-dosis" placeholder="Dosis / Indicaciones (Ej. 1 ml cada 24h x 5 días)">
-          <input type="text" id="clinico-detalle" placeholder="Observaciones o diagnóstico" required>
-          <button type="submit" class="btn-glow">Guardar en Historial 💾</button>
-        </form>
-
-        <div id="lista-registros-clinicos" class="lista-clinica-items" style="margin-top: 1.2rem;"></div>
-      </div>
-    </section>
-
-    <!-- AGENDAR CITA Y MIS CITAS -->
-    <div class="grid-dos-columnas" id="seccion-citas">
-      <section class="card-contenido">
-        <h2>📅 Solicitar Cita Médica</h2>
-        <form id="form-solicitar-cita" class="form-vertical-cliente">
-          <select id="cita-mascota" required>
-            <option value="">Selecciona tu mascota</option>
-          </select>
-          <select id="cita-servicio" required>
-            <option value="">Selecciona un servicio</option>
-          </select>
-          <input type="date" id="cita-fecha" required>
-          <select id="cita-hora" required>
-            <option value="">Selecciona un horario</option>
-          </select>
-          <input type="text" id="cita-motivo" placeholder="Síntomas o motivo adicional (opcional)">
-          <button type="submit" class="btn-glow">Confirmar Solicitud de Cita 🐾</button>
-        </form>
-      </section>
-
-      <section class="card-contenido">
-        <h2>📌 Mis Citas</h2>
-        <div id="lista-citas-cliente" class="lista-vertical-cliente"></div>
-      </section>
     </div>
 
-    <!-- MENSAJES DEL CLIENTE -->
-    <section class="card-contenido" id="seccion-mensajes">
-      <h2>✉️ Enviar Consulta a la Veterinaria</h2>
-      <form id="form-mensaje-cliente" class="form-vertical-cliente">
-        <input type="text" id="mensaje-asunto-cliente" placeholder="Asunto (Ej. Vacunas, Emergencia, Consulta)" required>
-        <textarea id="mensaje-texto-cliente" rows="3" placeholder="Escribe tu mensaje aquí..." required></textarea>
-        <button type="submit" class="btn-glow">Enviar Mensaje 🚀</button>
+    <div class="section-card">
+      <h2>🔑 Iniciar Sesión</h2>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+        ¿Ya tienes cuenta? Ingresa con tu correo y contraseña.
+      </p>
+      <form id="pageCliLoginForm" class="form-stack">
+        <input type="email" id="pLoginEmail" class="form-control" placeholder="Correo (ej. ser98ytr@gmail.com)" required />
+        <input type="password" id="pLoginPass" class="form-control" placeholder="Contraseña (ej. 123)" required />
+        <button type="submit" class="btn-coral">Ingresar al Portal</button>
       </form>
-      <div id="lista-mensajes-cliente" class="lista-vertical-cliente" style="margin-top: 1.2rem;"></div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <!-- Botón Flotante de WhatsApp -->
-  <a href="https://wa.me/59170198632?text=Hola%20Veterinaria%20Patitas%20Felices%20%F0%9F%90%BE%2C%20quisiera%20hacer%20una%20consulta."
-    class="btn-whatsapp-flotante"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp">
-    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-      <path fill="currentColor" d="M16 2C8.268 2 2 8.268 2 16c0 2.75.797 5.316 2.172 7.484L2.75 29.25l5.938-1.39A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6c-2.29 0-4.42-.688-6.197-1.868l-.444-.295-3.524.825.75-3.437-.326-.518A11.52 11.52 0 0 1 4.4 16C4.4 9.602 9.602 4.4 16 4.4S27.6 9.602 27.6 16 22.398 27.6 16 27.6zm6.36-8.68c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.364-.203.232-.406.26-.754.087-.348-.174-1.47-.542-2.8-1.73-1.035-.923-1.734-2.063-1.937-2.411-.203-.348-.022-.536.152-.709.156-.155.348-.406.522-.61.174-.203.232-.348.348-.58.116-.232.058-.435-.029-.61-.087-.174-.784-1.888-1.075-2.584-.283-.678-.57-.586-.784-.597l-.668-.012c-.232 0-.61.087-.928.435-.32.348-1.22 1.19-1.22 2.903 0 1.713 1.248 3.368 1.422 3.6.174.232 2.456 3.75 5.95 5.258.831.359 1.48.573 1.986.734.835.265 1.595.228 2.195.138.67-.1 2.06-.842 2.35-1.655.29-.813.29-1.51.203-1.655-.087-.145-.32-.232-.668-.406z"/>
-    </svg>
-  </a>
+  <!-- PANEL DEL CLIENTE AUTENTICADO -->
+  <div id="clienteDashboard" style="display: none;">
+    <div class="page-header-box">
+      <div>
+        <h1 id="clienteSaludo">Hola, Propietario 🐾</h1>
+        <p>Gestiona tus mascotas, reserva citas médicas y consulta directamente con el veterinario.</p>
+      </div>
+      <div style="display: flex; gap: 0.75rem;">
+        <a href="index.html" class="btn-outline">Inicio</a>
+        <button type="button" id="btnClienteLogout" class="btn-coral">Salir</button>
+      </div>
+    </div>
 
-  <script type="module" src="cliente.js"></script>
+    <div class="two-col-grid">
+      <!-- COLUMNA IZQUIERDA: AGENDAR CITA Y REGISTRAR MASCOTA -->
+      <div>
+        <section class="section-card">
+          <h2>🐾 Registrar Nueva Mascota</h2>
+          <form id="formClienteMascota" class="form-stack">
+            <input type="text" id="cliMascNombre" class="form-control" placeholder="Nombre de tu mascota (Ej. Luna, Toby)" required />
+            <input type="text" id="cliMascEspecie" class="form-control" placeholder="Especie y Raza (Ej. Gato - Siamés)" required />
+            <input type="text" id="cliMascEdad" class="form-control" placeholder="Edad (Ej. 8 meses)" required />
+            <button type="submit" class="btn-teal">Agregar Mascota</button>
+          </form>
+        </section>
+
+        <section class="section-card">
+          <h2>📅 Agendar Cita Médica</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            Horarios disponibles habilitados por la clínica:
+          </p>
+          <div id="clienteHorariosChips" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;"></div>
+
+          <form id="formAgendarCita" class="form-stack">
+            <select id="citaSelectMascota" class="form-control" required>
+              <option value="">Selecciona tu mascota...</option>
+            </select>
+            <select id="citaServicio" class="form-control" required>
+              <option value="Consulta Preventiva">Consulta Preventiva 🩺</option>
+              <option value="Vacunación y Desparasitación">Vacunación y Desparasitación 💉</option>
+              <option value="Estética y Bienestar">Estética y Bienestar ✨</option>
+              <option value="Urgencias Médicas">Urgencias Médicas 🚨</option>
+            </select>
+            <div class="two-col-grid" style="gap: 0.75rem;">
+              <input type="date" id="citaFecha" class="form-control" required />
+              <select id="citaSelectHora" class="form-control" required></select>
+            </div>
+            <button type="submit" class="btn-coral">Confirmar Reserva 🐾</button>
+          </form>
+
+          <h3 style="margin-top: 1.5rem; margin-bottom: 0.65rem; font-size: 1.05rem;">Mis Citas Reservadas</h3>
+          <div id="misCitasList"></div>
+        </section>
+      </div>
+
+      <!-- COLUMNA DERECHA: MENSAJE DIRECTO Y FICHA CLÍNICA -->
+      <div>
+        <section class="section-card">
+          <h2>💬 Mensaje Directo al Veterinario</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+            ¿Tienes alguna duda sobre síntomas, vacunas o cuidados? Escríbele directamente al dueño.
+          </p>
+          <form id="formMensajeCliente" class="form-stack">
+            <input type="text" id="cliMsgAsunto" class="form-control" placeholder="Asunto o Motivo (Ej. Duda sobre vacuna)" required />
+            <textarea id="cliMsgTexto" rows="4" class="form-control" placeholder="Cuéntanos qué necesita tu mascota..." required></textarea>
+            <button type="submit" class="btn-teal">Enviar Mensaje al Dueño 📩</button>
+          </form>
+
+          <h3 style="margin-top: 1.5rem; margin-bottom: 0.65rem; font-size: 1.05rem;">Mis Consultas Enviadas</h3>
+          <div id="misMensajesList"></div>
+        </section>
+
+        <section class="section-card">
+          <h2>📋 Carnet de Vacunas e Historial Clínico</h2>
+          <div id="miHistorialList"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="script.js"></script>
+<script src="cliente.js"></script>
 </body>
 </html>

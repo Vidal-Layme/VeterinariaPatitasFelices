@@ -1,131 +1,109 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Video Demostrativo — Veterinaria Patitas Felices 🐾</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="cliente.css">
-  <link rel="stylesheet" href="secciones.css">
-    <link rel="icon" type="image/png" href="2ead70a3-161f-4f7a-a92b-b019a608b367.webp">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Tutorial - Veterinaria Patitas Felices</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="logo logo-header-custom" style="cursor: pointer;" onclick="window.location.href='cliente.html'">
-      <div class="logo-medio-circulo">
-        <img src="Gemini_Generated_Image_gaymi1gaymi1gaym.jpg" alt="Logo Veterinaria Patitas Felices">
-      </div>
-      <span class="logo-text">Patitas Felices</span>
+<header class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="brand">
+      <img src="2ead70a3-161f-4f7a-a92b-b019a608b367.webp" alt="Logo Veterinaria Patitas Felices" class="brand-logo-img" />
+      <div class="brand-title">Veterinaria<br>Patitas Felices</div>
+    </a>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
+
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+      <li class="nav-item"><a href="marco-teorico.html" class="nav-link">Marco Teórico</a></li>
+      <li class="nav-item has-submenu">
+        <a href="estructurado.html" class="nav-link">Análisis Estructurado</a>
+        <div class="dropdown-panel">
+          <div class="dropdown-header">
+            <h4>Modelo Esencial: Modelo Ambiental y Modelo de Comportamiento</h4>
+            <p>El paradigma del análisis estructurado está clasificado como modelo esencial, constituido por el modelo ambiental y el modelo de comportamiento.</p>
+          </div>
+          <div class="dropdown-columns">
+            <div class="dropdown-col">
+              <h5>Modelo Ambiental</h5>
+              <ul class="dropdown-list">
+                <li><a href="estructurado.html#propositos">Declaración de propósitos</a></li>
+                <li><a href="estructurado.html#diagrama-contexto">Diagrama de contexto</a></li>
+                <li><a href="estructurado.html#acontecimientos">Lista de acontecimientos</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h5>Modelo de Comportamiento</h5>
+              <ul class="dropdown-list">
+                <li><a href="estructurado.html#dfd-niveles">Diagrama de flujo de datos por niveles</a></li>
+                <li><a href="estructurado.html#diagrama-er">Diagrama entidad-relación</a></li>
+                <li><a href="estructurado.html#documentacion">Documentación</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item has-submenu">
+        <a href="objetos.html" class="nav-link">Orientado a Objetos</a>
+        <div class="dropdown-panel dropdown-sm">
+          <div class="dropdown-header">
+            <h4>Lenguaje Unificado de Modelado (UML)</h4>
+            <p>El paradigma orientado a objetos utiliza lenguaje unificado de modelado y genera los siguientes diagramas:</p>
+          </div>
+          <ul class="dropdown-list">
+            <li><a href="objetos.html#diagrama-clases">Diagrama de clases</a></li>
+            <li><a href="objetos.html#casos-de-uso">Diagrama de casos de uso</a></li>
+            <li><a href="objetos.html#diagrama-secuencia">Diagramas de secuencia</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="nav-item"><a href="video.html" class="nav-link active">Video</a></li>
+      <li class="nav-item"><a href="contactos.html" class="nav-link">Contactos</a></li>
+      <li class="nav-item"><a href="admin.html" class="nav-link">Administrador</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="main-wrapper">
+  <div class="page-header-box">
+    <div>
+      <h1>Video Tutorial: Modelado de Diagramas</h1>
+      <p>Guía paso a paso (duración máxima de 1 a 20 minutos) utilizando <strong>Software Ideas Modeler</strong>.</p>
+    </div>
+  </div>
+
+  <section class="section-card">
+    <h2>Tutorial: Software Ideas Modeler</h2>
+
+    <!-- REPRODUCTOR DE VIDEO -->
+    <div style="margin-top: 1rem; border-radius: 12px; overflow: hidden; background: #0f172a; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+      <video controls preload="metadata" style="width: 100%; max-height: 520px; display: block;">
+        <source src="tutorial.mp4" type="video/mp4" />
+        Tu navegador no soporta la reproducción de video HTML5.
+      </video>
     </div>
 
-    <div class="topbar-action">
-      <span id="saludo-usuario-nav" class="cliente-badge-nombre">Hola 🐾</span>
-      <button id="btn-salir-nav" class="btn-outline" onclick="cerrarSesionGlobal()">Salir</button>
+    <div style="margin-top: 1.5rem; background: var(--surface-soft); border: 1px solid var(--border-light); padding: 1.25rem; border-radius: 12px;">
+      <h3 style="margin-bottom: 0.5rem; color: var(--teal-dark);">Estructura del Tutorial:</h3>
+      <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+        <li><strong>Minuto 01:00 – 08:00:</strong> Elaboración del <em>Diagrama de Contexto</em> (Análisis Estructurado) en Software Ideas Modeler.</li>
+        <li><strong>Minuto 08:01 – 15:00 (máx. 20:00):</strong> Elaboración del <em>Diagrama de Casos de Uso</em> (Orientado a Objetos) en Software Ideas Modeler.</li>
+      </ul>
 
-      <div class="menu-hamburguesa-wrapper" id="menu-hamburguesa-wrapper">
-        <button type="button" id="btn-menu-hamburguesa" class="btn-hamburguesa" aria-label="Abrir menú" aria-expanded="false">☰</button>
-        <nav id="dropdown-cliente" class="dropdown-menu-cliente">
-          <a id="link-inicio-menu" href="cliente.html" class="dropdown-item-cliente">Inicio</a>
-          <a href="marco-teorico.html" class="dropdown-item-cliente">Marco Teórico</a>
-          <a href="estructurado.html" class="dropdown-item-cliente">Análisis Estructurado</a>
-          <a href="objetos.html" class="dropdown-item-cliente">Orientado a Objetos</a>
-          <a href="video.html" class="dropdown-item-cliente">Video</a>
-          <a href="contactos.html" class="dropdown-item-cliente">Contáctanos</a>
-        </nav>
-      </div>
-    </div>
-  </header>
-  <main class="seccion-container" id="video-main">
-    <!-- ENCABEZADO -->
-    <section class="seccion-hero">
-      <h1>🎬 Video Demostrativo — Veterinaria Patitas Felices</h1>
-      <p>
-        Recorrido visual por el sistema: cómo funciona el portal del cliente, la ficha clínica con vacunas y recetas, el agendamiento de citas y el panel de administración en tiempo real.
+      <p><strong>Herramienta utilizada:</strong> Software Ideas Modeler</p>
+      <p><strong>Dirección URL oficial de descarga:</strong>
+        <a href="https://www.softwareideas.net/download" target="_blank" style="color: var(--teal-primary); font-weight: 700; text-decoration: underline;">
+          https://www.softwareideas.net/download
+        </a>
       </p>
-    </section>
-
-    <!-- REPRODUCTOR PRINCIPAL -->
-    <section class="card-contenido">
-      <h2>▶️ Demostración General del Sistema</h2>
-      <p>
-        Aquí puedes insertar tu video subido a YouTube/Drive (<code>&lt;iframe&gt;</code>) o un archivo local/enlazado (<code>&lt;video&gt;</code>) dentro de <code>.video-wrapper</code>.
-      </p>
-
-      <div class="video-wrapper">
-        <!-- OPCIÓN A: Video local o enlace directo (.mp4) -->
-        <!--
-        <video controls preload="metadata">
-          <source src="video/demostracion-patitas-felices.mp4" type="video/mp4">
-          Tu navegador no soporta la reproducción de video HTML5.
-        </video>
-        -->
-
-        <!-- OPCIÓN B: YouTube Embed (reemplaza TU_ID_DE_VIDEO por el ID real) -->
-        <!--
-        <iframe src="https://www.youtube.com/embed/TU_ID_DE_VIDEO"
-                title="Demostración Veterinaria Patitas Felices"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen></iframe>
-        -->
-
-        <!-- VISTA PREVIA MIENTRAS CARGAS EL ENLACE O ARCHIVO -->
-        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 1.5rem; text-align: center; background: radial-gradient(circle at center, rgba(16, 185, 129, 0.16), #06130e 80%);">
-          <span style="font-size: 2.6rem;">🎥🐾</span>
-          <strong style="color: #6ee7b7; font-size: 1.15rem;">Listo para insertar tu video de Patitas Felices</strong>
-          <p style="color: #cbd5e1; max-width: 520px; margin: 0; font-size: 0.92rem;">
-            Descomenta la etiqueta <code>&lt;video&gt;</code> o <code>&lt;iframe&gt;</code> dentro de <code>.video-wrapper</code> para mostrar la grabación en vivo.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- GUÍA RÁPIDA DE LO QUE MUESTRA EL VIDEO -->
-    <section class="card-contenido">
-      <h2>🗂️ Puntos Clave del Recorrido</h2>
-      <div class="grid-dos-columnas" style="margin-top: 0.8rem;">
-        <div class="marco-diagrama" style="text-align: left; border-style: solid;">
-          <strong style="color: #6ee7b7;">1. Portal del Cliente y Mascotas</strong>
-          <p style="margin-top: 0.4rem;">Registro de mascotas, apertura de su ficha clínica, carga de vacunas, recetas y próximas fechas, además de recordatorios y catálogo de servicios.</p>
-        </div>
-
-        <div class="marco-diagrama" style="text-align: left; border-style: solid;">
-          <strong style="color: #6ee7b7;">2. Citas, Horarios y Mensajes</strong>
-          <p style="margin-top: 0.4rem;">Solicitud de turno según horarios disponibles, envío de consultas y actualización inmediata en pantalla.</p>
-        </div>
-
-        <div class="marco-diagrama" style="text-align: left; border-style: solid;">
-          <strong style="color: #6ee7b7;">3. Panel del Administrador</strong>
-          <p style="margin-top: 0.4rem;">Métricas rápidas, configuración de franjas horarias, confirmación o rechazo de citas y registro clínico desde la administración.</p>
-        </div>
-
-        <div class="marco-diagrama" style="text-align: left; border-style: solid;">
-          <strong style="color: #6ee7b7;">4. Documentación y Navegación</strong>
-          <p style="margin-top: 0.4rem;">Acceso directo al Marco Teórico, Análisis Estructurado, Orientado a Objetos (UML), Contáctanos y botón de WhatsApp.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- NAVEGACIÓN ENTRE SECCIONES -->
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-      <a href="objetos.html" class="btn-outline">← Orientado a Objetos</a>
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <a href="contactos.html" class="btn-glow">Ir a Contáctanos →</a>
-        <a href="cliente.html" class="btn-outline">Volver al Inicio</a>
-      </div>
     </div>
-  </main>
+  </section>
+</main>
 
-  <a href="https://wa.me/59170198632?text=Hola%20Veterinaria%20Patitas%20Felices%20%F0%9F%90%BE%2C%20quisiera%20hacer%20una%20consulta."
-     class="btn-whatsapp-flotante"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="WhatsApp">
-    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-      <path fill="currentColor" d="M16 2C8.268 2 2 8.268 2 16c0 2.75.797 5.316 2.172 7.484L2.75 29.25l5.938-1.39A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6c-2.29 0-4.42-.688-6.197-1.868l-.444-.295-3.524.825.75-3.437-.326-.518A11.52 11.52 0 0 1 4.4 16C4.4 9.602 9.602 4.4 16 4.4S27.6 9.602 27.6 16 22.398 27.6 16 27.6zm6.36-8.68c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.364-.203.232-.406.26-.754.087-.348-.174-1.47-.542-2.8-1.73-1.035-.923-1.734-2.063-1.937-2.411-.203-.348-.022-.536.152-.709.156-.155.348-.406.522-.61.174-.203.232-.348.348-.58.116-.232.058-.435-.029-.61-.087-.174-.784-1.888-1.075-2.584-.283-.678-.57-.586-.784-.597l-.668-.012c-.232 0-.61.087-.928.435-.32.348-1.22 1.19-1.22 2.903 0 1.713 1.248 3.368 1.422 3.6.174.232 2.456 3.75 5.95 5.258.831.359 1.48.573 1.986.734.835.265 1.595.228 2.195.138.67-.1 2.06-.842 2.35-1.655.29-.813.29-1.51.203-1.655-.087-.145-.32-.232-.668-.406z"/>
-    </svg>
-  </a>
-
-  <script type="module" src="secciones.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

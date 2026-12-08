@@ -1,282 +1,228 @@
-import { db } from "./firebase-config.js";
-import { collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+/* === BASE DE DATOS CENTRALIZADA (LOCALSTORAGE) === */
+const DB_KEY = "patitas_felices_db_v1";
 
-// ==========================================
-// 0. CONFIGURACIÓN EMAILJS Y CREDENCIALES DEL DUEÑO
-// ==========================================
-if (typeof emailjs !== "undefined") {
-  emailjs.init("uU9kSHWRtQL8zIkaQ");
-}
-
-const SERVICE_ID = "service_0gugqmk";
-const TEMPLATE_ID = "template_rjb3epc";
-
-const ADMIN_CONFIG = {
-  nombre: "Vidal (Dueño)",
-  email: "vidal26m@gmail.com",
-  pass: "admin123",
-  rol: "admin"
+const DEFAULT_DB = {
+  clientes: [
+    {
+      id: "cli-1",
+      nombre: "Sergio Brandon Flores Capriles",
+      email: "ser98ytr@gmail.com",
+      password: "123",
+      telefono: "71234567",
+      fechaRegistro: "2026-11-13"
+    }
+  ],
+  mascotas: [
+    {
+      id: "mas-1",
+      clienteId: "cli-1",
+      clienteNombre: "Sergio Brandon Flores Capriles",
+      nombre: "Max",
+      especie: "Perro - Mestizo",
+      edad: "2 años"
+    }
+  ],
+  horarios: [
+    "09:00 AM",
+    "10:30 AM",
+    "12:00 PM",
+    "03:00 PM",
+    "04:30 PM",
+    "06:00 PM"
+  ],
+  citas: [
+    {
+      id: "cit-1",
+      clienteId: "cli-1",
+      clienteNombre: "Sergio Brandon Flores Capriles",
+      mascotaNombre: "Max",
+      servicio: "Consulta Preventiva",
+      fecha: "2026-12-10",
+      hora: "09:00 AM",
+      estado: "Pendiente"
+    }
+  ],
+  historial: [
+    {
+      id: "his-1",
+      clienteId: "cli-1",
+      clienteNombre: "Sergio Brandon Flores Capriles",
+      mascotaNombre: "Max",
+      tipo: "Vacuna / Desparasitación",
+      titulo: "Vacuna Séxtuple",
+      dosis: "1 dosis subcutánea - Refuerzo anual",
+      diagnostico: "Paciente sano, peso óptimo.",
+      fecha: "2026-11-15"
+    }
+  ],
+  mensajes: [
+    {
+      id: "msg-1",
+      nombre: "Sergio Brandon Flores Capriles",
+      email: "ser98ytr@gmail.com",
+      asunto: "Consulta general",
+      texto: "Hola doctor, quisiera consultar sobre el esquema de vacunación para mi mascota.",
+      fecha: "13/11/26, 1:45 p.m.",
+      leido: false
+    }
+  ]
 };
 
-let codigoGenerado = null;
-let usuarioPendiente = null;
-
-// ==========================================
-// 1. CONTROL DEL MODAL Y AUTENTICACIÓN POR ROLES
-// ==========================================
-const modal = document.getElementById("modal-auth");
-const modalTabs = document.getElementById("modal-tabs");
-const formLogin = document.getElementById("form-login");
-const formReg = document.getElementById("form-registro");
-const formVerificar = document.getElementById("form-verificar");
-
-function limpiarFormularios() {
-  if (formLogin) formLogin.reset();
-  if (formReg) formReg.reset();
-  if (formVerificar) formVerificar.reset();
-}
-
-// Exponemos en window para que funcionen los onclick del HTML con type="module"
-window.abrirModal = function() {
-  limpiarFormularios();
-  if (modalTabs) modalTabs.style.display = "flex";
-  if (formVerificar) formVerificar.style.display = "none";
-  window.cambiarTab("login");
-  if (modal) modal.style.display = "flex";
-};
-
-window.cerrarModal = function() {
-  if (modal) modal.style.display = "none";
-  limpiarFormularios();
-};
-
-window.cambiarTab = function(tipo) {
-  const tabLogin = document.getElementById("tab-login");
-  const tabReg = document.getElementById("tab-registro");
-
-  limpiarFormularios();
-  if (formVerificar) formVerificar.style.display = "none";
-
-  if (tipo === "login") {
-    if (formLogin) formLogin.style.display = "block";
-    if (formReg) formReg.style.display = "none";
-    if (tabLogin) tabLogin.classList.add("activo");
-    if (tabReg) tabReg.classList.remove("activo");
-  } else {
-    if (formLogin) formLogin.style.display = "none";
-    if (formReg) formReg.style.display = "block";
-    if (tabReg) tabReg.classList.add("activo");
-    if (tabLogin) tabLogin.classList.remove("activo");
+window.PatitasDB = {
+  get() {
+    const raw = localStorage.getItem(DB_KEY);
+    if (!raw) {
+      localStorage.setItem(DB_KEY, JSON.stringify(DEFAULT_DB));
+      return JSON.parse(JSON.stringify(DEFAULT_DB));
+    }
+    try {
+      return JSON.parse(raw);
+    } catch (e) {
+      localStorage.setItem(DB_KEY, JSON.stringify(DEFAULT_DB));
+      return JSON.parse(JSON.stringify(DEFAULT_DB));
+    }
+  },
+  save(data) {
+    localStorage.setItem(DB_KEY, JSON.stringify(data));
+  },
+  reset() {
+    localStorage.setItem(DB_KEY, JSON.stringify(DEFAULT_DB));
   }
 };
 
-window.cerrarSesion = function() {
-  localStorage.removeItem("sesionActiva");
-  location.reload();
-};
+/* === INICIALIZACIÓN GLOBAL EN TODAS LAS PÁGINAS === */
+document.addEventListener("DOMContentLoaded", () => {
+  // Asegurar que exista la BD inicializada
+  window.PatitasDB.get();
 
-// REGISTRO DE CLIENTES CON VERIFICACIÓN POR CORREO
-if (formReg) {
-  formReg.addEventListener("submit", (e) => {
-    e.preventDefault();
+  // 1. BOTÓN DE 3 LÍNEAS (HAMBURGUESA) EN TODAS LAS PÁGINAS
+  const menuToggle = document.getElementById("menuToggle");
+  const navMenu = document.getElementById("navMenu");
 
-    const nombre = document.getElementById("reg-nombre").value.trim();
-    const email = document.getElementById("reg-email").value.trim().toLowerCase();
-    const pass = document.getElementById("reg-pass").value;
-    const btnRegistrar = document.getElementById("btn-registrar");
-
-    if (email === ADMIN_CONFIG.email.toLowerCase()) {
-      alert("⚠️ Este correo pertenece a la administración. Inicia sesión directamente.");
-      window.cambiarTab("login");
-      return;
-    }
-
-    codigoGenerado = Math.floor(1000 + Math.random() * 9000).toString();
-
-    const ahora = new Date();
-    ahora.setMinutes(ahora.getMinutes() + 15);
-    const horaLimite = ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-    usuarioPendiente = { nombre, email, pass, rol: "cliente", telefono: "", direccion: "" };
-
-    btnRegistrar.textContent = "Enviando código... ⏳";
-    btnRegistrar.disabled = true;
-
-    emailjs.send(SERVICE_ID, TEMPLATE_ID, {
-      email: email,
-      passcode: codigoGenerado,
-      time: horaLimite
-    })
-    .then(() => {
-      btnRegistrar.textContent = "Registrarme";
-      btnRegistrar.disabled = false;
-      limpiarFormularios();
-
-      formReg.style.display = "none";
-      modalTabs.style.display = "none";
-      document.getElementById("correo-destino").textContent = email;
-      formVerificar.style.display = "block";
-    })
-    .catch((error) => {
-      console.error("Error de EmailJS:", error);
-      alert("Hubo un problema al enviar el correo. Revisa tu conexión.");
-      btnRegistrar.textContent = "Registrarme";
-      btnRegistrar.disabled = false;
+  if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      navMenu.classList.toggle("open");
+      menuToggle.textContent = navMenu.classList.contains("open") ? "✕" : "☰";
     });
-  });
-}
 
-// VERIFICAR CÓDIGO Y GUARDAR CLIENTE EN FIREBASE
-if (formVerificar) {
-  formVerificar.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const codigoIngresado = document.getElementById("input-codigo").value.trim();
+    // Permitir abrir submenús al tocar en pantallas pequeñas
+    const submenuTriggers = navMenu.querySelectorAll(".has-submenu > .nav-link");
+    submenuTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", (e) => {
+        if (window.innerWidth <= 1050) {
+          const parent = trigger.parentElement;
+          if (!parent.classList.contains("submenu-open")) {
+            e.preventDefault();
+            navMenu.querySelectorAll(".has-submenu").forEach((el) => el.classList.remove("submenu-open"));
+            parent.classList.add("submenu-open");
+          }
+        }
+      });
+    });
 
-    if (codigoIngresado === codigoGenerado && usuarioPendiente) {
-      try {
-        const docRef = await addDoc(collection(db, "usuarios"), usuarioPendiente);
-        const sesionConId = { id: docRef.id, ...usuarioPendiente };
-
-        localStorage.setItem("sesionActiva", JSON.stringify(sesionConId));
-        alert(`¡Cuenta verificada en la nube! Bienvenido a tu portal, ${usuarioPendiente.nombre} 🐾`);
-        window.location.href = "cliente.html";
-      } catch (err) {
-        console.error("Error guardando en Firebase:", err);
-        alert("Error al registrar usuario en la nube.");
+    // Cerrar menú al hacer clic fuera
+    document.addEventListener("click", (e) => {
+      if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        navMenu.classList.remove("open");
+        menuToggle.textContent = "☰";
       }
-    } else {
-      alert("❌ El código ingresado no es correcto. Revisa tu correo e inténtalo de nuevo.");
-    }
-  });
-}
+    });
+  }
 
-// INICIO DE SESIÓN CON DETECCIÓN DE ROL (DUEÑO VS CLIENTE EN FIREBASE)
-if (formLogin) {
-  formLogin.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = document.getElementById("login-email").value.trim().toLowerCase();
-    const pass = document.getElementById("login-pass").value;
+  // 2. LOGIN DE ADMINISTRADOR DESDE LA TARJETA DE INDEX.HTML
+  const homeAdminForm = document.getElementById("homeAdminLoginForm");
+  if (homeAdminForm) {
+    homeAdminForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("homeAdminUser").value.trim().toLowerCase();
+      const pass = document.getElementById("homeAdminPass").value.trim();
 
-    if (email === ADMIN_CONFIG.email.toLowerCase()) {
-      if (pass === ADMIN_CONFIG.pass) {
-        localStorage.setItem("sesionActiva", JSON.stringify(ADMIN_CONFIG));
+      if ((user === "admin" || user === "vidal") && pass === "1234") {
+        sessionStorage.setItem("pf_admin_logged", "true");
+        sessionStorage.setItem("pf_admin_name", user === "vidal" ? "Vidal (Dueño)" : "Administrador");
         window.location.href = "admin.html";
       } else {
-        alert("❌ Contraseña de administrador incorrecta.");
+        alert("Credenciales incorrectas. Usa Login: admin (o vidal) y Password: 1234");
       }
-      return;
-    }
-
-    try {
-      const q = query(collection(db, "usuarios"), where("email", "==", email), where("pass", "==", pass));
-      const snapshot = await getDocs(q);
-
-      if (!snapshot.empty) {
-        const docUser = snapshot.docs[0];
-        const cliente = { id: docUser.id, ...docUser.data() };
-        localStorage.setItem("sesionActiva", JSON.stringify(cliente));
-        window.location.href = "cliente.html";
-      } else {
-        alert("⚠️ Correo o contraseña incorrectos, o aún no has verificado tu cuenta.");
-      }
-    } catch (err) {
-      console.error("Error al consultar Firebase:", err);
-      alert("⚠️ No se pudo conectar con la base de datos. Asegúrate de abrir la página con Live Server o GitHub Pages.");
-    }
-  });
-}
-
-// Actualizar barra superior y autocompletar datos si ya hay una sesión activa
-function actualizarBarraUsuario(sesion) {
-  const topbarAction = document.querySelector(".topbar-action");
-  if (topbarAction) {
-    const primerNombre = sesion.nombre.split(" ")[0];
-    const destino = sesion.rol === "admin" ? "admin.html" : "cliente.html";
-    const textoPanel = sesion.rol === "admin" ? "Panel Dueño 🛠️" : "Mi Portal 🐾";
-
-    topbarAction.innerHTML = `
-      <span style="color: #6ee7b7; font-weight: 600; margin-right: 10px;">Hola, ${primerNombre}</span>
-      <button class="btn-glow" style="padding: 0.45rem 1rem; font-size: 0.85rem; margin-right: 8px;" onclick="window.location.href='${destino}'">${textoPanel}</button>
-      <button class="btn-outline" onclick="cerrarSesion()">Salir</button>
-    `;
-  }
-
-  const inputNombre = document.getElementById("msg-nombre");
-  const inputCorreo = document.getElementById("msg-correo");
-
-  if (inputNombre && inputCorreo) {
-    inputNombre.value = sesion.nombre;
-    inputCorreo.value = sesion.email;
-    inputNombre.readOnly = true;
-    inputCorreo.readOnly = true;
-    inputNombre.style.opacity = "0.75";
-    inputCorreo.style.opacity = "0.75";
-  }
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-  const sesion = JSON.parse(localStorage.getItem("sesionActiva"));
-  if (sesion) {
-    actualizarBarraUsuario(sesion);
-  }
-});
-
-window.addEventListener("click", (event) => {
-  if (event.target === modal) {
-    window.cerrarModal();
-  }
-});
-
-// ==========================================
-// 2. ENVIAR MENSAJE / CONSULTA AL DUEÑO (FIREBASE)
-// ==========================================
-const formMensajeDueno = document.getElementById("form-mensaje-dueno");
-
-if (formMensajeDueno) {
-  formMensajeDueno.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const sesion = JSON.parse(localStorage.getItem("sesionActiva"));
-
-    if (!sesion) {
-      alert("🔒 Para enviar un mensaje al veterinario, primero debes iniciar sesión o crear tu cuenta.");
-      window.abrirModal();
-      return;
-    }
-
-    const texto = document.getElementById("msg-texto").value.trim();
-
-    await addDoc(collection(db, "mensajes"), {
-      nombre: sesion.nombre,
-      correo: sesion.email,
-      asunto: "Consulta desde la portada",
-      texto: texto,
-      fecha: new Date().toLocaleString([], { dateStyle: "short", timeStyle: "short" }),
-      timestamp: Date.now(),
-      leido: false
     });
+  }
 
-    alert(`✅ ¡Mensaje enviado, ${sesion.nombre}! El veterinario lo verá al instante en su dispositivo.`);
-    document.getElementById("msg-texto").value = "";
-  });
-}
+  // 3. MODAL DE REGISTRO / INICIO DE SESIÓN DE CLIENTES EN INDEX.HTML
+  const authModal = document.getElementById("authModal");
+  const btnOpenModal = document.getElementById("btnAbrirModalAuth");
+  const btnCloseModal = document.getElementById("closeAuthModal");
+  const tabLogin = document.getElementById("tabCliLogin");
+  const tabReg = document.getElementById("tabCliReg");
+  const formCliLogin = document.getElementById("modalCliLoginForm");
+  const formCliReg = document.getElementById("modalCliRegForm");
 
-// ==========================================
-// 3. EFECTO DESPLAZAR Y DESAPARECER IMAGEN CON SCROLL
-// ==========================================
-const capsula = document.getElementById("capsula-mascota");
+  if (btnOpenModal && authModal) {
+    btnOpenModal.addEventListener("click", () => authModal.classList.add("active"));
+  }
+  if (btnCloseModal && authModal) {
+    btnCloseModal.addEventListener("click", () => authModal.classList.remove("active"));
+  }
+  if (tabLogin && tabReg && formCliLogin && formCliReg) {
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabReg.classList.remove("active");
+      formCliLogin.style.display = "flex";
+      formCliReg.style.display = "none";
+    });
+    tabReg.addEventListener("click", () => {
+      tabReg.classList.add("active");
+      tabLogin.classList.remove("active");
+      formCliReg.style.display = "flex";
+      formCliLogin.style.display = "none";
+    });
+  }
 
-window.addEventListener("scroll", () => {
-  if (!capsula) return;
+  if (formCliReg) {
+    formCliReg.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById("modalRegNombre").value.trim();
+      const email = document.getElementById("modalRegEmail").value.trim().toLowerCase();
+      const telefono = document.getElementById("modalRegTel").value.trim();
+      const password = document.getElementById("modalRegPass").value.trim();
 
-  const scrollY = window.scrollY;
-  const moverX = -scrollY * 1.3;
-  const moverY = -scrollY * 0.9;
-  const rotacion = -scrollY * 0.15;
+      const db = window.PatitasDB.get();
+      if (db.clientes.some((c) => c.email === email)) {
+        alert("Este correo ya está registrado. Inicia sesión en la pestaña 'Iniciar Sesión'.");
+        return;
+      }
 
-  const opacidad = Math.max(0, 1 - scrollY / 260);
-  const escala = Math.max(0.3, 1 - scrollY * 0.0025);
+      const nuevoCliente = {
+        id: "cli-" + Date.now(),
+        nombre,
+        email,
+        telefono,
+        password,
+        fechaRegistro: new Date().toISOString().split("T")[0]
+      };
+      db.clientes.push(nuevoCliente);
+      window.PatitasDB.save(db);
 
-  capsula.style.transform = `translate3d(${moverX}px, ${moverY}px, 0) rotate(${rotacion}deg) scale(${escala})`;
-  capsula.style.opacity = opacidad;
+      sessionStorage.setItem("pf_cliente_id", nuevoCliente.id);
+      alert("¡Cuenta creada con éxito! Ahora puedes registrar a tu mascota y agendar citas.");
+      window.location.href = "cliente.html";
+    });
+  }
+
+  if (formCliLogin) {
+    formCliLogin.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("modalLoginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("modalLoginPass").value.trim();
+
+      const db = window.PatitasDB.get();
+      const cliente = db.clientes.find((c) => c.email === email && c.password === password);
+      if (!cliente) {
+        alert("Correo o contraseña incorrectos. (Ejemplo: ser98ytr@gmail.com / 123)");
+        return;
+      }
+      sessionStorage.setItem("pf_cliente_id", cliente.id);
+      window.location.href = "cliente.html";
+    });
+  }
 });

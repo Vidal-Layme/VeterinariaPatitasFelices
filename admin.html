@@ -1,119 +1,260 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Administrador - Veterinaria Patitas Felices 🛠️</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="admin.css">
-    <link rel="icon" type="image/png" href="2ead70a3-161f-4f7a-a92b-b019a608b367.webp">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrador - Veterinaria Patitas Felices</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Barra superior del Administrador -->
-  <header class="topbar">
-    <div class="logo logo-header-custom" style="cursor: pointer;" onclick="window.location.href='index.html'">
-      <div class="logo-medio-circulo">
-        <img src="Gemini_Generated_Image_gaymi1gaymi1gaym.jpg" alt="Logo Veterinaria Patitas Felices">
+<!-- BARRA DE NAVEGACIÓN CON BOTÓN DE 3 LÍNEAS -->
+<header class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="brand">
+      <div class="brand-logo-slot"><img src="2ead70a3-161f-4f7a-a92b-b019a608b367.webp" alt="Logo Veterinaria Patitas Felices" class="brand-logo-img" /></div>
+      <div class="brand-title">Veterinaria<br>Patitas Felices</div>
+    </a>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
+
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+      <li class="nav-item"><a href="marco-teorico.html" class="nav-link">Marco Teórico</a></li>
+      <li class="nav-item has-submenu">
+        <a href="estructurado.html" class="nav-link">Análisis Estructurado</a>
+        <div class="dropdown-panel">
+          <div class="dropdown-header">
+            <h4>Modelo Esencial: Modelo Ambiental y Modelo de Comportamiento</h4>
+            <p>El paradigma del análisis estructurado está clasificado como modelo esencial, constituido por el modelo ambiental y el modelo de comportamiento.</p>
+          </div>
+          <div class="dropdown-columns">
+            <div class="dropdown-col">
+              <h5>Modelo Ambiental</h5>
+              <ul class="dropdown-list">
+                <li><a href="estructurado.html#propositos">Declaración de propósitos</a></li>
+                <li><a href="estructurado.html#diagrama-contexto">Diagrama de contexto</a></li>
+                <li><a href="estructurado.html#acontecimientos">Lista de acontecimientos</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h5>Modelo de Comportamiento</h5>
+              <ul class="dropdown-list">
+                <li><a href="estructurado.html#dfd-niveles">Diagrama de flujo de datos por niveles</a></li>
+                <li><a href="estructurado.html#diagrama-er">Diagrama entidad-relación</a></li>
+                <li><a href="estructurado.html#documentacion">Documentación</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item has-submenu">
+        <a href="objetos.html" class="nav-link">Orientado a Objetos</a>
+        <div class="dropdown-panel dropdown-sm">
+          <div class="dropdown-header">
+            <h4>Lenguaje Unificado de Modelado (UML)</h4>
+            <p>El paradigma orientado a objetos utiliza lenguaje unificado de modelado y genera los siguientes diagramas:</p>
+          </div>
+          <ul class="dropdown-list">
+            <li><a href="objetos.html#diagrama-clases">Diagrama de clases</a></li>
+            <li><a href="objetos.html#casos-de-uso">Diagrama de casos de uso</a></li>
+            <li><a href="objetos.html#diagrama-secuencia">Diagramas de secuencia</a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="nav-item"><a href="video.html" class="nav-link">Video</a></li>
+      <li class="nav-item"><a href="contactos.html" class="nav-link">Contactos</a></li>
+      <li class="nav-item"><a href="admin.html" class="nav-link active">Administrador</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="main-wrapper">
+
+  <!-- 1. PANTALLA DE LOGIN PROTEGIDA -->
+  <section id="adminLoginGate" class="section-card" style="max-width: 450px; margin: 2rem auto;">
+    <h2 style="text-align: center;">🔒 Acceso Interno — Administrador</h2>
+    <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; text-align: center;">
+      Ingrese su <strong>Login</strong> y <strong>Password</strong> para gestionar propietarios registrados, mascotas, citas y consultas.
+    </p>
+    <form id="pageAdminLoginForm" class="admin-login-form">
+      <div class="input-group">
+        <span class="input-icon">👤</span>
+        <input type="text" id="pageAdminUser" placeholder="Login (admin o vidal)" required />
       </div>
-      <span class="logo-text">Patitas Felices — Administración</span>
-    </div>
-    <div class="topbar-action">
-      <span class="admin-badge-nombre">👨‍⚕️ Vidal (Dueño)</span>
-      <button class="btn-outline" onclick="window.location.href='index.html'" style="margin-right: 8px;">Ver Web</button>
-      <button class="btn-outline" onclick="cerrarSesionAdmin()">Salir</button>
-    </div>
-  </header>
+      <div class="input-group">
+        <span class="input-icon">🔒</span>
+        <input type="password" id="pageAdminPass" placeholder="Password (1234)" required />
+      </div>
+      <button type="submit" class="btn-coral">Ingresar al Panel de Administración</button>
+    </form>
+  </section>
 
-<main class="seccion-container" id="panel-admin-main">
-    <section class="seccion-hero">
-      <h1>🛡️ Panel del Administrador — Patitas Felices</h1>
-      <p>Gestiona horarios disponibles, aprueba o rechaza citas, consulta y registra fichas clínicas y responde mensajes en tiempo real.</p>
-    </section>
+  <!-- 2. PANEL INTERNO DEL ADMINISTRADOR (VISIBLE AL INICIAR SESIÓN) -->
+  <div id="adminDashboard" style="display: none;">
 
-    <!-- MÉTRICAS RÁPIDAS DEL SISTEMA -->
-    <section class="card-contenido" id="admin-metricas">
+    <div class="page-header-box">
+      <div>
+        <h1>🛡️ Panel del Administrador — Patitas Felices</h1>
+        <p id="adminWelcomeText">Sesión activa: Vidal (Dueño) — Gestión integral de propietarios, mascotas, citas y consultas.</p>
+      </div>
+      <div style="display: flex; gap: 0.75rem;">
+        <a href="index.html" class="btn-outline">Ver Web</a>
+        <button type="button" id="btnAdminLogout" class="btn-coral">Salir</button>
+      </div>
+    </div>
+
+    <!-- RESUMEN EN TIEMPO REAL -->
+    <section class="section-card">
       <h2>📊 Resumen en Tiempo Real</h2>
-      <div class="grid-metricas-admin">
-        <div class="metrica-card">
-          <span class="metrica-num" id="metrica-citas-pendientes">0</span>
-          <span class="metrica-label">Citas Pendientes</span>
+      <div class="stats-grid" style="margin-bottom: 0;">
+        <div class="stat-box">
+          <div class="stat-num" id="statClientes">0</div>
+          <div class="stat-label">Propietarios Registrados</div>
         </div>
-        <div class="metrica-card">
-          <span class="metrica-num" id="metrica-citas-confirmadas">0</span>
-          <span class="metrica-label">Citas Confirmadas</span>
+        <div class="stat-box">
+          <div class="stat-num" id="statMascotas">0</div>
+          <div class="stat-label">Mascotas Registradas</div>
         </div>
-        <div class="metrica-card">
-          <span class="metrica-num" id="metrica-mascotas">0</span>
-          <span class="metrica-label">Mascotas Registradas</span>
+        <div class="stat-box">
+          <div class="stat-num" id="statCitasPend">0</div>
+          <div class="stat-label">Citas Pendientes</div>
         </div>
-        <div class="metrica-card">
-          <span class="metrica-num" id="metrica-mensajes">0</span>
-          <span class="metrica-label">Mensajes Recibidos</span>
+        <div class="stat-box">
+          <div class="stat-num" id="statCitasConf">0</div>
+          <div class="stat-label">Citas Confirmadas</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statMensajes">0</div>
+          <div class="stat-label">Consultas Recibidas</div>
         </div>
       </div>
     </section>
 
-    <!-- GESTIÓN DE HORARIOS DISPONIBLES -->
-    <section class="card-contenido" id="admin-horarios">
-      <h2>🕒 Horarios de Atención</h2>
-      <p>Agrega o elimina franjas horarias. Cuando confirmas una cita en una fecha y hora, ese turno queda cubierto para que no se encime.</p>
+    <!-- REGISTRO INTERNO Y LISTADO DE QUIÉN SE REGISTRÓ -->
+    <div class="two-col-grid">
+      <section class="section-card">
+        <h2>➕ Registro Interno de Propietario y Mascota</h2>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+          Registro exclusivo de recepción / administrador para nuevos propietarios y sus mascotas.
+        </p>
+        <form id="adminRegForm" class="form-stack">
+          <input type="text" id="admPropNombre" class="form-control" placeholder="Nombre Completo del Propietario" required />
+          <input type="email" id="admPropEmail" class="form-control" placeholder="Correo Electrónico" required />
+          <input type="text" id="admPropTel" class="form-control" placeholder="Teléfono / Celular" required />
+          <input type="text" id="admMascNombre" class="form-control" placeholder="Nombre de la Mascota" required />
+          <input type="text" id="admMascEspecie" class="form-control" placeholder="Especie y Raza (Ej. Perro - Labrador)" required />
+          <input type="text" id="admMascEdad" class="form-control" placeholder="Edad (Ej. 1 año y 6 meses)" required />
+          <button type="submit" class="btn-teal">Guardar Propietario y Mascota ✅</button>
+        </form>
+      </section>
 
-      <form id="form-agregar-horario" class="fila-inline-admin">
-        <input type="time" id="nuevo-horario-input" required>
-        <button type="submit" class="btn-glow">Agregar Horario ➕</button>
+      <section class="section-card">
+        <h2>👥 Propietarios Registrados y sus Mascotas</h2>
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+          Lista actualizada de usuarios registrados desde la web o en recepción.
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+            <tr>
+              <th>Propietario</th>
+              <th>Contacto</th>
+              <th>Mascotas</th>
+              <th>Registro</th>
+            </tr>
+            </thead>
+            <tbody id="tablaClientesBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- HORARIOS DISPONIBLES DE ATENCIÓN -->
+    <section class="section-card">
+      <h2>⏰ Horarios Disponibles de Atención</h2>
+      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+        Agrega o elimina franjas horarias. Los clientes verán estos horarios en tiempo real al agendar su cita.
+      </p>
+      <div id="adminHorariosList" style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem;"></div>
+      <form id="formAgregarHorario" style="display: flex; gap: 0.75rem; max-width: 450px;">
+        <input type="text" id="nuevoHorarioInput" class="form-control" placeholder="Ej. 05:30 PM" required />
+        <button type="submit" class="btn-teal" style="white-space: nowrap;">+ Agregar Horario</button>
+      </form>
+    </section>
+
+    <!-- CITAS DE CLIENTES -->
+    <section class="section-card">
+      <h2>📅 Citas Agendadas por Clientes</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+          <tr>
+            <th>Propietario</th>
+            <th>Mascota</th>
+            <th>Servicio</th>
+            <th>Fecha y Hora</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+          </thead>
+          <tbody id="tablaCitasAdminBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- HISTORIAL CLÍNICO, VACUNAS Y RECETAS -->
+    <section class="section-card">
+      <h2>📋 Historial Clínico, Vacunas y Recetas</h2>
+      <form id="formHistorialClinico" class="two-col-grid" style="margin-bottom: 1.25rem;">
+        <div class="form-stack">
+          <select id="histSelectCliente" class="form-control" required>
+            <option value="">1. Selecciona un propietario...</option>
+          </select>
+          <select id="histSelectMascota" class="form-control" required>
+            <option value="">2. Selecciona una mascota...</option>
+          </select>
+          <select id="histTipo" class="form-control" required>
+            <option value="Vacuna / Desparasitación">Vacuna / Desparasitación</option>
+            <option value="Consulta Médica">Consulta Médica</option>
+            <option value="Receta / Tratamiento">Receta / Tratamiento</option>
+          </select>
+        </div>
+        <div class="form-stack">
+          <input type="text" id="histTitulo" class="form-control" placeholder="Título (Ej. Vacuna Séxtuple, Control)" required />
+          <input type="text" id="histDosis" class="form-control" placeholder="Dosis o indicaciones médicas" required />
+          <input type="text" id="histDiagnostico" class="form-control" placeholder="Diagnóstico o detalle clínico" required />
+          <button type="submit" class="btn-teal">Registrar en Ficha Clínica 💾</button>
+        </div>
       </form>
 
-      <div id="lista-horarios-admin" class="horarios-badges" style="margin-top: 1rem;"></div>
-    </section>
-
-    <!-- CITAS SOLICITADAS POR CLIENTES -->
-    <section class="card-contenido" id="admin-citas">
-      <h2>📅 Citas de Clientes</h2>
-      <div id="lista-citas-admin" class="lista-admin-items">
-        <p style="color: #9ca3af;">Cargando citas...</p>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Propietario / Mascota</th>
+            <th>Tipo</th>
+            <th>Título y Dosis</th>
+            <th>Diagnóstico</th>
+          </tr>
+          </thead>
+          <tbody id="tablaHistorialBody"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- FICHAS CLÍNICAS, VACUNAS Y RECETAS DE MASCOTAS -->
-    <section class="card-contenido" id="admin-fichas">
-      <h2>📋 Historial Clínico, Vacunas y Recetas (Clientes)</h2>
-      <p>Selecciona un cliente y su mascota para revisar su historial o registrar una vacuna, consulta o receta médica.</p>
-
-      <div class="grid-dos-columnas" style="margin-top: 1rem;">
-        <select id="admin-select-cliente">
-          <option value="">Selecciona un cliente</option>
-        </select>
-        <select id="admin-select-mascota">
-          <option value="">Selecciona una mascota</option>
-        </select>
-      </div>
-
-      <form id="form-admin-clinico" class="form-grid-admin" style="margin-top: 1rem;">
-        <select id="admin-clinico-tipo" required>
-          <option value="Vacuna">💉 Vacuna / Desparasitación</option>
-          <option value="Consulta">🩺 Consulta / Diagnóstico</option>
-          <option value="Receta">💊 Receta / Tratamiento</option>
-        </select>
-        <input type="text" id="admin-clinico-titulo" placeholder="Título (Ej. Séxtuple, Control general)" required>
-        <input type="date" id="admin-clinico-fecha" required>
-        <input type="date" id="admin-clinico-proxima" title="Próximo refuerzo o control">
-        <input type="text" id="admin-clinico-dosis" placeholder="Dosis o indicaciones">
-        <input type="text" id="admin-clinico-detalle" placeholder="Diagnóstico o detalle médico" required>
-        <button type="submit" class="btn-glow">Registrar en Ficha 💾</button>
-      </form>
-
-      <div id="lista-clinico-admin" class="lista-admin-items" style="margin-top: 1.2rem;"></div>
+    <!-- CONSULTAS Y MENSAJES DE CLIENTES -->
+    <section class="section-card">
+      <h2>💬 Consultas y Mensajes de Clientes</h2>
+      <div id="adminMensajesList" style="display: flex; flex-direction: column; gap: 0.85rem;"></div>
     </section>
 
-    <!-- BANDEJA DE MENSAJES -->
-    <section class="card-contenido" id="admin-mensajes">
-      <h2>✉️ Mensajes Recibidos</h2>
-      <div id="lista-mensajes-admin" class="lista-admin-items">
-        <p style="color: #9ca3af;">Cargando mensajes...</p>
-      </div>
-    </section>
-  </main>
-  <script type="module" src="admin.js"></script>
+  </div>
+
+</main>
+
+<script src="script.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>

@@ -1,260 +1,312 @@
-import { db } from "./firebase-config.js";
-import {
-  collection,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  setDoc,
-  onSnapshot
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+document.addEventListener("DOMContentLoaded", () => {
+  const loginGate = document.getElementById("adminLoginGate");
+  const dashboard = document.getElementById("adminDashboard");
+  const pageLoginForm = document.getElementById("pageAdminLoginForm");
+  const btnLogout = document.getElementById("btnAdminLogout");
 
-const sesion = JSON.parse(localStorage.getItem("sesionActiva"));
-if (!sesion || sesion.rol !== "admin") {
-  window.location.href = "index.html";
-}
-
-window.cerrarSesionAdmin = function () {
-  localStorage.removeItem("sesionActiva");
-  window.location.href = "index.html";
-};
-
-// 1. HORARIOS
-let horariosActuales = ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"];
-const listaHorariosAdmin = document.getElementById("lista-horarios-admin");
-const formHorario = document.getElementById("form-agregar-horario");
-
-onSnapshot(collection(db, "config"), (snap) => {
-  snap.forEach(d => {
-    if (d.id === "horarios" && Array.isArray(d.data().lista)) {
-      horariosActuales = d.data().lista;
+  function verificarSesionAdmin() {
+    if (sessionStorage.getItem("pf_admin_logged") === "true") {
+      loginGate.style.display = "none";
+      dashboard.style.display = "block";
+      const adminName = sessionStorage.getItem("pf_admin_name") || "Vidal (Dueño)";
+      document.getElementById("adminWelcomeText").textContent =
+          `Sesión activa: ${adminName} — Gestión integral de propietarios, mascotas, citas y consultas.`;
+      renderTodoAdmin();
+    } else {
+      loginGate.style.display = "block";
+      dashboard.style.display = "none";
     }
-  });
-  renderHorariosAdmin();
-});
-
-function renderHorariosAdmin() {
-  if (!listaHorariosAdmin) return;
-  if (!horariosActuales.length) {
-    listaHorariosAdmin.innerHTML = `<p style="color:#9ca3af;">No hay horarios configurados.</p>`;
-    return;
-  }
-  listaHorariosAdmin.innerHTML = horariosActuales.map(h => `
-    <span class="chip-hora-admin">
-      ${h}
-      <button type="button" title="Eliminar horario" onclick="eliminarHorarioAdmin('${h}')">✕</button>
-    </span>
-  `).join("");
-}
-
-if (formHorario) {
-  formHorario.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const nuevaHora = document.getElementById("nuevo-horario-input").value;
-    if (!nuevaHora) return;
-    if (!horariosActuales.includes(nuevaHora)) {
-      const actualizada = [...horariosActuales, nuevaHora].sort();
-      await setDoc(doc(db, "config", "horarios"), { lista: actualizada }, { merge: true });
-    }
-    formHorario.reset();
-  });
-}
-
-window.eliminarHorarioAdmin = async function (hora) {
-  const filtrada = horariosActuales.filter(h => h !== hora);
-  await setDoc(doc(db, "config", "horarios"), { lista: filtrada }, { merge: true });
-};
-
-// 2. CITAS Y MÉTRICAS
-const listaCitasAdmin = document.getElementById("lista-citas-admin");
-const metricaPendientes = document.getElementById("metrica-citas-pendientes");
-const metricaConfirmadas = document.getElementById("metrica-citas-confirmadas");
-const metricaMascotas = document.getElementById("metrica-mascotas");
-const metricaMensajes = document.getElementById("metrica-mensajes");
-
-onSnapshot(collection(db, "citas"), (snap) => {
-  const citas = [];
-  snap.forEach(d => citas.push({ id: d.id, ...d.data() }));
-  citas.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
-  if (metricaPendientes) {
-    metricaPendientes.textContent = citas.filter(c => (c.estado || "Pendiente") === "Pendiente").length;
-  }
-  if (metricaConfirmadas) {
-    metricaConfirmadas.textContent = citas.filter(c => c.estado === "Confirmada").length;
   }
 
-  if (!listaCitasAdmin) return;
-  if (!citas.length) {
-    listaCitasAdmin.innerHTML = `<p style="color:#9ca3af;">No hay citas registradas todavía.</p>`;
-    return;
-  }
+  if (pageLoginForm) {
+    pageLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("pageAdminUser").value.trim().toLowerCase();
+      const pass = document.getElementById("pageAdminPass").value.trim();
 
-  listaCitasAdmin.innerHTML = citas.map(c => `
-    <div class="tarjeta-admin-item">
-      <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-        <strong style="color:#6ee7b7;">🐾 ${c.mascota} — ${c.servicio}</strong>
-        <span style="font-size:0.84rem; font-weight:700; color:#a7f3d0;">Estado: ${c.estado || "Pendiente"}</span>
-      </div>
-      <p><strong>Cliente:</strong> ${c.clienteNombre} (${c.clienteEmail})</p>
-      <p><strong>Fecha y Hora:</strong> ${c.fecha} a las ${c.hora}</p>
-      ${c.motivo ? `<p><strong>Motivo:</strong> ${c.motivo}</p>` : ""}
-      <div style="display:flex; gap:0.5rem; margin-top:0.8rem; flex-wrap:wrap;">
-        <button type="button" class="btn-outline" onclick="cambiarEstadoCita('${c.id}', 'Confirmada')">Confirmar ✅</button>
-        <button type="button" class="btn-outline" onclick="cambiarEstadoCita('${c.id}', 'Rechazada')">Rechazar ❌</button>
-        <button type="button" class="btn-outline" onclick="eliminarCitaAdmin('${c.id}')">Eliminar</button>
-      </div>
-    </div>
-  `).join("");
-});
-
-window.cambiarEstadoCita = async function (id, nuevoEstado) {
-  await updateDoc(doc(db, "citas", id), { estado: nuevoEstado });
-};
-
-window.eliminarCitaAdmin = async function (id) {
-  await deleteDoc(doc(db, "citas", id));
-};
-
-// 3. MASCOTAS Y FICHA CLÍNICA DESDE ADMIN
-let todasMascotas = [];
-let todosRegistrosClinicos = [];
-const selectClienteAdmin = document.getElementById("admin-select-cliente");
-const selectMascotaAdmin = document.getElementById("admin-select-mascota");
-const listaClinicoAdmin = document.getElementById("lista-clinico-admin");
-
-onSnapshot(collection(db, "mascotas"), (snap) => {
-  todasMascotas = [];
-  snap.forEach(d => todasMascotas.push({ id: d.id, ...d.data() }));
-  if (metricaMascotas) metricaMascotas.textContent = todasMascotas.length;
-
-  if (selectClienteAdmin) {
-    const duenos = [...new Set(todasMascotas.map(m => m.duenoEmail).filter(Boolean))];
-    const prevCliente = selectClienteAdmin.value;
-    selectClienteAdmin.innerHTML = `<option value="">Selecciona un cliente</option>` +
-      duenos.map(email => `<option value="${email}">${email}</option>`).join("");
-    if (duenos.includes(prevCliente)) selectClienteAdmin.value = prevCliente;
-  }
-  actualizarSelectMascotasAdmin();
-});
-
-function actualizarSelectMascotasAdmin() {
-  if (!selectMascotaAdmin || !selectClienteAdmin) return;
-  const clienteSel = selectClienteAdmin.value;
-  const mascotasFiltradas = todasMascotas.filter(m => !clienteSel || m.duenoEmail === clienteSel);
-  const prevMascota = selectMascotaAdmin.value;
-
-  selectMascotaAdmin.innerHTML = `<option value="">Selecciona una mascota</option>` +
-    mascotasFiltradas.map(m => `<option value="${m.nombre}" data-dueno="${m.duenoEmail}">${m.nombre} (${m.especie})</option>`).join("");
-
-  if (mascotasFiltradas.some(m => m.nombre === prevMascota)) {
-    selectMascotaAdmin.value = prevMascota;
-  }
-  renderClinicoAdmin();
-}
-
-if (selectClienteAdmin) {
-  selectClienteAdmin.addEventListener("change", actualizarSelectMascotasAdmin);
-}
-if (selectMascotaAdmin) {
-  selectMascotaAdmin.addEventListener("change", renderClinicoAdmin);
-}
-
-onSnapshot(collection(db, "historial_clinico"), (snap) => {
-  todosRegistrosClinicos = [];
-  snap.forEach(d => todosRegistrosClinicos.push({ id: d.id, ...d.data() }));
-  todosRegistrosClinicos.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-  renderClinicoAdmin();
-});
-
-const formAdminClinico = document.getElementById("form-admin-clinico");
-if (formAdminClinico) {
-  formAdminClinico.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const mascotaNombre = selectMascotaAdmin?.value;
-    const opcionSel = selectMascotaAdmin?.selectedOptions[0];
-    const duenoEmail = selectClienteAdmin?.value || opcionSel?.dataset?.dueno || "";
-
-    if (!mascotaNombre || !duenoEmail) {
-      alert("Selecciona primero un cliente y su mascota.");
-      return;
-    }
-
-    await addDoc(collection(db, "historial_clinico"), {
-      duenoEmail,
-      mascotaNombre,
-      tipo: document.getElementById("admin-clinico-tipo").value,
-      titulo: document.getElementById("admin-clinico-titulo").value.trim(),
-      fecha: document.getElementById("admin-clinico-fecha").value,
-      proximaFecha: document.getElementById("admin-clinico-proxima").value || "",
-      dosis: document.getElementById("admin-clinico-dosis").value.trim() || "No aplica",
-      detalle: document.getElementById("admin-clinico-detalle").value.trim(),
-      timestamp: Date.now()
+      if ((user === "admin" || user === "vidal") && pass === "1234") {
+        sessionStorage.setItem("pf_admin_logged", "true");
+        sessionStorage.setItem("pf_admin_name", user === "vidal" ? "Vidal (Dueño)" : "Administrador");
+        verificarSesionAdmin();
+      } else {
+        alert("Login o Password incorrectos. Usa: admin (o vidal) / 1234");
+      }
     });
-    formAdminClinico.reset();
-  });
-}
-
-function renderClinicoAdmin() {
-  if (!listaClinicoAdmin) return;
-  const clienteSel = selectClienteAdmin?.value || "";
-  const mascotaSel = selectMascotaAdmin?.value || "";
-
-  const filtrados = todosRegistrosClinicos.filter(r => {
-    if (clienteSel && r.duenoEmail !== clienteSel) return false;
-    if (mascotaSel && r.mascotaNombre !== mascotaSel) return false;
-    return true;
-  });
-
-  if (!filtrados.length) {
-    listaClinicoAdmin.innerHTML = `<p style="color:#9ca3af;">No hay registros clínicos para el filtro seleccionado.</p>`;
-    return;
   }
 
-  listaClinicoAdmin.innerHTML = filtrados.map(r => `
-    <div class="tarjeta-admin-item">
-      <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-        <strong style="color:#6ee7b7;">[${r.tipo}] ${r.mascotaNombre} — ${r.titulo}</strong>
-        <span style="font-size:0.82rem; color:#cbd5e1;">Fecha: ${r.fecha}</span>
-      </div>
-      <p><strong>Dueño:</strong> ${r.duenoEmail}</p>
-      <p><strong>Dosis / Indicaciones:</strong> ${r.dosis}</p>
-      <p><strong>Detalle:</strong> ${r.detalle}</p>
-      ${r.proximaFecha ? `<p style="color:#a7f3d0;"><strong>Próxima fecha:</strong> ${r.proximaFecha}</p>` : ""}
-    </div>
-  `).join("");
-}
-
-// 4. MENSAJES RECIBIDOS (TEXTO COMPLETO SIN CORTES)
-const listaMensajesAdmin = document.getElementById("lista-mensajes-admin");
-onSnapshot(collection(db, "mensajes"), (snap) => {
-  const msgs = [];
-  snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
-  msgs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
-  if (metricaMensajes) metricaMensajes.textContent = msgs.length;
-  if (!listaMensajesAdmin) return;
-
-  if (!msgs.length) {
-    listaMensajesAdmin.innerHTML = `<p style="color:#9ca3af;">No hay mensajes recibidos todavía.</p>`;
-    return;
+  if (btnLogout) {
+    btnLogout.addEventListener("click", () => {
+      sessionStorage.removeItem("pf_admin_logged");
+      sessionStorage.removeItem("pf_admin_name");
+      window.location.href = "index.html";
+    });
   }
 
-  listaMensajesAdmin.innerHTML = msgs.map(m => `
-    <div class="tarjeta-admin-item">
-      <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-        <strong style="color:#6ee7b7;">${m.nombre || "Usuario"} (${m.correo || ""})</strong>
-        <span style="font-size:0.8rem; color:#9ca3af;">${m.fecha || ""}</span>
-      </div>
-      <p><strong>Asunto:</strong> ${m.asunto || "Consulta"}</p>
-      <p>${m.texto}</p>
-      <div style="margin-top:0.75rem;">
-        <button type="button" class="btn-outline" onclick="eliminarMensajeAdmin('${m.id}')">Eliminar</button>
-      </div>
-    </div>
-  `).join("");
+  // Registro interno de propietario y mascota
+  const adminRegForm = document.getElementById("adminRegForm");
+  if (adminRegForm) {
+    adminRegForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const db = window.PatitasDB.get();
+      const nombre = document.getElementById("admPropNombre").value.trim();
+      const email = document.getElementById("admPropEmail").value.trim().toLowerCase();
+      const telefono = document.getElementById("admPropTel").value.trim();
+      const mascNombre = document.getElementById("admMascNombre").value.trim();
+      const mascEspecie = document.getElementById("admMascEspecie").value.trim();
+      const mascEdad = document.getElementById("admMascEdad").value.trim();
+
+      let cliente = db.clientes.find((c) => c.email === email);
+      if (!cliente) {
+        cliente = {
+          id: "cli-" + Date.now(),
+          nombre,
+          email,
+          telefono,
+          password: "123",
+          fechaRegistro: new Date().toISOString().split("T")[0]
+        };
+        db.clientes.push(cliente);
+      }
+
+      db.mascotas.push({
+        id: "mas-" + Date.now(),
+        clienteId: cliente.id,
+        clienteNombre: cliente.nombre,
+        nombre: mascNombre,
+        especie: mascEspecie,
+        edad: mascEdad
+      });
+
+      window.PatitasDB.save(db);
+      adminRegForm.reset();
+      alert("Propietario y mascota registrados correctamente.");
+      renderTodoAdmin();
+    });
+  }
+
+  // Agregar horario
+  const formAgregarHorario = document.getElementById("formAgregarHorario");
+  if (formAgregarHorario) {
+    formAgregarHorario.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("nuevoHorarioInput").value.trim().toUpperCase();
+      if (!val) return;
+      const db = window.PatitasDB.get();
+      if (!db.horarios.includes(val)) {
+        db.horarios.push(val);
+        window.PatitasDB.save(db);
+      }
+      document.getElementById("nuevoHorarioInput").value = "";
+      renderTodoAdmin();
+    });
+  }
+
+  // Selector dinámico de mascotas en historial clínico
+  const histSelectCliente = document.getElementById("histSelectCliente");
+  const histSelectMascota = document.getElementById("histSelectMascota");
+  if (histSelectCliente && histSelectMascota) {
+    histSelectCliente.addEventListener("change", () => {
+      const db = window.PatitasDB.get();
+      const cliId = histSelectCliente.value;
+      const mascotasCli = db.mascotas.filter((m) => m.clienteId === cliId);
+      histSelectMascota.innerHTML = `<option value="">2. Selecciona una mascota...</option>`;
+      mascotasCli.forEach((m) => {
+        histSelectMascota.innerHTML += `<option value="${m.nombre}">${m.nombre} (${m.especie})</option>`;
+      });
+    });
+  }
+
+  // Guardar ficha clínica
+  const formHistorialClinico = document.getElementById("formHistorialClinico");
+  if (formHistorialClinico) {
+    formHistorialClinico.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const db = window.PatitasDB.get();
+      const cliId = histSelectCliente.value;
+      const cliente = db.clientes.find((c) => c.id === cliId);
+      const mascotaNombre = histSelectMascota.value;
+
+      if (!cliente || !mascotaNombre) {
+        alert("Selecciona un propietario y una mascota.");
+        return;
+      }
+
+      db.historial.unshift({
+        id: "his-" + Date.now(),
+        clienteId: cliente.id,
+        clienteNombre: cliente.nombre,
+        mascotaNombre,
+        tipo: document.getElementById("histTipo").value,
+        titulo: document.getElementById("histTitulo").value.trim(),
+        dosis: document.getElementById("histDosis").value.trim(),
+        diagnostico: document.getElementById("histDiagnostico").value.trim(),
+        fecha: new Date().toISOString().split("T")[0]
+      });
+
+      window.PatitasDB.save(db);
+      formHistorialClinico.reset();
+      alert("Registro clínico guardado en la ficha de la mascota.");
+      renderTodoAdmin();
+    });
+  }
+
+  function renderTodoAdmin() {
+    const db = window.PatitasDB.get();
+
+    // Estadísticas
+    document.getElementById("statClientes").textContent = db.clientes.length;
+    document.getElementById("statMascotas").textContent = db.mascotas.length;
+    document.getElementById("statCitasPend").textContent = db.citas.filter((c) => c.estado === "Pendiente").length;
+    document.getElementById("statCitasConf").textContent = db.citas.filter((c) => c.estado === "Confirmada").length;
+    document.getElementById("statMensajes").textContent = db.mensajes.length;
+
+    // Tabla de propietarios registrados y sus mascotas
+    const tablaClientes = document.getElementById("tablaClientesBody");
+    tablaClientes.innerHTML = "";
+    db.clientes.forEach((cli) => {
+      const susMascotas = db.mascotas.filter((m) => m.clienteId === cli.id);
+      const mascotasTexto = susMascotas.length
+          ? susMascotas.map((m) => `<strong>${m.nombre}</strong> (${m.especie})`).join("<br>")
+          : "<span style='color:#94a3b8;'>Sin mascotas aún</span>";
+
+      tablaClientes.innerHTML += `
+        <tr>
+          <td><strong>${cli.nombre}</strong></td>
+          <td>${cli.email}<br><small>${cli.telefono || "—"}</small></td>
+          <td>${mascotasTexto}</td>
+          <td>${cli.fechaRegistro}</td>
+        </tr>
+      `;
+    });
+
+    // Horarios
+    const horariosList = document.getElementById("adminHorariosList");
+    horariosList.innerHTML = "";
+    db.horarios.forEach((h, idx) => {
+      const chip = document.createElement("span");
+      chip.className = "slot-chip";
+      chip.innerHTML = `${h} <button type="button" title="Eliminar">&times;</button>`;
+      chip.querySelector("button").addEventListener("click", () => {
+        db.horarios.splice(idx, 1);
+        window.PatitasDB.save(db);
+        renderTodoAdmin();
+      });
+      horariosList.appendChild(chip);
+    });
+
+    // Tabla de citas
+    const tablaCitas = document.getElementById("tablaCitasAdminBody");
+    tablaCitas.innerHTML = db.citas.length
+        ? ""
+        : `<tr><td colspan="6" style="text-align:center; color:#64748b;">No hay citas registradas todavía.</td></tr>`;
+
+    db.citas.forEach((cita) => {
+      const badgeClass =
+          cita.estado === "Confirmada"
+              ? "badge-confirmed"
+              : cita.estado === "Rechazada"
+                  ? "badge-rejected"
+                  : "badge-pending";
+
+      tablaCitas.innerHTML += `
+        <tr>
+          <td>${cita.clienteNombre}</td>
+          <td><strong>${cita.mascotaNombre}</strong></td>
+          <td>${cita.servicio}</td>
+          <td>${cita.fecha} — <strong>${cita.hora}</strong></td>
+          <td><span class="badge-pill ${badgeClass}">${cita.estado}</span></td>
+          <td style="display:flex; gap:0.4rem;">
+            <button type="button" class="btn-teal" style="padding:0.35rem 0.65rem; font-size:0.78rem;" onclick="cambiarEstadoCita('${cita.id}', 'Confirmada')">Confirmar ✓</button>
+            <button type="button" class="btn-coral" style="padding:0.35rem 0.65rem; font-size:0.78rem;" onclick="cambiarEstadoCita('${cita.id}', 'Rechazada')">Rechazar ✕</button>
+          </td>
+        </tr>
+      `;
+    });
+
+    // Select de clientes para historial clínico
+    histSelectCliente.innerHTML = `<option value="">1. Selecciona un propietario...</option>`;
+    db.clientes.forEach((cli) => {
+      histSelectCliente.innerHTML += `<option value="${cli.id}">${cli.nombre}</option>`;
+    });
+
+    // Tabla historial clínico
+    const tablaHistorial = document.getElementById("tablaHistorialBody");
+    tablaHistorial.innerHTML = "";
+    db.historial.forEach((h) => {
+      tablaHistorial.innerHTML += `
+        <tr>
+          <td>${h.fecha}</td>
+          <td>${h.clienteNombre}<br><strong>🐾 ${h.mascotaNombre}</strong></td>
+          <td><span class="badge-pill badge-confirmed">${h.tipo}</span></td>
+          <td><strong>${h.titulo}</strong><br><small>${h.dosis}</small></td>
+          <td>${h.diagnostico}</td>
+        </tr>
+      `;
+    });
+
+    // Consultas y mensajes de clientes
+    const mensajesList = document.getElementById("adminMensajesList");
+    mensajesList.innerHTML = db.mensajes.length
+        ? ""
+        : `<p style="color:#64748b;">No hay consultas recibidas todavía.</p>`;
+
+    db.mensajes.forEach((msg) => {
+      const card = document.createElement("div");
+      card.style.cssText = `
+        border: 1.5px solid ${msg.leido ? "#e2e8f0" : "#14967f"};
+        background: ${msg.leido ? "#f8fafc" : "#e6f5f2"};
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        flex-wrap: wrap;
+      `;
+      card.innerHTML = `
+        <div>
+          <div style="font-weight: 700; color: #1e293b;">
+            ${msg.nombre} <span style="font-weight:400; color:#526375;">(${msg.email})</span>
+            ${msg.leido ? '<span class="badge-pill" style="background:#e2e8f0; color:#475569;">Leído</span>' : '<span class="badge-pill badge-pending">Nueva Consulta</span>'}
+          </div>
+          <div style="font-size: 0.84rem; color: #0f7664; font-weight: 600; margin-top: 0.2rem;">Asunto: ${msg.asunto || "Consulta General"} • ${msg.fecha}</div>
+          <p style="margin-top: 0.45rem; font-size: 0.92rem; color: #1e293b;">"${msg.texto}"</p>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn-teal" style="padding:0.4rem 0.75rem; font-size:0.8rem;" onclick="marcarMensajeLeido('${msg.id}')">Marcar Leído ✓</button>
+          <button type="button" class="btn-coral" style="padding:0.4rem 0.75rem; font-size:0.8rem;" onclick="borrarMensaje('${msg.id}')">Borrar</button>
+        </div>
+      `;
+      mensajesList.appendChild(card);
+    });
+  }
+
+  window.cambiarEstadoCita = (id, nuevoEstado) => {
+    const db = window.PatitasDB.get();
+    const cita = db.citas.find((c) => c.id === id);
+    if (cita) {
+      cita.estado = nuevoEstado;
+      window.PatitasDB.save(db);
+      renderTodoAdmin();
+    }
+  };
+
+  window.marcarMensajeLeido = (id) => {
+    const db = window.PatitasDB.get();
+    const msg = db.mensajes.find((m) => m.id === id);
+    if (msg) {
+      msg.leido = true;
+      window.PatitasDB.save(db);
+      renderTodoAdmin();
+    }
+  };
+
+  window.borrarMensaje = (id) => {
+    const db = window.PatitasDB.get();
+    db.mensajes = db.mensajes.filter((m) => m.id !== id);
+    window.PatitasDB.save(db);
+    renderTodoAdmin();
+  };
+
+  verificarSesionAdmin();
 });
-
-window.eliminarMensajeAdmin = async function (id) {
-  await deleteDoc(doc(db, "mensajes", id));
-};

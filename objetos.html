@@ -1,126 +1,109 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orientado a Objetos — Veterinaria Patitas Felices 🐾</title>
-  <link rel="icon" type="image/jpeg" href="Gemini_Generated_Image_gaymi1gaymi1gaym.jpg">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="cliente.css">
-  <link rel="stylesheet" href="secciones.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orientado a Objetos - Veterinaria Patitas Felices</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="logo logo-header-custom" style="cursor: pointer;" onclick="window.location.href='cliente.html'">
-      <div class="logo-medio-circulo">
-        <img src="Gemini_Generated_Image_gaymi1gaymi1gaym.jpg" alt="Logo Veterinaria Patitas Felices">
-      </div>
-      <span class="logo-text">Patitas Felices</span>
-    </div>
+<header class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="brand">
+      <img src="2ead70a3-161f-4f7a-a92b-b019a608b367.webp" alt="Logo Veterinaria Patitas Felices" class="brand-logo-img" />
+      <div class="brand-title">Veterinaria<br>Patitas Felices</div>
+    </a>
 
-    <div class="topbar-action">
-      <span id="saludo-usuario-nav" class="cliente-badge-nombre">Hola 🐾</span>
-      <button id="btn-salir-nav" class="btn-outline" onclick="cerrarSesionGlobal()">Salir</button>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
 
-      <div class="menu-hamburguesa-wrapper" id="menu-hamburguesa-wrapper">
-        <button type="button" id="btn-menu-hamburguesa" class="btn-hamburguesa" aria-label="Abrir menú" aria-expanded="false">☰</button>
-        <nav id="dropdown-cliente" class="dropdown-menu-cliente">
-          <a id="link-inicio-menu" href="cliente.html" class="dropdown-item-cliente">Inicio</a>
-          <a href="marco-teorico.html" class="dropdown-item-cliente">Marco Teórico</a>
-          <a href="estructurado.html" class="dropdown-item-cliente">Análisis Estructurado</a>
-          <a href="objetos.html" class="dropdown-item-cliente">Orientado a Objetos</a>
-          <a href="video.html" class="dropdown-item-cliente">Video</a>
-          <a href="contactos.html" class="dropdown-item-cliente">Contáctanos</a>
-        </nav>
-      </div>
-    </div>
-  </header>
-
-  <main class="seccion-container" id="orientado-objetos-main">
-    <!-- ENCABEZADO -->
-    <section class="seccion-hero">
-      <h1>🧱 Modelado Orientado a Objetos — Veterinaria Patitas Felices</h1>
-      <p>
-        Representación del dominio del sistema mediante clases, atributos, métodos, actores e interacciones funcionales para clientes y administradores.
-      </p>
-    </section>
-
-    <!-- ==========================================
-         1. DIAGRAMA DE CLASES
-         ========================================== -->
-    <section class="card-contenido" id="diagrama-clases">
-      <h2>📦 1. Diagrama de Clases</h2>
-      <p>
-        Modela las entidades principales del sistema (<strong>Usuario / Cliente</strong>, <strong>Mascota</strong>, <strong>Registro Clínico</strong>, <strong>Cita</strong>, <strong>Servicio</strong> y <strong>Mensaje</strong>), sus atributos y las relaciones entre ellas.
-      </p>
-
-      <div class="marco-diagrama" style="margin-top: 1rem;">
-        <img src="clases.png" alt="Diagrama de Clases Veterinaria Patitas Felices" style="max-width: 100%; border-radius: 12px;">
-      </div>
-
-      <ul style="margin-top: 1.2rem;">
-        <li><strong>Cliente:</strong> gestiona su cuenta, registra mascotas, solicita citas y envía consultas.</li>
-        <li><strong>Mascota:</strong> almacena nombre, especie, raza, edad, peso y notas, vinculándose con su ficha clínica y citas.</li>
-        <li><strong>Registro Clínico:</strong> agrupa vacunas, consultas y recetas con fecha, próxima fecha de refuerzo, dosis y observaciones.</li>
-        <li><strong>Cita y Servicio:</strong> conectan mascota, servicio veterinario, fecha, horario disponible y estado de atención.</li>
-      </ul>
-    </section>
-
-    <!-- ==========================================
-         2. DIAGRAMA DE CASOS DE USO
-         ========================================== -->
-    <section class="card-contenido" id="diagrama-casos-uso">
-      <h2>🎭 2. Diagrama de Casos de Uso</h2>
-      <p>
-        Describe las acciones que cada actor puede ejecutar dentro de la plataforma y cómo interactúa con los módulos de cliente y administración.
-      </p>
-
-      <div class="marco-diagrama" style="margin-top: 1rem;">
-        <img src="casosdeuso.drawio.png" alt="Diagrama de Casos de Uso Veterinaria Patitas Felices" style="max-width: 100%; border-radius: 12px;">
-      
-      </div>
-
-      <div class="grid-dos-columnas" style="margin-top: 1.2rem;">
-        <div class="marco-diagrama" style="text-align: left; border-style: solid;">
-          <strong style="color: #6ee7b7;">Casos de Uso del Cliente</strong>
-          <ul style="margin-top: 0.5rem;">
-            <li>Iniciar sesión / cerrar sesión.</li>
-            <li>Registrar mascotas y ver su ficha clínica.</li>
-            <li>Agregar vacunas, consultas o recetas y revisar recordatorios.</li>
-            <li>Consultar servicios, agendar citas y enviar mensajes.</li>
+    <ul class="nav-menu" id="navMenu">
+      <li class="nav-item"><a href="index.html" class="nav-link">Inicio</a></li>
+      <li class="nav-item"><a href="marco-teorico.html" class="nav-link">Marco Teórico</a></li>
+      <li class="nav-item has-submenu">
+        <a href="estructurado.html" class="nav-link">Análisis Estructurado</a>
+        <div class="dropdown-panel">
+          <div class="dropdown-header">
+            <h4>Modelo Esencial: Modelo Ambiental y Modelo de Comportamiento</h4>
+            <p>El paradigma del análisis estructurado está clasificado como modelo esencial, constituido por el modelo ambiental y el modelo de comportamiento.</p>
+          </div>
+          <div class="dropdown-columns">
+            <div class="dropdown-col">
+              <h5>Modelo Ambiental</h5>
+              <ul class="dropdown-list">
+                <li><a href="estructurado.html#propositos">Declaración de propósitos</a></li>
+                <li><a href="estructurado.html#diagrama-contexto">Diagrama de contexto</a></li>
+                <li><a href="estructurado.html#acontecimientos">Lista de acontecimientos</a></li>
+              </ul>
+            </div>
+            <div class="dropdown-col">
+              <h5>Modelo de Comportamiento</h5>
+              <ul class="dropdown-list">
+                <li><a href="estructurado.html#dfd-niveles">Diagrama de flujo de datos por niveles</a></li>
+                <li><a href="estructurado.html#diagrama-er">Diagrama entidad-relación</a></li>
+                <li><a href="estructurado.html#documentacion">Documentación</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item has-submenu">
+        <a href="objetos.html" class="nav-link active">Orientado a Objetos</a>
+        <div class="dropdown-panel dropdown-sm">
+          <div class="dropdown-header">
+            <h4>Lenguaje Unificado de Modelado (UML)</h4>
+            <p>El paradigma orientado a objetos utiliza lenguaje unificado de modelado y genera los siguientes diagramas:</p>
+          </div>
+          <ul class="dropdown-list">
+            <li><a href="#diagrama-clases">Diagrama de clases</a></li>
+            <li><a href="#casos-de-uso">Diagrama de casos de uso</a></li>
+            <li><a href="#diagrama-secuencia">Diagramas de secuencia</a></li>
           </ul>
         </div>
+      </li>
+      <li class="nav-item"><a href="video.html" class="nav-link">Video</a></li>
+      <li class="nav-item"><a href="contactos.html" class="nav-link">Contactos</a></li>
+      <li class="nav-item"><a href="admin.html" class="nav-link">Administrador</a></li>
+    </ul>
+  </div>
+</header>
 
-        <div class="marco-diagrama" style="text-align: left; border-style: solid;">
-          <strong style="color: #6ee7b7;">Casos de Uso del Administrador</strong>
-          <ul style="margin-top: 0.5rem;">
-            <li>Configurar horarios disponibles y catálogo de servicios.</li>
-            <li>Revisar y actualizar el estado de las citas.</li>
-            <li>Consultar o actualizar registros clínicos de mascotas.</li>
-            <li>Leer y responder consultas enviadas por clientes.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- NAVEGACIÓN -->
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-      <a href="estructurado.html" class="btn-outline">← Análisis Estructurado</a>
-      <a href="video.html" class="btn-glow">Ir a Video →</a>
+<main class="main-wrapper">
+  <div class="page-header-box">
+    <div>
+      <h1>Orientado a Objetos (UML)</h1>
+      <p>Diagramas estructurales y de comportamiento bajo Lenguaje Unificado de Modelado.</p>
     </div>
-  </main>
+  </div>
 
-  <a href="https://wa.me/59170198632?text=Hola%20Veterinaria%20Patitas%20Felices%20%F0%9F%90%BE%2C%20quisiera%20hacer%20una%20consulta."
-     class="btn-whatsapp-flotante"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="WhatsApp">
-    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-      <path fill="currentColor" d="M16 2C8.268 2 2 8.268 2 16c0 2.75.797 5.316 2.172 7.484L2.75 29.25l5.938-1.39A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6c-2.29 0-4.42-.688-6.197-1.868l-.444-.295-3.524.825.75-3.437-.326-.518A11.52 11.52 0 0 1 4.4 16C4.4 9.602 9.602 4.4 16 4.4S27.6 9.602 27.6 16 22.398 27.6 16 27.6zm6.36-8.68c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.364-.203.232-.406.26-.754.087-.348-.174-1.47-.542-2.8-1.73-1.035-.923-1.734-2.063-1.937-2.411-.203-.348-.022-.536.152-.709.156-.155.348-.406.522-.61.174-.203.232-.348.348-.58.116-.232.058-.435-.029-.61-.087-.174-.784-1.888-1.075-2.584-.283-.678-.57-.586-.784-.597l-.668-.012c-.232 0-.61.087-.928.435-.32.348-1.22 1.19-1.22 2.903 0 1.713 1.248 3.368 1.422 3.6.174.232 2.456 3.75 5.95 5.258.831.359 1.48.573 1.986.734.835.265 1.595.228 2.195.138.67-.1 2.06-.842 2.35-1.655.29-.813.29-1.51.203-1.655-.087-.145-.32-.232-.668-.406z"/>
-    </svg>
-  </a>
+  <section id="diagrama-clases" class="section-card">
+    <h2>1. Diagrama de Clases</h2>
+    <p>Representa las clases del sistema (Propietario, Mascota, Administrador, Cita, HistorialClinico), atributos, métodos y relaciones.</p>
+    <div class="diagram-frame">
+      <img src="clases.png" alt="Diagrama de Clases UML - Veterinaria Patitas Felices" />
+      <div class="diagram-caption">Figura 1. Diagrama de Clases UML (clases.png)</div>
+    </div>
+  </section>
 
-  <script type="module" src="secciones.js"></script>
+  <section id="casos-de-uso" class="section-card">
+    <h2>2. Diagrama de Casos de Uso</h2>
+    <p>Modela los actores del sistema y las funcionalidades principales a las que accede cada rol.</p>
+    <div class="diagram-frame">
+      <img src="casosdeuso.drawio.png" alt="Diagrama de Casos de Uso UML - Veterinaria Patitas Felices" />
+      <div class="diagram-caption">Figura 2. Diagrama de Casos de Uso UML (casosdeuso.drawio.png)</div>
+    </div>
+  </section>
+
+  <section id="diagrama-secuencia" class="section-card">
+    <h2>3. Diagramas de Secuencia</h2>
+    <p>Muestra la interacción temporal entre objetos durante el registro y agendamiento de citas.</p>
+    <div class="diagram-frame">
+      <img src="mermaid-diagram-2026-12-05-193725.png" alt="Diagrama de Secuencia UML - Veterinaria Patitas Felices" />
+      <div class="diagram-caption">Figura 3. Diagrama de Secuencia UML (mermaid-diagram-2026-12-05-193725.png)</div>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>

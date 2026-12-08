@@ -1,397 +1,236 @@
-import { db } from "./firebase-config.js";
-import {
-  collection,
-  addDoc,
-  deleteDoc,
-  doc,
-  onSnapshot,
-  query,
-  where
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+document.addEventListener("DOMContentLoaded", () => {
+  const authSection = document.getElementById("clienteAuthSection");
+  const dashboard = document.getElementById("clienteDashboard");
 
-const sesion = JSON.parse(localStorage.getItem("sesionActiva"));
-if (!sesion) {
-  window.location.href = "index.html";
-}
-
-const saludoCliente = document.getElementById("saludo-cliente");
-if (saludoCliente && sesion) {
-  saludoCliente.textContent = `Hola, ${sesion.nombre.split(" ")[0]} 🐶`;
-}
-
-window.cerrarSesionCliente = function () {
-  localStorage.removeItem("sesionActiva");
-  window.location.href = "index.html";
-};
-
-// MENÚ DESPLEGABLE DE 3 RAYAS
-const btnHamburguesa = document.getElementById("btn-menu-hamburguesa");
-const dropdownCliente = document.getElementById("dropdown-cliente");
-const menuWrapper = document.getElementById("menu-hamburguesa-wrapper");
-
-if (btnHamburguesa && dropdownCliente && menuWrapper) {
-  btnHamburguesa.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const abierto = dropdownCliente.classList.toggle("abierto");
-    btnHamburguesa.setAttribute("aria-expanded", abierto ? "true" : "false");
-  });
-
-  dropdownCliente.querySelectorAll("a").forEach((enlace) => {
-    enlace.addEventListener("click", () => {
-      dropdownCliente.classList.remove("abierto");
-      btnHamburguesa.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!menuWrapper.contains(e.target)) {
-      dropdownCliente.classList.remove("abierto");
-      btnHamburguesa.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-// 1. CATÁLOGO DE SERVICIOS VETERINARIOS
-const SERVICIOS_VET = [
-  { nombre: "Consulta General", duracion: "30 min", precio: "Bs. 50", desc: "Revisión física completa, diagnóstico inicial y orientación médica." },
-  { nombre: "Vacunación", duracion: "20 min", precio: "Bs. 70", desc: "Aplicación de vacunas de calendario y registro de refuerzo." },
-  { nombre: "Desparasitación", duracion: "15 min", precio: "Bs. 40", desc: "Control antiparasitario interno y externo según peso." },
-  { nombre: "Baño y Peluquería", duracion: "60 min", precio: "Bs. 65", desc: "Baño medicado o higiénico, secado, cepillado y corte." },
-  { nombre: "Emergencia / Urgencia", duracion: "Inmediata", precio: "Según caso", desc: "Atención prioritaria ante cuadros agudos, golpes o malestar." },
-  { nombre: "Cirugía Menor", duracion: "45 - 90 min", precio: "Evaluación previa", desc: "Procedimientos programados bajo evaluación clínica previa." }
-];
-
-const contenedorServicios = document.getElementById("lista-servicios-cliente");
-const selectServicio = document.getElementById("cita-servicio");
-
-if (contenedorServicios && selectServicio) {
-  selectServicio.innerHTML = `<option value="">Selecciona un servicio</option>` +
-    SERVICIOS_VET.map(s => `<option value="${s.nombre}">${s.nombre} (${s.precio})</option>`).join("");
-
-  contenedorServicios.innerHTML = SERVICIOS_VET.map(s => `
-    <div class="servicio-card">
-      <div>
-        <h3>${s.nombre}</h3>
-        <p style="color: #cbd5e1; font-size: 0.88rem; margin: 0.4rem 0 0.7rem;">${s.desc}</p>
-      </div>
-      <div>
-        <div class="servicio-meta">
-          <span>⏱️ ${s.duracion}</span>
-          <span>💵 ${s.precio}</span>
-        </div>
-        <button type="button" class="btn-outline" style="width: 100%; margin-top: 0.65rem;" onclick="seleccionarServicioCita('${s.nombre}')">
-          Agendar este servicio
-        </button>
-      </div>
-    </div>
-  `).join("");
-}
-
-window.seleccionarServicioCita = function (nombreServicio) {
-  if (selectServicio) selectServicio.value = nombreServicio;
-  document.getElementById("seccion-citas")?.scrollIntoView({ behavior: "smooth" });
-};
-
-// 2. MASCOTAS Y FICHA CLÍNICA (HISTORIAL, VACUNAS, RECETAS)
-let mascotaActivaFicha = null;
-let registrosClinicosCache = [];
-let citasClienteCache = [];
-
-const formMascota = document.getElementById("form-agregar-mascota");
-const listaMascotas = document.getElementById("lista-mascotas-cliente");
-const selectMascotaCita = document.getElementById("cita-mascota");
-
-if (formMascota && sesion) {
-  formMascota.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    await addDoc(collection(db, "mascotas"), {
-      duenoEmail: sesion.email,
-      nombre: document.getElementById("mascota-nombre").value.trim(),
-      especie: document.getElementById("mascota-especie").value,
-      raza: document.getElementById("mascota-raza").value.trim(),
-      edad: document.getElementById("mascota-edad").value.trim(),
-      peso: document.getElementById("mascota-peso").value.trim() || "No registrado",
-      notas: document.getElementById("mascota-notas").value.trim() || "Sin observaciones",
-      timestamp: Date.now()
-    });
-    formMascota.reset();
-  });
-}
-
-if (sesion && listaMascotas) {
-  const qMascotas = query(collection(db, "mascotas"), where("duenoEmail", "==", sesion.email));
-  onSnapshot(qMascotas, (snap) => {
-    const mascotas = [];
-    snap.forEach(d => mascotas.push({ id: d.id, ...d.data() }));
-
-    if (selectMascotaCita) {
-      selectMascotaCita.innerHTML = `<option value="">Selecciona tu mascota</option>` +
-        mascotas.map(m => `<option value="${m.nombre}">${m.nombre} (${m.especie})</option>`).join("");
-    }
-
-    if (!mascotas.length) {
-      listaMascotas.innerHTML = `<p style="color: #9ca3af;">Aún no tienes mascotas registradas.</p>`;
-      return;
-    }
-
-    listaMascotas.innerHTML = mascotas.map(m => `
-      <div class="item-tarjeta-cliente">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-          <strong style="color:#6ee7b7; font-size:1.05rem;">🐾 ${m.nombre}</strong>
-          <span style="font-size:0.82rem; color:#a7f3d0;">${m.especie} • ${m.raza}</span>
-        </div>
-        <p><strong>Edad:</strong> ${m.edad} | <strong>Peso:</strong> ${m.peso}</p>
-        <p><strong>Notas / Alergias:</strong> ${m.notas}</p>
-        <div style="display:flex; gap:0.5rem; margin-top:0.8rem; flex-wrap:wrap;">
-          <button type="button" class="btn-outline" onclick="abrirFichaClinica('${m.id}', '${m.nombre}', '${m.especie} - ${m.raza}')">
-            📋 Ficha, Vacunas y Recetas
-          </button>
-          <button type="button" class="btn-outline" onclick="eliminarMascotaCliente('${m.id}')">
-            Eliminar
-          </button>
-        </div>
-      </div>
-    `).join("");
-  });
-}
-
-window.eliminarMascotaCliente = async function (id) {
-  await deleteDoc(doc(db, "mascotas", id));
-};
-
-window.abrirFichaClinica = function (id, nombre, subtitulo) {
-  mascotaActivaFicha = { id, nombre, subtitulo };
-  const panel = document.getElementById("panel-ficha-clinica");
-  const titulo = document.getElementById("ficha-titulo-mascota");
-  const sub = document.getElementById("ficha-subtitulo-mascota");
-  if (panel && titulo && sub) {
-    titulo.textContent = `📋 Ficha Clínica de ${nombre}`;
-    sub.textContent = `${subtitulo} — Historial de consultas, vacunas, próximas fechas y recetas`;
-    panel.style.display = "block";
-    panel.scrollIntoView({ behavior: "smooth" });
-    renderizarRegistrosClinicos();
-  }
-};
-
-window.cerrarFichaClinica = function () {
-  mascotaActivaFicha = null;
-  const panel = document.getElementById("panel-ficha-clinica");
-  if (panel) panel.style.display = "none";
-};
-
-const formClinico = document.getElementById("form-registro-clinico");
-if (formClinico && sesion) {
-  formClinico.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!mascotaActivaFicha) return;
-
-    await addDoc(collection(db, "historial_clinico"), {
-      duenoEmail: sesion.email,
-      mascotaNombre: mascotaActivaFicha.nombre,
-      tipo: document.getElementById("clinico-tipo").value,
-      titulo: document.getElementById("clinico-titulo").value.trim(),
-      fecha: document.getElementById("clinico-fecha").value,
-      proximaFecha: document.getElementById("clinico-proxima").value || "",
-      dosis: document.getElementById("clinico-dosis").value.trim() || "No aplica",
-      detalle: document.getElementById("clinico-detalle").value.trim(),
-      timestamp: Date.now()
-    });
-    formClinico.reset();
-  });
-}
-
-function renderizarRegistrosClinicos() {
-  const contenedor = document.getElementById("lista-registros-clinicos");
-  if (!contenedor || !mascotaActivaFicha) return;
-
-  const filtrados = registrosClinicosCache.filter(r => r.mascotaNombre === mascotaActivaFicha.nombre);
-  if (!filtrados.length) {
-    contenedor.innerHTML = `<p style="color:#9ca3af;">No hay vacunas, consultas ni recetas registradas para ${mascotaActivaFicha.nombre} todavía.</p>`;
-    return;
+  function getClienteActual() {
+    const cliId = sessionStorage.getItem("pf_cliente_id");
+    if (!cliId) return null;
+    const db = window.PatitasDB.get();
+    return db.clientes.find((c) => c.id === cliId) || null;
   }
 
-  contenedor.innerHTML = filtrados.map(r => `
-    <div class="item-tarjeta-cliente">
-      <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-        <strong style="color:#6ee7b7;">[${r.tipo}] ${r.titulo}</strong>
-        <span style="font-size:0.82rem; color:#cbd5e1;">Fecha: ${r.fecha}</span>
-      </div>
-      <p><strong>Indicaciones / Dosis:</strong> ${r.dosis}</p>
-      <p><strong>Detalle:</strong> ${r.detalle}</p>
-      ${r.proximaFecha ? `<p style="color:#a7f3d0;"><strong>⏰ Próximo control / refuerzo:</strong> ${r.proximaFecha}</p>` : ""}
-    </div>
-  `).join("");
-}
-
-// 3. RECORDATORIOS (VACUNAS PRÓXIMAS + CITAS CONFIRMADAS)
-function renderizarRecordatorios() {
-  const cont = document.getElementById("lista-recordatorios-cliente");
-  if (!cont) return;
-
-  const alertas = [];
-
-  registrosClinicosCache.forEach(r => {
-    if (r.proximaFecha) {
-      alertas.push(`
-        <div class="recordatorio-alerta">
-          <strong style="color:#6ee7b7;">💉 ${r.mascotaNombre} — ${r.titulo}</strong>
-          <p style="margin:0.25rem 0 0; font-size:0.88rem; color:#e5e7eb;">Próxima fecha: <strong>${r.proximaFecha}</strong> (${r.tipo})</p>
-        </div>
-      `);
-    }
-  });
-
-  citasClienteCache.filter(c => c.estado === "Confirmada").forEach(c => {
-    alertas.push(`
-      <div class="recordatorio-alerta">
-        <strong style="color:#6ee7b7;">📅 Cita Confirmada — ${c.mascota}</strong>
-        <p style="margin:0.25rem 0 0; font-size:0.88rem; color:#e5e7eb;">${c.servicio} el <strong>${c.fecha}</strong> a las <strong>${c.hora}</strong></p>
-      </div>
-    `);
-  });
-
-  cont.innerHTML = alertas.length
-    ? alertas.join("")
-    : `<p style="color:#9ca3af;">No tienes recordatorios pendientes por ahora.</p>`;
-}
-
-if (sesion) {
-  const qClinico = query(collection(db, "historial_clinico"), where("duenoEmail", "==", sesion.email));
-  onSnapshot(qClinico, (snap) => {
-    registrosClinicosCache = [];
-    snap.forEach(d => registrosClinicosCache.push({ id: d.id, ...d.data() }));
-    registrosClinicosCache.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-    renderizarRegistrosClinicos();
-    renderizarRecordatorios();
-  });
-}
-
-// 4. HORARIOS Y CITAS DEL CLIENTE
-const selectHoraCita = document.getElementById("cita-hora");
-const inputFechaCita = document.getElementById("cita-fecha");
-let horariosBase = ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"];
-let citasConfirmadasGlobal = [];
-
-onSnapshot(collection(db, "config"), (snap) => {
-  snap.forEach(d => {
-    if (d.id === "horarios" && Array.isArray(d.data().lista) && d.data().lista.length) {
-      horariosBase = d.data().lista;
-    }
-  });
-  actualizarHorasDisponibles();
-});
-
-onSnapshot(collection(db, "citas"), (snap) => {
-  citasConfirmadasGlobal = [];
-  citasClienteCache = [];
-  snap.forEach(d => {
-    const data = { id: d.id, ...d.data() };
-    if (data.estado === "Confirmada") {
-      citasConfirmadasGlobal.push(data);
-    }
-    if (sesion && data.clienteEmail === sesion.email) {
-      citasClienteCache.push(data);
-    }
-  });
-
-  actualizarHorasDisponibles();
-  renderizarRecordatorios();
-
-  const listaCitas = document.getElementById("lista-citas-cliente");
-  if (listaCitas) {
-    if (!citasClienteCache.length) {
-      listaCitas.innerHTML = `<p style="color:#9ca3af;">Aún no tienes citas solicitadas.</p>`;
+  function actualizarVistaCliente() {
+    const cliente = getClienteActual();
+    if (cliente) {
+      authSection.style.display = "none";
+      dashboard.style.display = "block";
+      document.getElementById("clienteSaludo").textContent = `Hola, ${cliente.nombre} 🐾`;
+      renderDatosCliente(cliente);
     } else {
-      listaCitas.innerHTML = citasClienteCache.map(c => `
-        <div class="item-tarjeta-cliente">
-          <div style="display:flex; justify-content:space-between; gap:0.5rem;">
-            <strong style="color:#6ee7b7;">🐾 ${c.mascota} — ${c.servicio}</strong>
-            <span style="font-size:0.82rem; font-weight:700; color:#a7f3d0;">${c.estado || "Pendiente"}</span>
-          </div>
-          <p><strong>Fecha y Hora:</strong> ${c.fecha} a las ${c.hora}</p>
-          ${c.motivo ? `<p><strong>Nota:</strong> ${c.motivo}</p>` : ""}
-        </div>
-      `).join("");
+      authSection.style.display = "grid";
+      dashboard.style.display = "none";
     }
   }
-});
 
-function actualizarHorasDisponibles() {
-  if (!selectHoraCita) return;
-  const fechaSel = inputFechaCita ? inputFechaCita.value : "";
-  const ocupadas = citasConfirmadasGlobal
-    .filter(c => !fechaSel || c.fecha === fechaSel)
-    .map(c => c.hora);
+  // Registro en cliente.html
+  const regForm = document.getElementById("pageCliRegForm");
+  if (regForm) {
+    regForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const db = window.PatitasDB.get();
+      const nombre = document.getElementById("pRegNombre").value.trim();
+      const email = document.getElementById("pRegEmail").value.trim().toLowerCase();
+      const telefono = document.getElementById("pRegTel").value.trim();
+      const password = document.getElementById("pRegPass").value.trim();
 
-  const disponibles = horariosBase.filter(h => !ocupadas.includes(h));
-  selectHoraCita.innerHTML = `<option value="">Selecciona un horario</option>` +
-    disponibles.map(h => `<option value="${h}">${h}</option>`).join("");
-}
+      if (db.clientes.some((c) => c.email === email)) {
+        alert("Este correo ya está registrado. Inicia sesión.");
+        return;
+      }
 
-if (inputFechaCita) {
-  inputFechaCita.addEventListener("change", actualizarHorasDisponibles);
-}
-
-const formCita = document.getElementById("form-solicitar-cita");
-if (formCita && sesion) {
-  formCita.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    await addDoc(collection(db, "citas"), {
-      clienteNombre: sesion.nombre,
-      clienteEmail: sesion.email,
-      mascota: document.getElementById("cita-mascota").value,
-      servicio: document.getElementById("cita-servicio").value,
-      fecha: document.getElementById("cita-fecha").value,
-      hora: document.getElementById("cita-hora").value,
-      motivo: document.getElementById("cita-motivo").value.trim(),
-      estado: "Pendiente",
-      timestamp: Date.now()
+      const nuevo = {
+        id: "cli-" + Date.now(),
+        nombre,
+        email,
+        telefono,
+        password,
+        fechaRegistro: new Date().toISOString().split("T")[0]
+      };
+      db.clientes.push(nuevo);
+      window.PatitasDB.save(db);
+      sessionStorage.setItem("pf_cliente_id", nuevo.id);
+      actualizarVistaCliente();
     });
-    formCita.reset();
-    alert("✅ Solicitud de cita enviada. El administrador la revisará pronto.");
-  });
-}
+  }
 
-// 5. MENSAJES DEL CLIENTE (TEXTO COMPLETO SIN RECORTES)
-const formMensajeCliente = document.getElementById("form-mensaje-cliente");
-if (formMensajeCliente && sesion) {
-  formMensajeCliente.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    await addDoc(collection(db, "mensajes"), {
-      nombre: sesion.nombre,
-      correo: sesion.email,
-      asunto: document.getElementById("mensaje-asunto-cliente").value.trim(),
-      texto: document.getElementById("mensaje-texto-cliente").value.trim(),
-      fecha: new Date().toLocaleString([], { dateStyle: "short", timeStyle: "short" }),
-      timestamp: Date.now(),
-      leido: false
+  // Login en cliente.html
+  const loginForm = document.getElementById("pageCliLoginForm");
+  if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const db = window.PatitasDB.get();
+      const email = document.getElementById("pLoginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("pLoginPass").value.trim();
+      const encontrado = db.clientes.find((c) => c.email === email && c.password === password);
+      if (!encontrado) {
+        alert("Correo o contraseña incorrectos.");
+        return;
+      }
+      sessionStorage.setItem("pf_cliente_id", encontrado.id);
+      actualizarVistaCliente();
     });
-    formMensajeCliente.reset();
-  });
-}
+  }
 
-if (sesion) {
-  const qMensajes = query(collection(db, "mensajes"), where("correo", "==", sesion.email));
-  onSnapshot(qMensajes, (snap) => {
-    const listaMensajes = document.getElementById("lista-mensajes-cliente");
-    if (!listaMensajes) return;
-    const msgs = [];
-    snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
-    msgs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+  // Salir
+  const btnLogout = document.getElementById("btnClienteLogout");
+  if (btnLogout) {
+    btnLogout.addEventListener("click", () => {
+      sessionStorage.removeItem("pf_cliente_id");
+      actualizarVistaCliente();
+    });
+  }
 
-    if (!msgs.length) {
-      listaMensajes.innerHTML = `<p style="color:#9ca3af;">No has enviado mensajes todavía.</p>`;
-      return;
-    }
+  // Agregar mascota
+  const formMascota = document.getElementById("formClienteMascota");
+  if (formMascota) {
+    formMascota.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cliente = getClienteActual();
+      if (!cliente) return;
+      const db = window.PatitasDB.get();
+      db.mascotas.push({
+        id: "mas-" + Date.now(),
+        clienteId: cliente.id,
+        clienteNombre: cliente.nombre,
+        nombre: document.getElementById("cliMascNombre").value.trim(),
+        especie: document.getElementById("cliMascEspecie").value.trim(),
+        edad: document.getElementById("cliMascEdad").value.trim()
+      });
+      window.PatitasDB.save(db);
+      formMascota.reset();
+      alert("¡Mascota registrada!");
+      renderDatosCliente(cliente);
+    });
+  }
 
-    listaMensajes.innerHTML = msgs.map(m => `
-      <div class="item-tarjeta-cliente">
-        <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-          <strong style="color:#6ee7b7;">${m.asunto || "Consulta"}</strong>
-          <span style="font-size:0.8rem; color:#9ca3af;">${m.fecha || ""}</span>
+  // Agendar cita
+  const formCita = document.getElementById("formAgendarCita");
+  if (formCita) {
+    formCita.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cliente = getClienteActual();
+      if (!cliente) return;
+      const db = window.PatitasDB.get();
+      const mascotaNombre = document.getElementById("citaSelectMascota").value;
+      if (!mascotaNombre) {
+        alert("Primero registra o selecciona una mascota.");
+        return;
+      }
+      db.citas.unshift({
+        id: "cit-" + Date.now(),
+        clienteId: cliente.id,
+        clienteNombre: cliente.nombre,
+        mascotaNombre,
+        servicio: document.getElementById("citaServicio").value,
+        fecha: document.getElementById("citaFecha").value,
+        hora: document.getElementById("citaSelectHora").value,
+        estado: "Pendiente"
+      });
+      window.PatitasDB.save(db);
+      formCita.reset();
+      alert("Cita reservada correctamente. El administrador la confirmará pronto.");
+      renderDatosCliente(cliente);
+    });
+  }
+
+  // Enviar mensaje directo al veterinario
+  const formMsg = document.getElementById("formMensajeCliente");
+  if (formMsg) {
+    formMsg.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cliente = getClienteActual();
+      if (!cliente) return;
+      const db = window.PatitasDB.get();
+      db.mensajes.unshift({
+        id: "msg-" + Date.now(),
+        nombre: cliente.nombre,
+        email: cliente.email,
+        asunto: document.getElementById("cliMsgAsunto").value.trim(),
+        texto: document.getElementById("cliMsgTexto").value.trim(),
+        fecha: new Date().toLocaleString("es-BO"),
+        leido: false
+      });
+      window.PatitasDB.save(db);
+      formMsg.reset();
+      alert("Consulta enviada al veterinario.");
+      renderDatosCliente(cliente);
+    });
+  }
+
+  function renderDatosCliente(cliente) {
+    const db = window.PatitasDB.get();
+
+    // Horarios disponibles
+    const chipsWrap = document.getElementById("clienteHorariosChips");
+    const selectHora = document.getElementById("citaSelectHora");
+    chipsWrap.innerHTML = "";
+    selectHora.innerHTML = "";
+    db.horarios.forEach((h) => {
+      const span = document.createElement("span");
+      span.className = "slot-chip";
+      span.textContent = h;
+      span.addEventListener("click", () => {
+        selectHora.value = h;
+      });
+      chipsWrap.appendChild(span);
+      selectHora.innerHTML += `<option value="${h}">${h}</option>`;
+    });
+
+    // Mascotas del cliente
+    const misMascotas = db.mascotas.filter((m) => m.clienteId === cliente.id);
+    const selectMasc = document.getElementById("citaSelectMascota");
+    selectMasc.innerHTML = `<option value="">Selecciona tu mascota...</option>`;
+    misMascotas.forEach((m) => {
+      selectMasc.innerHTML += `<option value="${m.nombre}">${m.nombre} (${m.especie})</option>`;
+    });
+
+    // Citas del cliente
+    const misCitas = db.citas.filter((c) => c.clienteId === cliente.id);
+    const citasDiv = document.getElementById("misCitasList");
+    citasDiv.innerHTML = misCitas.length
+        ? ""
+        : `<p style="font-size:0.85rem; color:#64748b;">Aún no tienes citas reservadas.</p>`;
+    misCitas.forEach((c) => {
+      const badge = c.estado === "Confirmada" ? "badge-confirmed" : c.estado === "Rechazada" ? "badge-rejected" : "badge-pending";
+      citasDiv.innerHTML += `
+        <div style="padding:0.65rem; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:0.5rem; font-size:0.86rem;">
+          <strong>🐾 ${c.mascotaNombre}</strong> — ${c.servicio}<br>
+          📅 ${c.fecha} a las <strong>${c.hora}</strong> • <span class="badge-pill ${badge}">${c.estado}</span>
         </div>
-        <p>${m.texto}</p>
-      </div>
-    `).join("");
-  });
-}
+      `;
+    });
+
+    // Mensajes enviados
+    const misMensajes = db.mensajes.filter((m) => m.email === cliente.email);
+    const msgsDiv = document.getElementById("misMensajesList");
+    msgsDiv.innerHTML = misMensajes.length
+        ? ""
+        : `<p style="font-size:0.85rem; color:#64748b;">No has enviado consultas todavía.</p>`;
+    misMensajes.forEach((m) => {
+      msgsDiv.innerHTML += `
+        <div style="padding:0.65rem; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:0.5rem; font-size:0.86rem;">
+          <strong>${m.asunto}</strong> <small style="color:#64748b;">(${m.fecha})</small><br>
+          "${m.texto}"
+        </div>
+      `;
+    });
+
+    // Historial clínico
+    const miHist = db.historial.filter((h) => h.clienteId === cliente.id);
+    const histDiv = document.getElementById("miHistorialList");
+    histDiv.innerHTML = miHist.length
+        ? ""
+        : `<p style="font-size:0.85rem; color:#64748b;">Sin registros clínicos todavía.</p>`;
+    miHist.forEach((h) => {
+      histDiv.innerHTML += `
+        <div style="padding:0.75rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:0.5rem; font-size:0.86rem;">
+          <strong>🐾 ${h.mascotaNombre}</strong> — <span class="badge-pill badge-confirmed">${h.tipo}</span> (${h.fecha})<br>
+          <strong>${h.titulo}:</strong> ${h.dosis}<br>
+          <small style="color:#526375;">Diagnóstico: ${h.diagnostico}</small>
+        </div>
+      `;
+    });
+  }
+
+  actualizarVistaCliente();
+});
