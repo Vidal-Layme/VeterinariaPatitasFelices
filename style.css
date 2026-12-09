@@ -1,13 +1,18 @@
-/* Variables y reseteo */
+/* Variables y reseteo - Tema Claro */
 :root {
-  --bg-deep: #051911;         /* Verde oscuro casi negro */
-  --bg-surface: #0a271c;      /* Verde bosque profundo */
-  --bg-card: #0e3526;         /* Tarjeta verde sobria */
-  --accent: #10b981;          /* Esmeralda vibrante */
-  --accent-light: #34d399;    /* Verde menta suave */
-  --text-main: #f0fdf4;       /* Blanco con tinte verde sutil */
-  --text-muted: #a7f3d0;      /* Texto secundario claro */
-  --border: #164e39;          /* Bordes discretos */
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-soft: #f1f5f9;
+  --accent: #059669;
+  --accent-bright: #10b981;
+  --accent-soft: #ecfdf5;
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --border-accent: rgba(16, 185, 129, 0.35);
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
 }
 
 * {
@@ -17,152 +22,225 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: var(--bg-deep);
+  background-color: var(--bg-page);
   color: var(--text-main);
   line-height: 1.6;
   min-height: 100vh;
 }
 
-/* 1. Barra superior limpia */
+/* 1. Barra superior */
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem 3rem;
-  background: rgba(5, 25, 17, 0.85);
+  padding: 1.1rem 2.5rem;
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
   z-index: 100;
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-}
-
-.logo-icon {
-  font-size: 1.8rem;
+  gap: 0.65rem;
 }
 
 .logo-text {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
   color: var(--text-main);
 }
 
+.topbar-action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .btn-outline {
-  background: transparent;
-  border: 1px solid var(--accent);
-  color: var(--accent-light);
-  padding: 0.6rem 1.4rem;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  padding: 0.55rem 1.25rem;
   border-radius: 50px;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
 .btn-outline:hover {
   background: var(--accent);
-  color: var(--bg-deep);
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
 }
 
-/* 2. Hero con Pregunta Reflexiva Central */
+/* 2. Hero y ventana de mascota */
 .hero-impacto {
-  padding: 6rem 2rem 5rem;
+  position: relative;
+  overflow: visible !important;
+  padding: 3rem 1.5rem 3.5rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 70%);
+}
+
+.ventana-contenedor {
+  position: relative;
+  width: 280px;
+  height: 350px;
+  margin: 0.75rem auto 2rem;
+  overflow: visible !important;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ventana-marco {
+  position: absolute;
+  inset: 0;
+  border-radius: 40px 240px 40px 140px;
+  border: 4px solid var(--accent-bright);
+  background: radial-gradient(circle at 60% 35%, #d1fae5 0%, #a7f3d0 55%, #6ee7b7 100%);
+  box-shadow: var(--shadow-md), inset 0 0 20px rgba(255, 255, 255, 0.55);
+  z-index: 1;
+}
+
+.recorte-cuello {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: -35px;
+  top: -70px;
+  border-radius: 0 0 40px 140px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.perro-ventana {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(100% - 10px);
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom left;
+  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.25));
 }
 
 .hero-content {
-  max-width: 850px;
+  position: relative;
+  z-index: 10;
+  max-width: 680px;
+  margin: 0 auto;
 }
 
 .badge-saludo {
   display: inline-block;
   padding: 0.4rem 1rem;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  color: var(--accent-light);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
   border-radius: 30px;
   font-size: 0.85rem;
   font-weight: 600;
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.4rem;
 }
 
 .pregunta-central {
-  font-size: 2.8rem;
+  font-size: 1.9rem;
   font-weight: 800;
   line-height: 1.25;
-  color: #ffffff;
-  margin-bottom: 1.5rem;
-  letter-spacing: -1px;
+  color: var(--text-main);
+  margin-bottom: 1.1rem;
+  letter-spacing: -0.8px;
 }
 
 .hero-bajada {
-  font-size: 1.15rem;
-  color: var(--text-muted);
-  max-width: 680px;
-  margin: 0 auto 2.5rem;
-  font-weight: 400;
-}
-
-.hero-cta-group {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin: 0 auto 2rem;
 }
 
 .btn-glow {
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   color: #ffffff;
   border: none;
-  padding: 0.9rem 2rem;
+  padding: 0.85rem 1.85rem;
   border-radius: 50px;
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-glow:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 25px rgba(16, 185, 129, 0.55);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.38);
 }
 
-.link-conoce-mas {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition: color 0.2s;
-}
+@media (min-width: 992px) {
+  .hero-impacto {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+    padding: 5rem 4rem;
+    gap: 4.5rem;
+  }
 
-.link-conoce-mas:hover {
-  color: var(--accent-light);
+  .ventana-contenedor {
+    width: 360px;
+    height: 440px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .recorte-cuello {
+    right: -65px;
+    top: -95px;
+    border-radius: 0 0 40px 140px;
+  }
+
+  .perro-ventana {
+    width: calc(100% - 15px);
+  }
+
+  .hero-content {
+    margin: 0;
+    max-width: 650px;
+  }
+
+  .pregunta-central {
+    font-size: 2.75rem;
+  }
 }
 
 /* 3. Sección de Servicios */
 .seccion-servicios {
-  padding: 5rem 2rem;
+  padding: 4.5rem 2rem;
   max-width: 1100px;
   margin: 0 auto;
 }
 
 .servicios-header {
   text-align: center;
-  margin-bottom: 3.5rem;
+  margin-bottom: 3rem;
 }
 
 .subtitulo-verde {
@@ -170,12 +248,13 @@ body {
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .servicios-header h2 {
-  font-size: 2.2rem;
+  font-size: 2.1rem;
   margin-top: 0.5rem;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .servicios-header p {
@@ -191,282 +270,70 @@ body {
 }
 
 .servicio-card {
-  background: var(--bg-card);
+  background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 2rem 1.5rem;
-  transition: transform 0.25s, border-color 0.25s;
+  padding: 1.8rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .servicio-card:hover {
   transform: translateY(-4px);
-  border-color: var(--accent);
+  border-color: var(--accent-bright);
+  box-shadow: var(--shadow-md);
 }
 
 .servicio-icono {
-  font-size: 2.2rem;
-  margin-bottom: 1rem;
+  font-size: 2.1rem;
+  margin-bottom: 0.9rem;
 }
 
 .servicio-card h3 {
-  font-size: 1.2rem;
-  color: #ffffff;
-  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
 }
 
 .servicio-card p {
   font-size: 0.92rem;
-  color: var(--text-muted);
-  line-height: 1.5;
+  color: var(--text-secondary);
+  line-height: 1.55;
 }
 
-/* 4. Banner Final */
+/* 4. Banner Registro */
 .banner-registro {
-  padding: 4rem 2rem 6rem;
-  max-width: 900px;
+  padding: 3rem 1.5rem 4.5rem;
+  max-width: 920px;
   margin: 0 auto;
   text-align: center;
 }
 
 .banner-inner {
-  background: linear-gradient(145deg, var(--bg-surface), var(--bg-card));
-  border: 1px solid var(--border);
-  padding: 3.5rem 2rem;
+  background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
+  border: 1px solid var(--border-accent);
+  padding: 3rem 2rem;
   border-radius: 24px;
+  box-shadow: var(--shadow-sm);
 }
 
 .banner-inner h2 {
-  font-size: 2rem;
-  color: #ffffff;
-  margin-bottom: 0.8rem;
+  font-size: 1.9rem;
+  color: var(--text-main);
+  margin-bottom: 0.75rem;
 }
 
 .banner-inner p {
-  color: var(--text-muted);
-  margin-bottom: 2rem;
-  max-width: 550px;
+  color: var(--text-secondary);
+  margin-bottom: 1.8rem;
+  max-width: 560px;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Footer */
-.footer-simple {
-  text-align: center;
-  padding: 2rem;
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-/* Modal */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.modal-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2.5rem 2rem;
-  width: 90%;
-  max-width: 420px;
-  position: relative;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-}
-
-.modal-close {
-  position: absolute;
-  top: 15px;
-  right: 20px;
-  background: none;
-  border: none;
-  font-size: 1.8rem;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.modal-tabs {
-  display: flex;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.tab-btn {
-  flex: 1;
-  background: none;
-  border: none;
-  padding: 0.7rem;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.tab-btn.activo {
-  color: var(--accent-light);
-  border-bottom: 2px solid var(--accent);
-}
-
-form label {
-  display: block;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin: 1rem 0 0.3rem;
-  font-weight: 500;
-}
-
-form input {
-  width: 100%;
-  background: var(--bg-deep);
-  border: 1px solid var(--border);
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  color: #ffffff;
-  font-size: 0.95rem;
-  outline: none;
-}
-
-form input:focus {
-  border-color: var(--accent);
-}
-
-.w-100 {
-  width: 100%;
-  margin-top: 1.5rem;
-}
-
-html {
-  scroll-behavior: smooth; /* 👈 Hace que todos los saltos dentro de la página sean suaves y deslizados */
-}
-.hero-impacto {
-  position: relative;
-  overflow: visible !important;
-  padding: 2.5rem 1rem 3rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-/* 1. Contenedor rígido de la ventana */
-.ventana-contenedor {
-  position: relative;
-  width: 280px;
-  height: 350px;
-  margin: 1rem auto 2rem;
-  overflow: visible !important;
-  z-index: 5;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-/* 2. El marco verde (fondo de la ventana) */
-.ventana-marco {
-  position: absolute;
-  inset: 0;
-  border-radius: 40px 240px 40px 140px;
-  border: 4px solid var(--accent);
-  background: radial-gradient(circle at 60% 40%, #0d3829 0%, #051a12 100%);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6),
-              inset 0 0 25px rgba(0, 0, 0, 0.5);
-  z-index: 1;
-}
-
-/* 3. Contenedor de recorte inferior:
-   Coincide exactamente con el marco verde abajo y a la izquierda,
-   pero sube -80px y da +40px a la derecha para la trufa/hocico */
-.recorte-cuello {
-  position: absolute;
-  bottom: 4px;
-  left: 0;
-  right: -35px;                  /* Margen para que el hocico no tope la pared */
-  top: -70px;                   /* Margen superior para orejas y cabeza */
-  border-radius: 0 0 40px 140px; /* Corta el cuello siguiendo la curva base */
-  overflow: hidden;             /* Recorta la base del pecho */
-  z-index: 2;
-}
-
-/* 4. La imagen del perro */
-.perro-ventana {
-  position: absolute;
-  bottom: 0;                    /* Pegado al piso del marco */
-  left: 0;
-  width: calc(100% - 10px);
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom left; /* Cuello apoyado en la base izquierda */
-  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.7));
-}
-
-/* Contenido de texto */
-.hero-content {
-  position: relative;
-  z-index: 10;
-  max-width: 650px;
-  margin: 0 auto;
-}
-
-.pregunta-central {
-  font-size: 1.85rem;
-  font-weight: 800;
-  line-height: 1.3;
-  color: #ffffff;
-  margin-bottom: 1.2rem;
-}
-
-/* ==========================================
-   PANTALLA DE PC (Más de 992px)
-   ========================================== */
-@media (min-width: 992px) {
-  .hero-impacto {
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    text-align: left;
-    padding: 6rem 4rem;
-    gap: 4.5rem;
-  }
-
-  .ventana-contenedor {
-    width: 360px;
-    height: 440px;
-    margin: 0;
-    flex-shrink: 0;
-  }
-
-  .recorte-cuello {
-    right: -65px;                /* Suficiente holgura para el hocico en PC */
-    top: -95px;
-    border-radius: 0 0 40px 140px;
-  }
-
-  .perro-ventana {
-    width: calc(100% - 15px);
-  }
-
-  .hero-content {
-    margin: 0;
-    max-width: 650px;
-  }
-
-  .pregunta-central {
-    font-size: 2.8rem;
-  }
-}
-
-
-/* ==========================================
-   SECCIÓN DE MENSAJE / CONTACTO AL DUEÑO
-   ========================================== */
+/* 5. Contacto en Portada */
 .seccion-contacto {
-  padding: 4rem 1.5rem;
+  padding: 2rem 1.5rem 4.5rem;
   display: flex;
   justify-content: center;
 }
@@ -474,23 +341,23 @@ html {
 .contacto-card {
   width: 100%;
   max-width: 680px;
-  background: radial-gradient(circle at top right, #082218 0%, #030f0a 100%);
-  border: 2px solid rgba(16, 185, 129, 0.35);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: 24px;
-  padding: 2.5rem;
+  padding: 2.3rem;
   text-align: center;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--shadow-md);
 }
 
 .contacto-card h2 {
-  color: #ffffff;
+  color: var(--text-main);
   margin: 0.5rem 0;
-  font-size: 1.8rem;
+  font-size: 1.75rem;
 }
 
 .contacto-card p {
-  color: #9ca3af;
-  margin-bottom: 1.8rem;
+  color: var(--text-muted);
+  margin-bottom: 1.6rem;
 }
 
 .form-contacto {
@@ -508,31 +375,133 @@ html {
 .form-contacto input,
 .form-contacto textarea {
   width: 100%;
-  padding: 0.9rem 1rem;
-  background-color: rgba(3, 15, 10, 0.85);
-  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  color: #ffffff;
+  color: var(--text-main);
   font-family: inherit;
   font-size: 0.95rem;
   outline: none;
-  transition: border-color 0.25s;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .form-contacto input:focus,
 .form-contacto textarea:focus {
-  border-color: var(--accent);
+  background-color: var(--bg-surface);
+  border-color: var(--accent-bright);
 }
 
 @media (max-width: 600px) {
+  .topbar {
+    padding: 1rem 1.25rem;
+  }
+
   .contacto-fila {
     grid-template-columns: 1fr;
   }
 }
 
-/* ==========================================
-   BOTÓN FLOTANTE DE WHATSAPP
-   ========================================== */
+/* Footer */
+.footer-simple {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.3rem 2rem;
+  width: 90%;
+  max-width: 420px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--text-main);
+}
+
+.modal-tabs {
+  display: flex;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0.7rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.activo {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+form label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0.9rem 0 0.3rem;
+  font-weight: 600;
+}
+
+form input {
+  width: 100%;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+form input:focus {
+  background: var(--bg-surface);
+  border-color: var(--accent-bright);
+}
+
+.w-100 {
+  width: 100%;
+  margin-top: 1.4rem;
+}
+
+/* Botón Flotante de WhatsApp */
 .btn-whatsapp-flotante {
   position: fixed;
   bottom: 24px;
@@ -541,58 +510,50 @@ html {
   color: #ffffff;
   font-weight: 600;
   font-size: 0.92rem;
-  padding: 0.85rem 1.3rem;
+  padding: 0.85rem 1.15rem;
   border-radius: 50px;
   text-decoration: none;
   display: flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
   z-index: 999;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-whatsapp-flotante:hover {
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.6);
-}
-
-.btn-whatsapp-flotante span {
-  font-size: 1.2rem;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(5, 150, 105, 0.45);
 }
 
 @media (max-width: 600px) {
   .btn-whatsapp-flotante {
     bottom: 16px;
     right: 16px;
-    padding: 0.75rem 1.1rem;
-    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
   }
 }
 
-/* ==========================================
-   LOGO MEDIO CÍRCULO EN EL HEADER
-   ========================================== */
+/* Logo medio círculo */
 .logo-header-custom {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 .logo-medio-circulo {
-  width: 54px;
-  height: 44px;
-  border-radius: 50px 50px 10px 10px;
+  width: 50px;
+  height: 40px;
+  border-radius: 46px 46px 10px 10px;
   overflow: hidden;
-  border: 2px solid #6ee7b7;
-  border-bottom: 2px solid rgba(16, 185, 129, 0.45);
-  background: #061812;
-  box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
-  display: flex;
+  border: 2px solid var(--accent-bright);
+  background: var(--accent-soft);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.18);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.2s ease;
 }
 
 .logo-medio-circulo img {
@@ -604,13 +565,360 @@ html {
 }
 
 .logo-header-custom:hover .logo-medio-circulo {
-  transform: translateY(-2px) scale(1.04);
-  box-shadow: 0 0 20px rgba(110, 231, 183, 0.6);
+  transform: translateY(-1px) scale(1.03);
 }
 
 @media (max-width: 480px) {
   .logo-medio-circulo {
-    width: 44px;
-    height: 36px;
+    width: 42px;
+    height: 34px;
   }
+}
+
+
+/* ==========================================
+   NAVBAR HORIZONTAL GLOBAL CON MEGA-MENÚ
+   ========================================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+  padding: 0.7rem 1.4rem;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 1500;
+}
+
+.topbar .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.topbar .logo-medio-circulo {
+  width: 48px;
+  height: 38px;
+  border-radius: 48px 48px 8px 8px;
+  overflow: hidden;
+  border: 2px solid #10b981;
+  background: #ecfdf5;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.topbar .logo-medio-circulo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 35%;
+  transform: scale(1.22);
+  display: block;
+}
+
+.nav-principal-cliente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nav-item-con-panel {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.nav-item-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #1e293b;
+  text-decoration: none;
+  padding: 0.42rem 0.6rem;
+  border-radius: 9px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-item-con-panel > .nav-item-top::after {
+  content: "▾";
+  font-size: 0.72rem;
+  color: #059669;
+}
+
+.nav-item-top:hover,
+.nav-item-top.activo,
+.nav-item-con-panel:hover > .nav-item-top {
+  background-color: #ecfdf5;
+  color: #047857;
+}
+
+.topbar-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.saludo-usuario,
+.cliente-badge-nombre {
+  color: #047857;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-right: 0;
+  white-space: nowrap;
+}
+
+.topbar-action .btn-outline {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+/* Panel desplegable hacia abajo al pasar el cursor */
+.nav-panel-desplegable {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  width: 470px;
+  max-width: 90vw;
+  background: #ffffff;
+  border: 1.5px solid #10b981;
+  border-radius: 16px;
+  padding: 1.15rem 1.3rem;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 2100;
+  text-align: left;
+}
+
+.nav-panel-desplegable.panel-sm {
+  width: 310px;
+}
+
+.nav-panel-desplegable::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.nav-item-con-panel:hover .nav-panel-desplegable,
+.nav-item-con-panel:focus-within .nav-panel-desplegable {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-panel-desplegable h4 {
+  color: #065f46;
+  font-size: 0.92rem;
+  margin: 0 0 0.35rem;
+  line-height: 1.3;
+}
+
+.nav-panel-desplegable p {
+  color: #475569;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin: 0 0 0.75rem;
+}
+
+.nav-panel-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.95rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 0.65rem;
+}
+
+.nav-panel-desplegable h5 {
+  color: #047857;
+  font-size: 0.8rem;
+  margin: 0 0 0.35rem;
+}
+
+.nav-panel-desplegable ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.nav-panel-desplegable ul li a {
+  display: block;
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 7px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-panel-desplegable ul li a:hover {
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 600;
+}
+
+@media (max-width: 1080px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .topbar .logo {
+    order: 1;
+  }
+
+  .topbar-action {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .nav-principal-cliente {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-top: 0.35rem;
+    border-top: 1px solid #e2e8f0;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0.65rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .topbar .logo-text {
+    font-size: 0.95rem;
+  }
+
+  .saludo-usuario,
+  .cliente-badge-nombre {
+    font-size: 0.8rem;
+  }
+
+  .topbar-action .btn-outline {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.78rem;
+  }
+
+  .nav-principal-cliente {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 0.35rem;
+    padding-top: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .nav-item-con-panel {
+    position: static;
+  }
+
+  .nav-item-top {
+    font-size: 0.78rem;
+    padding: 0.38rem 0.65rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+
+  .nav-panel-desplegable,
+  .nav-panel-desplegable.panel-sm {
+    position: static;
+    left: auto;
+    transform: none !important;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0.5rem;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-item-con-panel.abierto-movil .nav-panel-desplegable {
+    display: block;
+  }
+
+  .nav-panel-cols {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==========================================
+   PISTA DE CREDENCIALES PARA EVALUACIÓN (ADMIN)
+   ========================================== */
+.pista-acceso-demo {
+  margin: 0.85rem 0 1rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px dashed #10b981;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  color: #065f46;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.modal-card .pista-acceso-demo {
+  color: #047857;
+}
+
+.pista-acceso-demo code {
+  display: inline-block;
+  background: #ffffff;
+  color: #065f46;
+  padding: 0.12rem 0.42rem;
+  border-radius: 6px;
+  border: 1px solid #a7f3d0;
+  font-family: Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  user-select: all;
+}
+
+.btn-pista-rellenar {
+  margin-top: 0.55rem;
+  width: 100%;
+  background: #ffffff;
+  color: #047857;
+  border: 1px solid #10b981;
+  border-radius: 8px;
+  padding: 0.42rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-pista-rellenar:hover {
+  background: #10b981;
+  color: #ffffff;
+  transform: translateY(-1px);
 }

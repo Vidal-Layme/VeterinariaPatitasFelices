@@ -72,7 +72,7 @@ if (contenedorServicios && selectServicio) {
     <div class="servicio-card">
       <div>
         <h3>${s.nombre}</h3>
-        <p style="color: #cbd5e1; font-size: 0.88rem; margin: 0.4rem 0 0.7rem;">${s.desc}</p>
+        <p style="color: #475569; font-size: 0.88rem; margin: 0.4rem 0 0.7rem;">${s.desc}</p>
       </div>
       <div>
         <div class="servicio-meta">
@@ -130,15 +130,15 @@ if (sesion && listaMascotas) {
     }
 
     if (!mascotas.length) {
-      listaMascotas.innerHTML = `<p style="color: #9ca3af;">Aún no tienes mascotas registradas.</p>`;
+      listaMascotas.innerHTML = `<p style="color: #64748b;">Aún no tienes mascotas registradas.</p>`;
       return;
     }
 
     listaMascotas.innerHTML = mascotas.map(m => `
       <div class="item-tarjeta-cliente">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-          <strong style="color:#6ee7b7; font-size:1.05rem;">🐾 ${m.nombre}</strong>
-          <span style="font-size:0.82rem; color:#a7f3d0;">${m.especie} • ${m.raza}</span>
+          <strong style="color:#047857; font-size:1.05rem;">🐾 ${m.nombre}</strong>
+          <span style="font-size:0.82rem; color:#065f46; font-weight:600;">${m.especie} • ${m.raza}</span>
         </div>
         <p><strong>Edad:</strong> ${m.edad} | <strong>Peso:</strong> ${m.peso}</p>
         <p><strong>Notas / Alergias:</strong> ${m.notas}</p>
@@ -206,19 +206,19 @@ function renderizarRegistrosClinicos() {
 
   const filtrados = registrosClinicosCache.filter(r => r.mascotaNombre === mascotaActivaFicha.nombre);
   if (!filtrados.length) {
-    contenedor.innerHTML = `<p style="color:#9ca3af;">No hay vacunas, consultas ni recetas registradas para ${mascotaActivaFicha.nombre} todavía.</p>`;
+    contenedor.innerHTML = `<p style="color:#64748b;">No hay vacunas, consultas ni recetas registradas para ${mascotaActivaFicha.nombre} todavía.</p>`;
     return;
   }
 
   contenedor.innerHTML = filtrados.map(r => `
     <div class="item-tarjeta-cliente">
       <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-        <strong style="color:#6ee7b7;">[${r.tipo}] ${r.titulo}</strong>
-        <span style="font-size:0.82rem; color:#cbd5e1;">Fecha: ${r.fecha}</span>
+        <strong style="color:#047857;">[${r.tipo}] ${r.titulo}</strong>
+        <span style="font-size:0.82rem; color:#64748b;">Fecha: ${r.fecha}</span>
       </div>
       <p><strong>Indicaciones / Dosis:</strong> ${r.dosis}</p>
       <p><strong>Detalle:</strong> ${r.detalle}</p>
-      ${r.proximaFecha ? `<p style="color:#a7f3d0;"><strong>⏰ Próximo control / refuerzo:</strong> ${r.proximaFecha}</p>` : ""}
+      ${r.proximaFecha ? `<p style="color:#047857;"><strong>⏰ Próximo control / refuerzo:</strong> ${r.proximaFecha}</p>` : ""}
     </div>
   `).join("");
 }
@@ -234,8 +234,8 @@ function renderizarRecordatorios() {
     if (r.proximaFecha) {
       alertas.push(`
         <div class="recordatorio-alerta">
-          <strong style="color:#6ee7b7;">💉 ${r.mascotaNombre} — ${r.titulo}</strong>
-          <p style="margin:0.25rem 0 0; font-size:0.88rem; color:#e5e7eb;">Próxima fecha: <strong>${r.proximaFecha}</strong> (${r.tipo})</p>
+          <strong style="color:#047857;">💉 ${r.mascotaNombre} — ${r.titulo}</strong>
+          <p style="margin:0.25rem 0 0; font-size:0.88rem; color:#1e293b;">Próxima fecha: <strong>${r.proximaFecha}</strong> (${r.tipo})</p>
         </div>
       `);
     }
@@ -244,15 +244,15 @@ function renderizarRecordatorios() {
   citasClienteCache.filter(c => c.estado === "Confirmada").forEach(c => {
     alertas.push(`
       <div class="recordatorio-alerta">
-        <strong style="color:#6ee7b7;">📅 Cita Confirmada — ${c.mascota}</strong>
-        <p style="margin:0.25rem 0 0; font-size:0.88rem; color:#e5e7eb;">${c.servicio} el <strong>${c.fecha}</strong> a las <strong>${c.hora}</strong></p>
+        <strong style="color:#047857;">📅 Cita Confirmada — ${c.mascota}</strong>
+        <p style="margin:0.25rem 0 0; font-size:0.88rem; color:#1e293b;">${c.servicio} el <strong>${c.fecha}</strong> a las <strong>${c.hora}</strong></p>
       </div>
     `);
   });
 
   cont.innerHTML = alertas.length
     ? alertas.join("")
-    : `<p style="color:#9ca3af;">No tienes recordatorios pendientes por ahora.</p>`;
+    : `<p style="color:#64748b;">No tienes recordatorios pendientes por ahora.</p>`;
 }
 
 if (sesion) {
@@ -300,13 +300,13 @@ onSnapshot(collection(db, "citas"), (snap) => {
   const listaCitas = document.getElementById("lista-citas-cliente");
   if (listaCitas) {
     if (!citasClienteCache.length) {
-      listaCitas.innerHTML = `<p style="color:#9ca3af;">Aún no tienes citas solicitadas.</p>`;
+      listaCitas.innerHTML = `<p style="color:#64748b;">Aún no tienes citas solicitadas.</p>`;
     } else {
       listaCitas.innerHTML = citasClienteCache.map(c => `
         <div class="item-tarjeta-cliente">
           <div style="display:flex; justify-content:space-between; gap:0.5rem;">
-            <strong style="color:#6ee7b7;">🐾 ${c.mascota} — ${c.servicio}</strong>
-            <span style="font-size:0.82rem; font-weight:700; color:#a7f3d0;">${c.estado || "Pendiente"}</span>
+            <strong style="color:#047857;">🐾 ${c.mascota} — ${c.servicio}</strong>
+            <span style="font-size:0.82rem; font-weight:700; color:#059669;">${c.estado || "Pendiente"}</span>
           </div>
           <p><strong>Fecha y Hora:</strong> ${c.fecha} a las ${c.hora}</p>
           ${c.motivo ? `<p><strong>Nota:</strong> ${c.motivo}</p>` : ""}
@@ -380,15 +380,15 @@ if (sesion) {
     msgs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
     if (!msgs.length) {
-      listaMensajes.innerHTML = `<p style="color:#9ca3af;">No has enviado mensajes todavía.</p>`;
+      listaMensajes.innerHTML = `<p style="color:#64748b;">No has enviado mensajes todavía.</p>`;
       return;
     }
 
     listaMensajes.innerHTML = msgs.map(m => `
       <div class="item-tarjeta-cliente">
         <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-          <strong style="color:#6ee7b7;">${m.asunto || "Consulta"}</strong>
-          <span style="font-size:0.8rem; color:#9ca3af;">${m.fecha || ""}</span>
+          <strong style="color:#047857;">${m.asunto || "Consulta"}</strong>
+          <span style="font-size:0.8rem; color:#64748b;">${m.fecha || ""}</span>
         </div>
         <p>${m.texto}</p>
       </div>

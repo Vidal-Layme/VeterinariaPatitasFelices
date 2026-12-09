@@ -9,45 +9,122 @@
 </head>
 <body>
 
-<!-- Barra superior -->
-  <header class="topbar">
-    <div class="logo logo-header-custom">
+  <!-- Barra superior -->
+    <header class="topbar">
+    <div class="logo" style="cursor: pointer;" onclick="window.location.href='index.html'">
       <div class="logo-medio-circulo">
         <img src="Gemini_Generated_Image_gaymi1gaymi1gaym.jpg" alt="Logo Veterinaria Patitas Felices">
       </div>
-      <span class="logo-text">Veterinaria Patitas Felices</span>
+      <span class="logo-text">Patitas Felices</span>
     </div>
+
+    <nav class="nav-principal-cliente" aria-label="Navegación principal">
+      <a href="index.html" class="nav-item-top activo">Inicio</a>
+
+      <div class="nav-item-con-panel">
+        <a href="marco-teorico.html" class="nav-item-top">Marco Teórico</a>
+        <div class="nav-panel-desplegable panel-sm">
+          <h4>Fundamentos y Arquitectura del Sistema</h4>
+          <p>Bases conceptuales, arquitectura web, persistencia en Firebase Firestore, control de roles y gestión clínica.</p>
+          <ul>
+            <li><a href="marco-teorico.html#arquitectura-web">Arquitectura web y despliegue</a></li>
+            <li><a href="marco-teorico.html#base-datos-tiempo-real">Persistencia en tiempo real</a></li>
+            <li><a href="marco-teorico.html#roles-seguridad">Roles, verificación y canales</a></li>
+            <li><a href="marco-teorico.html#gestion-veterinaria">Gestión clínica y operativa</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-item-con-panel">
+        <a href="estructurado.html" class="nav-item-top">Análisis Estructurado</a>
+        <div class="nav-panel-desplegable">
+          <h4>Modelo Esencial: Modelo Ambiental y Modelo de Comportamiento</h4>
+          <p>El paradigma del análisis estructurado está clasificado como modelo esencial, constituido por el modelo ambiental y el modelo de comportamiento.</p>
+          <div class="nav-panel-cols">
+            <div>
+              <h5>Modelo Ambiental</h5>
+              <ul>
+                <li><a href="estructurado.html#modelo-ambiental">Declaración de propósitos</a></li>
+                <li><a href="estructurado.html#modelo-ambiental">Diagrama de contexto</a></li>
+                <li><a href="estructurado.html#modelo-ambiental">Lista de acontecimientos</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5>Modelo de Comportamiento</h5>
+              <ul>
+                <li><a href="estructurado.html#modelo-comportamiento">Diagrama de flujo de datos por niveles</a></li>
+                <li><a href="estructurado.html#modelo-comportamiento">Diagrama entidad-relación</a></li>
+                <li><a href="estructurado.html#modelo-comportamiento">Documentación</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item-con-panel">
+        <a href="objetos.html" class="nav-item-top">Orientado a Objetos</a>
+        <div class="nav-panel-desplegable panel-sm">
+          <h4>Lenguaje Unificado de Modelado (UML)</h4>
+          <p>El paradigma orientado a objetos utiliza lenguaje unificado de modelado y genera los siguientes diagramas:</p>
+          <ul>
+            <li><a href="objetos.html#diagrama-clases">Diagrama de clases</a></li>
+            <li><a href="objetos.html#diagrama-casos-uso">Diagrama de casos de uso</a></li>
+            <li><a href="objetos.html#diagrama-casos-uso">Diagramas de secuencia</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-item-con-panel">
+        <a href="video.html" class="nav-item-top">Video</a>
+        <div class="nav-panel-desplegable panel-sm">
+          <h4>Recorrido Visual del Modelado</h4>
+          <p>Explicación paso a paso de cómo se construyen el Diagrama de Contexto y el Diagrama de Casos de Uso.</p>
+          <ul>
+            <li><a href="video.html">Reproducir video demostrativo</a></li>
+            <li><a href="video.html">Puntos clave del recorrido</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-item-con-panel">
+        <a href="contactos.html" class="nav-item-top">Contáctanos</a>
+        <div class="nav-panel-desplegable panel-sm">
+          <h4>Atención Directa y Consultas</h4>
+          <p>Comunícate con la clínica por WhatsApp o envía una consulta directa desde el formulario en tiempo real.</p>
+          <ul>
+            <li><a href="contactos.html">Canales y horarios de atención</a></li>
+            <li><a href="contactos.html">Enviar consulta directa</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
     <div class="topbar-action">
       <button class="btn-outline" onclick="abrirModal()">Iniciar Sesión / Crear Cuenta</button>
     </div>
   </header>
 
-  <main>
-    <!-- Hero con Imagen en cápsula flotante -->
-        <section class="hero-impacto">
-    
 
-    <!-- VENTANA POP-OUT DE LA MASCOTA -->
-    <div id="capsula-mascota" class="ventana-contenedor">
+  <main>
+    <!-- Hero con ventana de la mascota -->
+    <section class="hero-impacto">
+      <div id="capsula-mascota" class="ventana-contenedor">
         <div class="ventana-marco"></div>
         <div class="recorte-cuello">
-        <img src="a-dog-is-looking-up-at-the-sky-free-png.webp" alt="Perro asomándose por la ventana" class="perro-ventana">
+          <img src="a-dog-is-looking-up-at-the-sky-free-png.webp" alt="Perro asomándose por la ventana" class="perro-ventana">
         </div>
-    </div>
+      </div>
 
-
-
-    <div class="hero-content">
+      <div class="hero-content">
         <span class="badge-saludo">✨ Cuidado con verdadera vocación</span>
         <h1 class="pregunta-central">
-        ¿Cuándo fue la última vez que te aseguraste de que tu compañero de vida está realmente sano y feliz?
+          ¿Cuándo fue la última vez que te aseguraste de que tu compañero de vida está realmente sano y feliz?
         </h1>
         <p class="hero-bajada">
-        Ellos no pueden decirte cuándo sienten dolor o incomodidad...
+          Ellos no pueden decirte cuándo sienten dolor o incomodidad. Registra a tu mascota, revisa su ficha clínica y agenda citas sin filas.
         </p>
-        <!-- botones cta -->
-    </div>
-
+        <button class="btn-glow" onclick="abrirModal()">Comenzar ahora 🐾</button>
+      </div>
     </section>
 
     <!-- Lo que ofrece la veterinaria -->
@@ -117,29 +194,43 @@
   <!-- Modal de autenticación -->
   <div id="modal-auth" class="modal-overlay" style="display: none;">
     <div class="modal-card">
-      <button class="modal-close" onclick="cerrarModal()">&times;</button>
-      
+      <button class="modal-close" onclick="cerrarModal()" aria-label="Cerrar modal">&times;</button>
+
       <div class="modal-tabs" id="modal-tabs">
-        <button class="tab-btn activo" id="tab-login" onclick="cambiarTab('login')">Iniciar Sesión</button>
-        <button class="tab-btn" id="tab-registro" onclick="cambiarTab('registro')">Crear Cuenta</button>
+        <button type="button" class="tab-btn activo" id="tab-login" onclick="cambiarTab('login')">Iniciar Sesión</button>
+        <button type="button" class="tab-btn" id="tab-registro" onclick="cambiarTab('registro')">Crear Cuenta</button>
       </div>
 
-      <!-- PASO 1A: INICIAR SESIÓN -->
+            <!-- PASO 1A: INICIAR SESIÓN -->
       <form id="form-login">
-        <label>Correo Electrónico</label>
+        <label for="login-email">Correo Electrónico</label>
         <input type="email" id="login-email" placeholder="ejemplo@correo.com" required>
-        <label>Contraseña</label>
+        <label for="login-pass">Contraseña</label>
         <input type="password" id="login-pass" placeholder="••••••••" required>
+
+        <div class="pista-acceso-demo">
+          <div>🔑 <strong>Acceso administrador:</strong></div>
+          <div>Correo: <code id="demo-admin-correo">admin@patitasfelices.vet</code></div>
+          <div>Contraseña: <code id="demo-admin-pass">PatitasAdmin2026*</code></div>
+          <button type="button" class="btn-pista-rellenar" onclick="rellenarCredencialesAdmin()">
+            Autocompletar cuenta admin ✨
+          </button>
+        </div>
+
+
+
+
         <button type="submit" class="btn-glow w-100">Ingresar al Sistema</button>
       </form>
 
+
       <!-- PASO 1B: CREAR CUENTA (SOLO CLIENTES) -->
       <form id="form-registro" style="display: none;">
-        <label>Tu Nombre Completo</label>
+        <label for="reg-nombre">Tu Nombre Completo</label>
         <input type="text" id="reg-nombre" placeholder="Tu nombre" required>
-        <label>Correo Electrónico</label>
+        <label for="reg-email">Correo Electrónico</label>
         <input type="email" id="reg-email" placeholder="ejemplo@correo.com" required>
-        <label>Contraseña</label>
+        <label for="reg-pass">Contraseña</label>
         <input type="password" id="reg-pass" placeholder="••••••••" required>
         <button type="submit" id="btn-registrar" class="btn-glow w-100">Registrarme</button>
       </form>
@@ -147,29 +238,28 @@
       <!-- PASO 2: VERIFICAR CÓDIGO DE 4 DÍGITOS -->
       <form id="form-verificar" style="display: none; text-align: center;">
         <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📩</div>
-        <h3 style="color: #ffffff; margin-bottom: 0.5rem;">Revisa tu correo</h3>
-        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1.2rem;">
-          Enviamos un código de 4 dígitos a <strong id="correo-destino" style="color: var(--accent);"></strong>
+        <h3 style="color: #0f172a; margin-bottom: 0.5rem;">Revisa tu correo</h3>
+        <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1.2rem;">
+          Enviamos un código de 4 dígitos a <strong id="correo-destino" style="color: #059669;"></strong>
         </p>
-        <input type="text" id="input-codigo" maxlength="4" placeholder="0000" required 
+        <input type="text" id="input-codigo" maxlength="4" placeholder="0000" required
                style="text-align: center; font-size: 1.6rem; letter-spacing: 8px; font-weight: bold;">
         <button type="submit" class="btn-glow w-100" style="margin-top: 1rem;">Verificar y Activar Cuenta ✅</button>
       </form>
     </div>
   </div>
 
-    <!-- Botón Flotante de WhatsApp -->
+  <!-- Botón Flotante de WhatsApp -->
   <a href="https://wa.me/59171234567?text=Hola%20Veterinaria%20Patitas%20Felices%20%F0%9F%90%BE%2C%20quisiera%20hacer%20una%20consulta."
-    class="btn-whatsapp-flotante"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp">
+     class="btn-whatsapp-flotante"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="WhatsApp">
     <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
       <path fill="currentColor" d="M16 2C8.268 2 2 8.268 2 16c0 2.75.797 5.316 2.172 7.484L2.75 29.25l5.938-1.39A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6c-2.29 0-4.42-.688-6.197-1.868l-.444-.295-3.524.825.75-3.437-.326-.518A11.52 11.52 0 0 1 4.4 16C4.4 9.602 9.602 4.4 16 4.4S27.6 9.602 27.6 16 22.398 27.6 16 27.6zm6.36-8.68c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.364-.203.232-.406.26-.754.087-.348-.174-1.47-.542-2.8-1.73-1.035-.923-1.734-2.063-1.937-2.411-.203-.348-.022-.536.152-.709.156-.155.348-.406.522-.61.174-.203.232-.348.348-.58.116-.232.058-.435-.029-.61-.087-.174-.784-1.888-1.075-2.584-.283-.678-.57-.586-.784-.597l-.668-.012c-.232 0-.61.087-.928.435-.32.348-1.22 1.19-1.22 2.903 0 1.713 1.248 3.368 1.422 3.6.174.232 2.456 3.75 5.95 5.258.831.359 1.48.573 1.986.734.835.265 1.595.228 2.195.138.67-.1 2.06-.842 2.35-1.655.29-.813.29-1.51.203-1.655-.087-.145-.32-.232-.668-.406z"/>
     </svg>
   </a>
 
-  <!-- Librería oficial de EmailJS -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script type="module" src="script.js"></script>
 </body>

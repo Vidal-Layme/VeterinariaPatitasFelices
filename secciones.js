@@ -88,3 +88,23 @@ if (formContacto) {
     }
   });
 }
+
+// Apertura táctil de mega-menús en pantallas móviles
+document.querySelectorAll('.nav-item-con-panel').forEach((item) => {
+  const link = item.querySelector('.nav-item-top');
+  const panel = item.querySelector('.nav-panel-desplegable');
+  if (!link || !panel) return;
+
+  link.addEventListener('click', (e) => {
+    if (window.innerWidth <= 768) {
+      const yaAbierto = item.classList.contains('abierto-movil');
+      document.querySelectorAll('.nav-item-con-panel.abierto-movil')
+        .forEach((otro) => otro.classList.remove('abierto-movil'));
+
+      if (!yaAbierto) {
+        e.preventDefault();
+        item.classList.add('abierto-movil');
+      }
+    }
+  });
+});

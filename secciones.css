@@ -1,46 +1,47 @@
 /* ==========================================
-   ESTILOS COMPARTIDOS PARA SECCIONES DEL PROYECTO
+   ESTILOS COMPARTIDOS PARA SECCIONES - TEMA CLARO
    ========================================== */
 .seccion-container {
   max-width: 1050px;
-  margin: 2.5rem auto 4rem;
+  margin: 2.2rem auto 4.5rem;
   padding: 0 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.8rem;
+  gap: 1.7rem;
 }
 
 .seccion-hero {
-  background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(15, 31, 25, 0.9));
-  border: 1px solid rgba(110, 231, 183, 0.25);
-  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 20px;
   padding: 2rem;
   text-align: center;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
 .seccion-hero h1 {
-  color: #6ee7b7;
-  font-size: 1.9rem;
+  color: #065f46;
+  font-size: 1.85rem;
   margin-bottom: 0.5rem;
 }
 
 .seccion-hero p {
-  color: #cbd5e1;
+  color: #475569;
   font-size: 1rem;
   max-width: 720px;
   margin: 0 auto;
 }
 
 .card-contenido {
-  background: #0f1f19;
-  border: 1px solid rgba(110, 231, 183, 0.18);
-  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
   padding: 1.75rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
 }
 
 .card-contenido h2 {
-  color: #6ee7b7;
+  color: #047857;
   font-size: 1.3rem;
   margin-bottom: 0.9rem;
   display: flex;
@@ -48,8 +49,9 @@
   gap: 8px;
 }
 
-.card-contenido p, .card-contenido li {
-  color: #e5e7eb;
+.card-contenido p,
+.card-contenido li {
+  color: #334155;
   line-height: 1.65;
   font-size: 0.96rem;
 }
@@ -69,9 +71,9 @@
 
 /* Contenedor responsivo para diagramas o imágenes */
 .marco-diagrama {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(110, 231, 183, 0.35);
-  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px dashed rgba(5, 150, 105, 0.4);
+  border-radius: 14px;
   padding: 1.2rem;
   text-align: center;
   margin-top: 1rem;
@@ -89,7 +91,8 @@
   height: 0;
   overflow: hidden;
   border-radius: 14px;
-  border: 1px solid rgba(110, 231, 183, 0.3);
+  border: 1px solid #cbd5e1;
+  background: #0f172a;
   margin-top: 1rem;
 }
 
@@ -112,22 +115,24 @@
 
 .form-contacto-pagina input,
 .form-contacto-pagina textarea {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(110, 231, 183, 0.25);
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
   border-radius: 10px;
   padding: 0.85rem 1rem;
-  color: #ffffff;
+  color: #0f172a;
   font-size: 0.95rem;
+  font-family: inherit;
 }
 
 .form-contacto-pagina input:focus,
 .form-contacto-pagina textarea:focus {
   outline: none;
+  background: #ffffff;
   border-color: #10b981;
 }
 
 /* ==========================================
-   ESQUEMA INTERACTIVO CON TOOLTIP HOVER (2 LÍNEAS)
+   ESQUEMA INTERACTIVO CON TOOLTIP HOVER
    ========================================== */
 .esquema-hover {
   display: flex;
@@ -153,8 +158,8 @@
 }
 
 .caja-modelo {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(110, 231, 183, 0.2);
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: 14px;
   padding: 1.1rem;
   display: flex;
@@ -179,36 +184,36 @@
 }
 
 .nodo-hover.nivel-1 {
-  background: rgba(16, 185, 129, 0.2);
-  border: 1px solid rgba(110, 231, 183, 0.45);
-  color: #ffffff;
+  background: #d1fae5;
+  border: 1px solid #34d399;
+  color: #064e3b;
   font-weight: 700;
   padding: 0.8rem 1.2rem;
   text-align: center;
 }
 
 .nodo-hover.nivel-2 {
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(110, 231, 183, 0.35);
-  color: #6ee7b7;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
   font-weight: 600;
   padding: 0.7rem 1.1rem;
   text-align: center;
 }
 
 .nodo-hover.nivel-3 {
-  background: rgba(15, 31, 25, 0.95);
-  border: 1px solid rgba(110, 231, 183, 0.3);
-  color: #6ee7b7;
+  background: #ffffff;
+  border: 1px solid #a7f3d0;
+  color: #047857;
   font-weight: 600;
   padding: 0.65rem 0.95rem;
   text-align: center;
 }
 
 .item-hover {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(110, 231, 183, 0.16);
-  color: #e5e7eb;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
   padding: 0.65rem 0.9rem;
   font-size: 0.92rem;
 }
@@ -217,10 +222,9 @@
 .item-hover:hover {
   transform: translateY(-2px);
   border-color: #10b981;
-  background: rgba(16, 185, 129, 0.16);
+  background: #ecfdf5;
 }
 
-/* Mensajito emergente de 2 líneas */
 .nodo-hover::after,
 .item-hover::after {
   content: attr(data-tooltip);
@@ -232,8 +236,8 @@
   max-width: 85vw;
   white-space: normal;
   word-wrap: break-word;
-  background: #07120e;
-  color: #f3f4f6;
+  background: #0f172a;
+  color: #f8fafc;
   border: 1px solid #10b981;
   border-radius: 10px;
   padding: 0.65rem 0.85rem;
@@ -241,7 +245,7 @@
   font-weight: 400;
   line-height: 1.4;
   text-align: left;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -254,9 +258,7 @@
   transform: translateX(-50%) translateY(0);
 }
 
-/* ==========================================
-   AJUSTE DE LOGO EN SECCIONES.CSS
-   ========================================== */
+/* Ajuste de logo en secciones.css */
 .seccion-container .logo-header-custom,
 .topbar .logo-header-custom {
   display: inline-flex;
@@ -270,9 +272,9 @@
   height: 36px;
   border-radius: 44px 44px 8px 8px;
   overflow: hidden;
-  border: 2px solid #6ee7b7;
-  background: #061812;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+  border: 2px solid #10b981;
+  background: #ecfdf5;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.16);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -297,3 +299,4 @@
     height: 32px;
   }
 }
+

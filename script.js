@@ -12,11 +12,12 @@ const SERVICE_ID = "service_0gugqmk";
 const TEMPLATE_ID = "template_rjb3epc";
 
 const ADMIN_CONFIG = {
-  nombre: "Vidal (Dueño)",
-  email: "vidal26m@gmail.com",
-  pass: "admin123",
+  nombre: "Administración Patitas Felices",
+  email: "admin@patitasfelices.vet",
+  pass: "PatitasAdmin2026*",
   rol: "admin"
 };
+
 
 let codigoGenerado = null;
 let usuarioPendiente = null;
@@ -36,8 +37,7 @@ function limpiarFormularios() {
   if (formVerificar) formVerificar.reset();
 }
 
-// Exponemos en window para que funcionen los onclick del HTML con type="module"
-window.abrirModal = function() {
+window.abrirModal = function () {
   limpiarFormularios();
   if (modalTabs) modalTabs.style.display = "flex";
   if (formVerificar) formVerificar.style.display = "none";
@@ -45,12 +45,12 @@ window.abrirModal = function() {
   if (modal) modal.style.display = "flex";
 };
 
-window.cerrarModal = function() {
+window.cerrarModal = function () {
   if (modal) modal.style.display = "none";
   limpiarFormularios();
 };
 
-window.cambiarTab = function(tipo) {
+window.cambiarTab = function (tipo) {
   const tabLogin = document.getElementById("tab-login");
   const tabReg = document.getElementById("tab-registro");
 
@@ -70,7 +70,7 @@ window.cambiarTab = function(tipo) {
   }
 };
 
-window.cerrarSesion = function() {
+window.cerrarSesion = function () {
   localStorage.removeItem("sesionActiva");
   location.reload();
 };
@@ -103,7 +103,7 @@ if (formReg) {
     btnRegistrar.disabled = true;
 
     emailjs.send(SERVICE_ID, TEMPLATE_ID, {
-      email: email,
+      email,
       passcode: codigoGenerado,
       time: horaLimite
     })
@@ -186,7 +186,6 @@ if (formLogin) {
   });
 }
 
-// Actualizar barra superior y autocompletar datos si ya hay una sesión activa
 function actualizarBarraUsuario(sesion) {
   const topbarAction = document.querySelector(".topbar-action");
   if (topbarAction) {
@@ -195,7 +194,7 @@ function actualizarBarraUsuario(sesion) {
     const textoPanel = sesion.rol === "admin" ? "Panel Dueño 🛠️" : "Mi Portal 🐾";
 
     topbarAction.innerHTML = `
-      <span style="color: #6ee7b7; font-weight: 600; margin-right: 10px;">Hola, ${primerNombre}</span>
+      <span style="color: #047857; font-weight: 700; margin-right: 10px;">Hola, ${primerNombre}</span>
       <button class="btn-glow" style="padding: 0.45rem 1rem; font-size: 0.85rem; margin-right: 8px;" onclick="window.location.href='${destino}'">${textoPanel}</button>
       <button class="btn-outline" onclick="cerrarSesion()">Salir</button>
     `;
@@ -250,7 +249,7 @@ if (formMensajeDueno) {
       nombre: sesion.nombre,
       correo: sesion.email,
       asunto: "Consulta desde la portada",
-      texto: texto,
+      texto,
       fecha: new Date().toLocaleString([], { dateStyle: "short", timeStyle: "short" }),
       timestamp: Date.now(),
       leido: false
@@ -280,3 +279,35 @@ window.addEventListener("scroll", () => {
   capsula.style.transform = `translate3d(${moverX}px, ${moverY}px, 0) rotate(${rotacion}deg) scale(${escala})`;
   capsula.style.opacity = opacidad;
 });
+
+
+// Apertura táctil de mega-menús en pantallas móviles
+document.querySelectorAll('.nav-item-con-panel').forEach((item) => {
+  const link = item.querySelector('.nav-item-top');
+  const panel = item.querySelector('.nav-panel-desplegable');
+  if (!link || !panel) return;
+
+  link.addEventListener('click', (e) => {
+    if (window.innerWidth <= 768) {
+      const yaAbierto = item.classList.contains('abierto-movil');
+      document.querySelectorAll('.nav-item-con-panel.abierto-movil')
+        .forEach((otro) => otro.classList.remove('abierto-movil'));
+
+      if (!yaAbierto) {
+        e.preventDefault();
+        item.classList.add('abierto-movil');
+      }
+    }
+  });
+});
+
+
+window.rellenarCredencialesAdmin = function () {
+  const inputCorreo = document.getElementById("login-email");
+  const inputPass = document.getElementById("login-pass");
+  const correoDemo = document.getElementById("demo-admin-correo")?.textContent?.trim();
+  const passDemo = document.getElementById("demo-admin-pass")?.textContent?.trim();
+
+  if (inputCorreo && correoDemo) inputCorreo.value = correoDemo;
+  if (inputPass && passDemo) inputPass.value = passDemo;
+};

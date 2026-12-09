@@ -36,7 +36,7 @@ onSnapshot(collection(db, "config"), (snap) => {
 function renderHorariosAdmin() {
   if (!listaHorariosAdmin) return;
   if (!horariosActuales.length) {
-    listaHorariosAdmin.innerHTML = `<p style="color:#9ca3af;">No hay horarios configurados.</p>`;
+    listaHorariosAdmin.innerHTML = `<p style="color:#64748b;">No hay horarios configurados.</p>`;
     return;
   }
   listaHorariosAdmin.innerHTML = horariosActuales.map(h => `
@@ -86,15 +86,15 @@ onSnapshot(collection(db, "citas"), (snap) => {
 
   if (!listaCitasAdmin) return;
   if (!citas.length) {
-    listaCitasAdmin.innerHTML = `<p style="color:#9ca3af;">No hay citas registradas todavía.</p>`;
+    listaCitasAdmin.innerHTML = `<p style="color:#64748b;">No hay citas registradas todavía.</p>`;
     return;
   }
 
   listaCitasAdmin.innerHTML = citas.map(c => `
     <div class="tarjeta-admin-item">
       <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-        <strong style="color:#6ee7b7;">🐾 ${c.mascota} — ${c.servicio}</strong>
-        <span style="font-size:0.84rem; font-weight:700; color:#a7f3d0;">Estado: ${c.estado || "Pendiente"}</span>
+        <strong style="color:#047857;">🐾 ${c.mascota} — ${c.servicio}</strong>
+        <span style="font-size:0.84rem; font-weight:700; color:#059669;">Estado: ${c.estado || "Pendiente"}</span>
       </div>
       <p><strong>Cliente:</strong> ${c.clienteNombre} (${c.clienteEmail})</p>
       <p><strong>Fecha y Hora:</strong> ${c.fecha} a las ${c.hora}</p>
@@ -207,20 +207,20 @@ function renderClinicoAdmin() {
   });
 
   if (!filtrados.length) {
-    listaClinicoAdmin.innerHTML = `<p style="color:#9ca3af;">No hay registros clínicos para el filtro seleccionado.</p>`;
+    listaClinicoAdmin.innerHTML = `<p style="color:#64748b;">No hay registros clínicos para el filtro seleccionado.</p>`;
     return;
   }
 
   listaClinicoAdmin.innerHTML = filtrados.map(r => `
     <div class="tarjeta-admin-item">
       <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-        <strong style="color:#6ee7b7;">[${r.tipo}] ${r.mascotaNombre} — ${r.titulo}</strong>
-        <span style="font-size:0.82rem; color:#cbd5e1;">Fecha: ${r.fecha}</span>
+        <strong style="color:#047857;">[${r.tipo}] ${r.mascotaNombre} — ${r.titulo}</strong>
+        <span style="font-size:0.82rem; color:#64748b;">Fecha: ${r.fecha}</span>
       </div>
       <p><strong>Dueño:</strong> ${r.duenoEmail}</p>
       <p><strong>Dosis / Indicaciones:</strong> ${r.dosis}</p>
       <p><strong>Detalle:</strong> ${r.detalle}</p>
-      ${r.proximaFecha ? `<p style="color:#a7f3d0;"><strong>Próxima fecha:</strong> ${r.proximaFecha}</p>` : ""}
+      ${r.proximaFecha ? `<p style="color:#047857;"><strong>Próxima fecha:</strong> ${r.proximaFecha}</p>` : ""}
     </div>
   `).join("");
 }
@@ -236,15 +236,15 @@ onSnapshot(collection(db, "mensajes"), (snap) => {
   if (!listaMensajesAdmin) return;
 
   if (!msgs.length) {
-    listaMensajesAdmin.innerHTML = `<p style="color:#9ca3af;">No hay mensajes recibidos todavía.</p>`;
+    listaMensajesAdmin.innerHTML = `<p style="color:#64748b;">No hay mensajes recibidos todavía.</p>`;
     return;
   }
 
   listaMensajesAdmin.innerHTML = msgs.map(m => `
     <div class="tarjeta-admin-item">
       <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
-        <strong style="color:#6ee7b7;">${m.nombre || "Usuario"} (${m.correo || ""})</strong>
-        <span style="font-size:0.8rem; color:#9ca3af;">${m.fecha || ""}</span>
+        <strong style="color:#047857;">${m.nombre || "Usuario"} (${m.correo || ""})</strong>
+        <span style="font-size:0.8rem; color:#64748b;">${m.fecha || ""}</span>
       </div>
       <p><strong>Asunto:</strong> ${m.asunto || "Consulta"}</p>
       <p>${m.texto}</p>

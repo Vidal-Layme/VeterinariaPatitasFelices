@@ -10,7 +10,7 @@
 </head>
 <body>
 
-  <header class="topbar">
+    <header class="topbar">
     <div class="logo" style="cursor: pointer;" onclick="window.location.href='cliente.html'">
       <div class="logo-medio-circulo">
         <img src="Gemini_Generated_Image_gaymi1gaymi1gaym.jpg" alt="Logo Veterinaria Patitas Felices">
@@ -18,26 +18,94 @@
       <span class="logo-text">Patitas Felices</span>
     </div>
 
+    <!-- MENÚ HORIZONTAL SIEMPRE VISIBLE -->
+    <nav id="dropdown-cliente" class="nav-principal-cliente">
+      <a href="cliente.html" class="nav-item-top">Inicio</a>
+
+      <div class="nav-item-con-panel">
+        <a href="marco-teorico.html" class="nav-item-top">Marco Teórico</a>
+        <div class="nav-panel-desplegable panel-sm">
+          <h4>Fundamentos y Arquitectura del Sistema</h4>
+          <p>Bases conceptuales, arquitectura web, persistencia en Firebase Firestore, control de roles y gestión clínica.</p>
+          <ul>
+            <li><a href="marco-teorico.html#arquitectura-web">Arquitectura web y despliegue</a></li>
+            <li><a href="marco-teorico.html#base-datos-tiempo-real">Persistencia en tiempo real</a></li>
+            <li><a href="marco-teorico.html#roles-seguridad">Roles, verificación y canales</a></li>
+            <li><a href="marco-teorico.html#gestion-veterinaria">Gestión clínica y operativa</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-item-con-panel">
+        <a href="estructurado.html" class="nav-item-top">Análisis Estructurado</a>
+        <div class="nav-panel-desplegable">
+          <h4>Modelo Esencial: Modelo Ambiental y Modelo de Comportamiento</h4>
+          <p>El paradigma del análisis estructurado está clasificado como modelo esencial, constituido por el modelo ambiental y el modelo de comportamiento.</p>
+          <div class="nav-panel-cols">
+            <div>
+              <h5>Modelo Ambiental</h5>
+              <ul>
+                <li><a href="estructurado.html#modelo-ambiental">Declaración de propósitos</a></li>
+                <li><a href="estructurado.html#modelo-ambiental">Diagrama de contexto</a></li>
+                <li><a href="estructurado.html#modelo-ambiental">Lista de acontecimientos</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5>Modelo de Comportamiento</h5>
+              <ul>
+                <li><a href="estructurado.html#modelo-comportamiento">Diagrama de flujo de datos por niveles</a></li>
+                <li><a href="estructurado.html#modelo-comportamiento">Diagrama entidad-relación</a></li>
+                <li><a href="estructurado.html#modelo-comportamiento">Documentación</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item-con-panel">
+        <a href="objetos.html" class="nav-item-top">Orientado a Objetos</a>
+        <div class="nav-panel-desplegable panel-sm">
+          <h4>Lenguaje Unificado de Modelado (UML)</h4>
+          <p>El paradigma orientado a objetos utiliza lenguaje unificado de modelado y genera los siguientes diagramas:</p>
+          <ul>
+            <li><a href="objetos.html#diagrama-clases">Diagrama de clases</a></li>
+            <li><a href="objetos.html#diagrama-casos-uso">Diagrama de casos de uso</a></li>
+            <li><a href="objetos.html#diagrama-casos-uso">Diagramas de secuencia</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-item-con-panel">
+        <a href="video.html" class="nav-item-top">Video</a>
+        <div class="nav-panel-desplegable panel-sm">
+          <h4>Recorrido Visual del Modelado</h4>
+          <p>Explicación paso a paso de cómo se construyen el Diagrama de Contexto y el Diagrama de Casos de Uso.</p>
+          <ul>
+            <li><a href="video.html">Reproducir video demostrativo</a></li>
+            <li><a href="video.html">Puntos clave del recorrido</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-item-con-panel">
+        <a href="contactos.html" class="nav-item-top">Contáctanos</a>
+        <div class="nav-panel-desplegable panel-sm">
+          <h4>Atención Directa y Consultas</h4>
+          <p>Comunícate con la clínica por WhatsApp o envía una consulta directa desde el formulario en tiempo real.</p>
+          <ul>
+            <li><a href="contactos.html">Canales y horarios de atención</a></li>
+            <li><a href="contactos.html">Enviar consulta directa</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
     <div class="topbar-action">
       <span id="saludo-cliente" class="cliente-badge-nombre">Hola 🐶</span>
       <button class="btn-outline" onclick="cerrarSesionCliente()">Salir</button>
-
-      <div class="menu-hamburguesa-wrapper" id="menu-hamburguesa-wrapper">
-        <button type="button" id="btn-menu-hamburguesa" class="btn-hamburguesa" aria-label="Abrir menú" aria-expanded="false">
-          ☰
-        </button>
-
-        <nav id="dropdown-cliente" class="dropdown-menu-cliente">
-          <a href="cliente.html" class="dropdown-item-cliente">Inicio</a>
-          <a href="marco-teorico.html" class="dropdown-item-cliente">Marco Teórico</a>
-          <a href="estructurado.html" class="dropdown-item-cliente">Análisis Estructurado</a>
-          <a href="objetos.html" class="dropdown-item-cliente">Orientado a Objetos</a>
-          <a href="video.html" class="dropdown-item-cliente">Video</a>
-          <a href="contactos.html" class="dropdown-item-cliente">Contáctanos</a>
-        </nav>
-      </div>
     </div>
   </header>
+
 
   <main class="seccion-container" id="inicio-cliente">
     <!-- RESUMEN RÁPIDO DEL CLIENTE -->
@@ -50,7 +118,7 @@
     <section class="card-contenido" id="seccion-recordatorios">
       <h2>⏰ Recordatorios de Vacunas y Citas</h2>
       <div id="lista-recordatorios-cliente" class="grid-dos-columnas">
-        <p style="color: #9ca3af;">Cargando recordatorios...</p>
+        <p style="color: #64748b;">Cargando recordatorios...</p>
       </div>
     </section>
 
@@ -88,8 +156,8 @@
       <div id="panel-ficha-clinica" class="ficha-clinica-box" style="display: none; margin-top: 1.6rem;">
         <div class="ficha-header">
           <div>
-            <h3 id="ficha-titulo-mascota" style="color: #6ee7b7; margin: 0;">📋 Ficha Clínica</h3>
-            <p id="ficha-subtitulo-mascota" style="color: #cbd5e1; margin: 0.25rem 0 0; font-size: 0.9rem;"></p>
+            <h3 id="ficha-titulo-mascota" style="color: #047857; margin: 0;">📋 Ficha Clínica</h3>
+            <p id="ficha-subtitulo-mascota" style="color: #475569; margin: 0.25rem 0 0; font-size: 0.9rem;"></p>
           </div>
           <button type="button" class="btn-outline" onclick="cerrarFichaClinica()">Cerrar Ficha ✖</button>
         </div>
@@ -152,14 +220,34 @@
 
   <!-- Botón Flotante de WhatsApp -->
   <a href="https://wa.me/59170198632?text=Hola%20Veterinaria%20Patitas%20Felices%20%F0%9F%90%BE%2C%20quisiera%20hacer%20una%20consulta."
-    class="btn-whatsapp-flotante"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp">
+     class="btn-whatsapp-flotante"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="WhatsApp">
     <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
       <path fill="currentColor" d="M16 2C8.268 2 2 8.268 2 16c0 2.75.797 5.316 2.172 7.484L2.75 29.25l5.938-1.39A13.93 13.93 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6c-2.29 0-4.42-.688-6.197-1.868l-.444-.295-3.524.825.75-3.437-.326-.518A11.52 11.52 0 0 1 4.4 16C4.4 9.602 9.602 4.4 16 4.4S27.6 9.602 27.6 16 22.398 27.6 16 27.6zm6.36-8.68c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.364-.203.232-.406.26-.754.087-.348-.174-1.47-.542-2.8-1.73-1.035-.923-1.734-2.063-1.937-2.411-.203-.348-.022-.536.152-.709.156-.155.348-.406.522-.61.174-.203.232-.348.348-.58.116-.232.058-.435-.029-.61-.087-.174-.784-1.888-1.075-2.584-.283-.678-.57-.586-.784-.597l-.668-.012c-.232 0-.61.087-.928.435-.32.348-1.22 1.19-1.22 2.903 0 1.713 1.248 3.368 1.422 3.6.174.232 2.456 3.75 5.95 5.258.831.359 1.48.573 1.986.734.835.265 1.595.228 2.195.138.67-.1 2.06-.842 2.35-1.655.29-.813.29-1.51.203-1.655-.087-.145-.32-.232-.668-.406z"/>
     </svg>
   </a>
+  <script>
+  document.querySelectorAll('.nav-item-con-panel').forEach((item) => {
+    const link = item.querySelector('.nav-item-top');
+    const panel = item.querySelector('.nav-panel-desplegable');
+    if (!link || !panel) return;
+
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        const yaAbierto = item.classList.contains('abierto-movil');
+        document.querySelectorAll('.nav-item-con-panel.abierto-movil')
+          .forEach((otro) => otro.classList.remove('abierto-movil'));
+
+        if (!yaAbierto) {
+          e.preventDefault();
+          item.classList.add('abierto-movil');
+        }
+      }
+    });
+  });
+</script>
 
   <script type="module" src="cliente.js"></script>
 </body>
